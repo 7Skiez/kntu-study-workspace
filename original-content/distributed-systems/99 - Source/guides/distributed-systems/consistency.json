@@ -1,0 +1,259 @@
+{
+  "schemaVersion": 1,
+  "chapterId": "consistency",
+  "number": 7,
+  "title": "Replication & Consistency",
+  "examSprint": {
+    "ideas": [
+      {
+        "id": "linearizable-vs-sequential",
+        "title": "Linearizable vs sequential consistency",
+        "text": "Linearizable (strong, atomic, immediate) consistency makes a system appear as if there were only one copy: every write takes effect at a single instant and every later read, from any store, sees it. Sequential consistency only requires that all processes observe the same interleaving of operations — real-time order between processes is not preserved, so a read may legally return an older value as long as everyone agrees on the order.",
+        "distinction": "Linearizable = single-copy appearance with a real-time point of flip; sequential = one agreed interleaving, no real-time guarantee.",
+        "examCue": "If a question asks whether a read must see the most recent write in wall-clock time, that is linearizable; if it only asks that all processes see the same order, that is sequential.",
+        "evidence": [
+          { "page": 14, "phrase": "Make a system appear as if there were only one copy of the data, and all operations are atomic" },
+          { "page": 17, "phrase": "all processes must see the same interleaving (order) of operations" }
+        ]
+      },
+      {
+        "id": "causal-vs-concurrent",
+        "title": "Causal vs concurrent writes",
+        "text": "Causal consistency splits events into potentially causally related and concurrent. If event b was caused by an earlier event a, everyone must see a before b; writes that are not causally related are concurrent and may appear in different orders on different machines.",
+        "distinction": "Causally related writes: one global order for everyone. Concurrent writes: any order per machine is acceptable.",
+        "examCue": "Given a history, first chain the read-from dependencies: a write read by another write is causal and must be totally ordered; only the leftovers may be reordered.",
+        "evidence": [
+          { "page": 23, "phrase": "Makes a distinction between events that are potentially causally related and those that are not" },
+          { "page": 24, "phrase": "Casually related writes must be seen by all processes in the same order" }
+        ]
+      },
+      {
+        "id": "eventual-vs-tight",
+        "title": "Eventual vs tight consistency",
+        "text": "Tight consistency makes an update behave as a single atomic operation across all copies, which costs global synchronization. Eventual consistency accepts stale reads for a while and propagates updates lazily; if updates stop, replicas gradually converge. The slides motivate it with DNS and web pages, where a single authority writes and write-write conflicts essentially never occur.",
+        "distinction": "Tight = atomic across replicas now; eventual = converge later, no write-write handling.",
+        "examCue": "Questions about DNS records or admin-edited pages are pointing at eventual consistency: the exam answer is 'only the authority updates, so conflict never occurs'.",
+        "evidence": [
+          { "page": 6, "phrase": "There is no best solution to replicating data" },
+          { "page": 36, "phrase": "updates can be lazily propagated" }
+        ]
+      },
+      {
+        "id": "client-centric-guarantees",
+        "title": "The four client-centric guarantees",
+        "text": "Client-centric models promise one client a coherent session: monotonic reads never fall back to an older version, monotonic writes order that client's own writes FIFO, read-your-writes always sees the client's latest write, and writes-follow-reads (session causality) makes a reaction post only after the article it reacts to. PRAM/FIFO consistency is the combination of the first three.",
+        "distinction": "Data-centric models order operations across all processes; client-centric models only pin down one client's own view.",
+        "examCue": "'I edited my page and refresh but see the old copy' is read-your-writes; 'branch B forgot my enrolment' is a monotonic-read violation.",
+        "evidence": [
+          { "page": 44, "phrase": "any successive read operation on x by that process will always return that same value or a more recent value" },
+          { "page": 52, "phrase": "The effect of a write operation by a process on data item x will always be seen by a successive read operation on x by the same process" }
+        ]
+      },
+      {
+        "id": "quorum-inequality",
+        "title": "Quorum inequalities",
+        "text": "Quorum-based protocols turn replication into voting: a client assembles a read quorum of Nr replicas and a write quorum of Nw replicas. Requiring Nr + Nw > N makes every read overlap some write, so read-write conflicts are prevented; requiring Nw > N/2 makes any two write quorums overlap, so write-write conflicts are prevented.",
+        "distinction": "Nr + Nw > N prevents read-write conflicts; Nw > N/2 prevents write-write conflicts. The slides state the two inequalities independently — neither implies the other.",
+        "examCue": "Any quorum question is first the two inequalities: write overlap gives one total order of writes, read overlap gives freshness.",
+        "evidence": [
+          { "page": 75, "phrase": "Replicated writes with voting!" },
+          { "page": 76, "phrase": "prevents read-write conflicts" }
+        ]
+      }
+    ]
+  },
+  "studySheet": {
+    "topics": [
+      {
+        "id": "why-replicate",
+        "title": "Why replicate, and what it costs",
+        "text": "Replication of data is needed for reliability (discussed later in the course) and for performance when scaling in size or geographical span. Consistency then means keeping the same content in all replicas: after an update is propagated, a read at any copy returns the same data — and when and how that happens determines the price of the consistency problem.",
+        "prompt": "What two motives for replication does the opening slide name?",
+        "answer": "Reliability and performance — performance being important for scaling in size or geographical span.",
+        "evidence": [
+          { "page": 2, "phrase": "Is important for scaling in size or geographical span" },
+          { "page": 3, "phrase": "Keeping the same content in all replicas" }
+        ]
+      },
+      {
+        "id": "consistency-contract",
+        "title": "The consistency contract and the system model",
+        "text": "The system model has data physically distributed and replicated across multiple processes, each process holding a local copy; writes are propagated to the other copies and reads are non-write operations. On top of that sits the definition: a consistency model is a contract between processes and the data store — obey the rules, and the store promises to work correctly.",
+        "prompt": "State the contract definition of a consistency model.",
+        "answer": "If processes agree to obey certain rules, the store promises to work correctly.",
+        "evidence": [
+          { "page": 8, "phrase": "Data is physically distributed and replicated across multiple processes" },
+          { "page": 9, "phrase": "A contract between processes and the data store that says that if processes agree to obey certain rules, the store promises to work correctly" }
+        ]
+      },
+      {
+        "id": "data-centric-strong",
+        "title": "Strict serializability, serializability, linearizability",
+        "text": "The strongest data-centric models come from parallel programming and databases. Strict serializability needs a write to be seen instantaneously by all processes, implying a global time with one update at a time. Serializability is transactional: operations take place atomically and transactions have a total order, as if run serially. Linearizability drops transactions and keeps only the recency guarantee — one copy, atomic operations.",
+        "prompt": "What does 'instantaneously' imply in strict serializability?",
+        "answer": "A global time exists and only one update operation executes in a predefined time period.",
+        "evidence": [
+          { "page": 12, "phrase": "A write to a variable by any process needs to be seen instantaneously by all other processes" },
+          { "page": 13, "phrase": "Transactions have total order" }
+        ]
+      },
+      {
+        "id": "sequential",
+        "title": "Sequential consistency",
+        "text": "Defined by Lamport for shared memory: when processes run concurrently on different machines, any valid interleaving of reads and writes is acceptable behaviour, but every process must see that same interleaving. The notation plots time left-to-right with one line per process; in the three-process example, 720 orderings exist, 90 of them correct, and a store that shows different orders to different processes is not sequentially consistent.",
+        "prompt": "Sequential consistency permits which interleavings?",
+        "answer": "Any valid interleaving of read and write operations, provided all processes see the same interleaving.",
+        "evidence": [
+          { "page": 17, "phrase": "Defined by Lamport in the context of shared memory for multi- processor systems" },
+          { "page": 21, "phrase": "Totally 90 correct mutations exists" }
+        ]
+      },
+      {
+        "id": "causal",
+        "title": "Causal consistency",
+        "text": "Causal consistency orders only events that may be related: if writing b depended on reading a, then everyone first sees a, then sees b. Concurrent writes may be seen in different orders on different machines. The slides' notation marks a causal dependency chain W(x)a → R(x)a → W(y)b that all processes must preserve, while two independent writes to x may legitimately appear swapped.",
+        "prompt": "How are concurrent writes treated under causal consistency?",
+        "answer": "They may be seen in a different order on different machines; only causally related writes must be seen by all processes in the same order.",
+        "evidence": [
+          { "page": 24, "phrase": "Concurrent writes, may be seen in a different order on different machines" },
+          { "page": 27, "phrase": "Store is causally consistent, because W(x)a and W(x)b are concurrent" }
+        ]
+      },
+      {
+        "id": "eventual",
+        "title": "Eventual consistency",
+        "text": "Eventual consistency is what large-scale systems settle for: only a few processes update, most operations are reads, and write-write conflicts are rare (DNS records and web pages are updated by one authority). Stale reads are acceptable for a while and updates propagate lazily; if no updates happen for long enough, all replicas gradually become consistent. Used by iPhone sync, Dropbox, git, Dynamo, Cassandra, and ONOS.",
+        "prompt": "What exactly does eventual consistency guarantee?",
+        "answer": "Only that updates are guaranteed to propagate to all replicas; if no updates occur for a long time, replicas gradually become consistent.",
+        "evidence": [
+          { "page": 35, "phrase": "Chance of write-write conflict is very rare" },
+          { "page": 36, "phrase": "Eventual consistency essentially requires only updates are guaranteed to propagate to all replicas" }
+        ]
+      },
+      {
+        "id": "client-centric",
+        "title": "Client-centric consistency",
+        "text": "A special class of stores — mostly read, updated by one admin, no shared data — that provides guarantees for a single client concerning that client's accesses. Eventual consistency holds while a user touches one replica, but a mobile user who modifies data, disconnects, moves, and writes again at another store creates a write-write conflict, so per-client guarantees are added on top.",
+        "prompt": "Why does eventual consistency fail for a mobile user?",
+        "answer": "The user accesses several replicas in a short time, and writes made at one store after a disconnect can conflict with writes seen at the next.",
+        "evidence": [
+          { "page": 37, "phrase": "Provides guarantees for a single client concerning the consistency of accesses to a data store by that client" },
+          { "page": 39, "phrase": "If a user is mobile and accesses several replicas in a short time" }
+        ]
+      },
+      {
+        "id": "read-your-writes",
+        "title": "Read-your-writes and monotonic writes",
+        "text": "Read-your-writes (also read-my-writes) says a process's own write is always visible to its next read, wherever that read happens — the slides' example is refreshing your own web page and needing the cached copy invalidated. Monotonic-write says a process's writes complete in order, so if it performs w1 then w2, every process observes w1 before w2: FIFO ordering of writes.",
+        "prompt": "What ordering does monotonic-write give a single process's writes?",
+        "answer": "FIFO ordering: all processes observe w1 before w2 when the same process issues them in that order.",
+        "evidence": [
+          { "page": 49, "phrase": "FIFO ordering of writes" },
+          { "page": 54, "phrase": "With this consistency, all cached versions must be invalidated" }
+        ]
+      },
+      {
+        "id": "replica-placement",
+        "title": "Where replicas go",
+        "text": "Replica server location has become mostly a management and commercial issue thanks to large data centers, though it can still matter in wireless or sensor networks. Placement options are permanent replicas (several servers per site or site mirroring), server-initiated replicas created by the data owner to enhance performance, and client-initiated replicas (local caches) that suit mostly-read static data.",
+        "prompt": "Which replica type is best for mostly-read static data, and why is it less attractive now?",
+        "answer": "Client-initiated replicas (local caches); network connectivity improvements have made them less attractive.",
+        "evidence": [
+          { "page": 63, "phrase": "created at the initiative of the owner of the data store" },
+          { "page": 64, "phrase": "Best for mostly-read, static data" }
+        ]
+      },
+      {
+        "id": "update-propagation",
+        "title": "Propagating updates: state, operations, push, pull",
+        "text": "You can propagate state, operations, or just a notification. Invalidation protocols send only a notification that some data changed — little bandwidth, useful when writes greatly outnumber reads. Transferring the new data suits the opposite ratio, and sending logs lets several updates aggregate into one packet. Push-based protocols propagate without being asked (permanent and server-initiated replicas, high read-to-write ratio); pull-based clients request updates up to now; a lease hybrid pushes for a period, then the client polls.",
+        "prompt": "When are invalidation protocols preferable to sending data?",
+        "answer": "When write_count is much larger than read_count — otherwise large updates would be replicated throughout the network without being read.",
+        "evidence": [
+          { "page": 65, "phrase": "Known as invalidation protocols" },
+          { "page": 67, "phrase": "Updates are propagated to other replicas without their asking" }
+        ]
+      },
+      {
+        "id": "consistency-protocols",
+        "title": "Primary-based and replicated-write protocols",
+        "text": "A consistency protocol implements a specific model. Primary-based protocols give every data item a primary that coordinates writes: remote-write (primary-backup) forwards updates to the primary, which fans them out to backups while all reads stay local — a straightforward sequential consistency; local-write moves the primary to the writer, which suits disconnected mobile clients. Replicated-write protocols instead send the operation to all replicas (active replication, needing a sequencer or totally-ordered multicast) or vote with quorums.",
+        "prompt": "How does the local-write protocol support a mobile client?",
+        "answer": "The client locates the primary copy and moves it to its own location, so successive writes run locally while others read; on reconnect it updates the backups.",
+        "evidence": [
+          { "page": 69, "phrase": "Each data item in the data store has an associated primary, which is responsible for coordinating write operations" },
+          { "page": 74, "phrase": "Write operation is sent to all replicas (not the updates)" }
+        ]
+      },
+      {
+        "id": "quorum",
+        "title": "General quorum-based protocols",
+        "text": "Clients assemble a read quorum of Nr replicas and a write quorum of Nw replicas, and the quorums must satisfy Nr + Nw > N to prevent read-write conflicts and Nw > N/2 to prevent write-write conflicts. In the slides' simple scheme a write needs agreement of a majority of replicas and stamps a new version number, while a read contacts a majority and compares version numbers — equal numbers mean the most recent version.",
+        "prompt": "State the two quorum inequalities and what each prevents.",
+        "answer": "Nr + Nw > N prevents read-write conflicts; Nw > N/2 prevents write-write conflicts.",
+        "evidence": [
+          { "page": 75, "phrase": "Clients must send their request and acquire the permission of multiple servers before reading or writing a replicated data item" },
+          { "page": 76, "phrase": "prevents write-write conflicts" }
+        ]
+      }
+    ]
+  },
+  "lectureMap": {
+    "groups": [
+      {
+        "id": "motivation-and-contract",
+        "title": "Why replicate, and what a consistency model promises",
+        "text": "The motivation pages (reliability and performance), the caching examples that show why naive replication wastes bandwidth, the cost of tight consistency, the system model of local copies and propagated writes, and the contract definition of a consistency model.",
+        "evidence": [
+          { "page": 2, "phrase": "In distributed systems we need replication (= repeat) of data for" },
+          { "page": 9, "phrase": "the store promises to work correctly" }
+        ]
+      },
+      {
+        "id": "data-centric-models",
+        "title": "Data-centric models: from strict serializability to eventual",
+        "text": "The hierarchy of consistency models and the data-centric family: strict serializability, serializability, linearizable, sequential, causal, processor, weak order, release and entry consistency, then eventual consistency as the practical endpoint.",
+        "evidence": [
+          { "page": 10, "phrase": "All replicas first need to reach agreement on when exactly an update is to be performed locally" },
+          { "page": 36, "phrase": "Reading stale data for a period of time is acceptable" }
+        ]
+      },
+      {
+        "id": "client-centric-models",
+        "title": "Client-centric models and their four guarantees",
+        "text": "Why client-centric consistency exists (mobile users, single-writer stores), the notation with data-store and version indices, PRAM/FIFO consistency, and the monotonic-read, monotonic-write, read-your-writes and writes-follow-reads guarantees with their mailbox and newsgroup examples.",
+        "evidence": [
+          { "page": 41, "phrase": "Writes executed by a single process are observed by other processes in the order the process executed them" },
+          { "page": 56, "phrase": "Also known as session causality" }
+        ]
+      },
+      {
+        "id": "replica-management",
+        "title": "Replica management: placement and propagation",
+        "text": "Where replicas live (permanent, server-initiated, client-initiated), and how updates travel: state versus operation, invalidation versus transfer, logs, and push, pull and lease-based protocols matched to read/write ratios.",
+        "evidence": [
+          { "page": 62, "phrase": "Several servers in different locations (Site Mirroring )" },
+          { "page": 67, "phrase": "Push or Pull updates?" }
+        ]
+      },
+      {
+        "id": "protocol-families",
+        "title": "Consistency protocols: primary-based and replicated-write",
+        "text": "What a consistency protocol is, primary-based remote-write and local-write variants with their response-time trade-off, active replication with a central sequencer, and quorum-based protocols with their two inequalities.",
+        "evidence": [
+          { "page": 68, "phrase": "A consistency protocol describes an implementation of a specific consistency model" },
+          { "page": 76, "phrase": "General Quorum-based protocols" }
+        ]
+      },
+      {
+        "id": "coherence-and-references",
+        "title": "Coherence, and where to read more",
+        "text": "Coherence as the single-data-item companion of consistency (the copies conform to their model's rules, studied with hardware support in shared-memory caches), followed by the reference list (Jepsen, Wikipedia, Viotti and Vukolić, Kleppmann).",
+        "evidence": [
+          { "page": 78, "phrase": "The copies of a data item are coherent when the various copies conform to the rules as defined by its associated consistency model" },
+          { "page": 79, "phrase": "Other References" }
+        ]
+      }
+    ]
+  }
+}

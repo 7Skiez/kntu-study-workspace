@@ -1,0 +1,884 @@
+{
+  "schemaVersion": 1,
+  "publicationPermission": "pending",
+  "publicationBlocked": true,
+  "sources": [
+    {
+      "id": "professor",
+      "title": "Hamed Khanmirza — Distributed Systems Course",
+      "url": "https://wp.kntu.ac.ir/h.khanmirza/ds.html",
+      "licenseFound": false
+    },
+    {
+      "id": "handbook",
+      "title": "Distributed Systems · Interactive Handbook",
+      "url": "https://distributed-systems-1.vercel.app/",
+      "licenseFound": false
+    }
+  ],
+  "chapters": [
+    {
+      "id": "intro",
+      "number": 1,
+      "title": "Introduction",
+      "deckFile": "01_intro_new.pdf",
+      "fallbackDeckFile": "01_intro.pdf",
+      "summary": "Goals, middleware, transparency, scalability, and distributed-system models.",
+      "chapterUrl": "https://distributed-systems-1.vercel.app/intro/",
+      "deckUrl": "https://wp.kntu.ac.ir/h.khanmirza/ds/01_intro_new.pdf",
+      "downloadedDeckUrl": "https://wp.kntu.ac.ir/h.khanmirza/ds/01_intro.pdf",
+      "fileName": "01_intro.pdf",
+      "bytes": 1396158,
+      "sha256": "4ec58b3d4e54bb9583e0c3e0b3dc2105f142d8f24f0c5445c82289c2c2658256",
+      "pdf": {
+        "url": "https://wp.kntu.ac.ir/h.khanmirza/ds/01_intro.pdf",
+        "fileName": "01_intro.pdf",
+        "kind": "pdf",
+        "localPath": "public/slides/intro.pdf",
+        "bytes": 1396158,
+        "sha256": "4ec58b3d4e54bb9583e0c3e0b3dc2105f142d8f24f0c5445c82289c2c2658256"
+      },
+      "fallback": null
+    },
+    {
+      "id": "architecture",
+      "number": 2,
+      "title": "Architectures",
+      "deckFile": "02_Architecture.pdf",
+      "summary": "Architectural styles, layers, services, peer-to-peer, and deployment.",
+      "chapterUrl": "https://distributed-systems-1.vercel.app/architecture/",
+      "deckUrl": "https://wp.kntu.ac.ir/h.khanmirza/ds/02_Architecture.pdf",
+      "downloadedDeckUrl": "https://wp.kntu.ac.ir/h.khanmirza/ds/02_Architecture.pdf",
+      "fileName": "02_Architecture.pdf",
+      "bytes": 942384,
+      "sha256": "7bfb6fb00c94aab4755899bacbb86b7ab5dd8ebc84736127b8ce9626627756f7",
+      "pdf": {
+        "url": "https://wp.kntu.ac.ir/h.khanmirza/ds/02_Architecture.pdf",
+        "fileName": "02_Architecture.pdf",
+        "kind": "pdf",
+        "localPath": "public/slides/architecture.pdf",
+        "bytes": 942384,
+        "sha256": "7bfb6fb00c94aab4755899bacbb86b7ab5dd8ebc84736127b8ce9626627756f7"
+      },
+      "fallback": null
+    },
+    {
+      "id": "virtualization",
+      "number": 3,
+      "title": "Virtualization & Code Migration",
+      "deckFile": "04_process_virtualiztion.pdf",
+      "summary": "Processes, threads, virtual machines, containers, and migration.",
+      "chapterUrl": "https://distributed-systems-1.vercel.app/virtualization/",
+      "deckUrl": "https://wp.kntu.ac.ir/h.khanmirza/ds/04_process_virtualiztion.pdf",
+      "downloadedDeckUrl": "https://wp.kntu.ac.ir/h.khanmirza/ds/04_process_virtualiztion.pdf",
+      "fileName": "04_process_virtualiztion.pdf",
+      "bytes": 747140,
+      "sha256": "13141a824f5436fc2b08ba8529dc2f4b51ddb8fc547a596c3d036ee4b36263e8",
+      "pdf": {
+        "url": "https://wp.kntu.ac.ir/h.khanmirza/ds/04_process_virtualiztion.pdf",
+        "fileName": "04_process_virtualiztion.pdf",
+        "kind": "pdf",
+        "localPath": "public/slides/virtualization.pdf",
+        "bytes": 747140,
+        "sha256": "13141a824f5436fc2b08ba8529dc2f4b51ddb8fc547a596c3d036ee4b36263e8"
+      },
+      "fallback": null
+    },
+    {
+      "id": "communication",
+      "number": 4,
+      "title": "Communication",
+      "deckFile": "05_communication.pdf",
+      "summary": "RPC, RMI, message queues, shared memory, and multicast.",
+      "chapterUrl": "https://distributed-systems-1.vercel.app/communication/",
+      "deckUrl": "https://wp.kntu.ac.ir/h.khanmirza/ds/05_communication.pdf",
+      "downloadedDeckUrl": "https://wp.kntu.ac.ir/h.khanmirza/ds/05_communication.pdf",
+      "fileName": "05_communication.pdf",
+      "bytes": 1232366,
+      "sha256": "4d3e17e50085b0a1a9ed2afe69dc0fd0b1f2d37bf4f60b49a9e86066be27ad21",
+      "pdf": {
+        "url": "https://wp.kntu.ac.ir/h.khanmirza/ds/05_communication.pdf",
+        "fileName": "05_communication.pdf",
+        "kind": "pdf",
+        "localPath": "public/slides/communication.pdf",
+        "bytes": 1232366,
+        "sha256": "4d3e17e50085b0a1a9ed2afe69dc0fd0b1f2d37bf4f60b49a9e86066be27ad21"
+      },
+      "fallback": null
+    },
+    {
+      "id": "coordination",
+      "number": 5,
+      "title": "Coordination",
+      "deckFile": "06_coordination.pdf",
+      "summary": "Clocks, ordering, mutual exclusion, elections, and snapshots.",
+      "chapterUrl": "https://distributed-systems-1.vercel.app/coordination/",
+      "deckUrl": "https://wp.kntu.ac.ir/h.khanmirza/ds/06_coordination.pdf",
+      "downloadedDeckUrl": "https://wp.kntu.ac.ir/h.khanmirza/ds/06_coordination.pdf",
+      "fileName": "06_coordination.pdf",
+      "bytes": 1463155,
+      "sha256": "07f2887a90298c8998970ef4a74b118d359944c618915ee99e24a148b436f84a",
+      "pdf": {
+        "url": "https://wp.kntu.ac.ir/h.khanmirza/ds/06_coordination.pdf",
+        "fileName": "06_coordination.pdf",
+        "kind": "pdf",
+        "localPath": "public/slides/coordination.pdf",
+        "bytes": 1463155,
+        "sha256": "07f2887a90298c8998970ef4a74b118d359944c618915ee99e24a148b436f84a"
+      },
+      "fallback": null
+    },
+    {
+      "id": "naming",
+      "number": 6,
+      "title": "Naming",
+      "deckFile": "07_naming.pdf",
+      "summary": "Flat and structured naming, DHTs, CDNs, and peer-to-peer lookup.",
+      "chapterUrl": "https://distributed-systems-1.vercel.app/naming/",
+      "deckUrl": "https://wp.kntu.ac.ir/h.khanmirza/ds/07_naming.pdf",
+      "downloadedDeckUrl": "https://wp.kntu.ac.ir/h.khanmirza/ds/07_naming.pdf",
+      "fileName": "07_naming.pdf",
+      "bytes": 1354117,
+      "sha256": "3b8c8518f8e34b667b36f346291afbe12d824b9f52a37cc5d2552c5b466c05c8",
+      "pdf": {
+        "url": "https://wp.kntu.ac.ir/h.khanmirza/ds/07_naming.pdf",
+        "fileName": "07_naming.pdf",
+        "kind": "pdf",
+        "localPath": "public/slides/naming.pdf",
+        "bytes": 1354117,
+        "sha256": "3b8c8518f8e34b667b36f346291afbe12d824b9f52a37cc5d2552c5b466c05c8"
+      },
+      "fallback": null
+    },
+    {
+      "id": "consistency",
+      "number": 7,
+      "title": "Replication & Consistency",
+      "deckFile": "08_consistency.pdf",
+      "summary": "Data- and client-centric consistency models and protocols.",
+      "chapterUrl": "https://distributed-systems-1.vercel.app/consistency/",
+      "deckUrl": "https://wp.kntu.ac.ir/h.khanmirza/ds/08_consistency.pdf",
+      "downloadedDeckUrl": "https://wp.kntu.ac.ir/h.khanmirza/ds/08_consistency.pdf",
+      "fileName": "08_consistency.pdf",
+      "bytes": 667581,
+      "sha256": "5379b91f381835f8c6c60bfb9752855048a5cbf653cff1ed7e6e15576f11001b",
+      "pdf": {
+        "url": "https://wp.kntu.ac.ir/h.khanmirza/ds/08_consistency.pdf",
+        "fileName": "08_consistency.pdf",
+        "kind": "pdf",
+        "localPath": "public/slides/consistency.pdf",
+        "bytes": 667581,
+        "sha256": "5379b91f381835f8c6c60bfb9752855048a5cbf653cff1ed7e6e15576f11001b"
+      },
+      "fallback": null
+    },
+    {
+      "id": "fault-tolerance",
+      "number": 8,
+      "title": "Fault Tolerance I",
+      "deckFile": "09_fault_tolerance.pdf",
+      "summary": "Failure models, redundancy, distributed commit, Paxos, and Raft.",
+      "chapterUrl": "https://distributed-systems-1.vercel.app/fault-tolerance/",
+      "deckUrl": "https://wp.kntu.ac.ir/h.khanmirza/ds/09_fault_tolerance.pdf",
+      "downloadedDeckUrl": "https://wp.kntu.ac.ir/h.khanmirza/ds/09_fault_tolerance.pdf",
+      "fileName": "09_fault_tolerance.pdf",
+      "bytes": 1155491,
+      "sha256": "d33df4bc953e81c42896aa5c3dddd108c77583548b59ed101f63148ad67ae8ae",
+      "pdf": {
+        "url": "https://wp.kntu.ac.ir/h.khanmirza/ds/09_fault_tolerance.pdf",
+        "fileName": "09_fault_tolerance.pdf",
+        "kind": "pdf",
+        "localPath": "public/slides/fault-tolerance.pdf",
+        "bytes": 1155491,
+        "sha256": "d33df4bc953e81c42896aa5c3dddd108c77583548b59ed101f63148ad67ae8ae"
+      },
+      "fallback": null
+    },
+    {
+      "id": "byzantine",
+      "number": 9,
+      "title": "Fault Tolerance II",
+      "deckFile": "10_fault_tolerance_2.pdf",
+      "summary": "Byzantine failures, signed messages, and PBFT.",
+      "chapterUrl": "https://distributed-systems-1.vercel.app/byzantine/",
+      "deckUrl": "https://wp.kntu.ac.ir/h.khanmirza/ds/10_fault_tolerance_2.pdf",
+      "downloadedDeckUrl": "https://wp.kntu.ac.ir/h.khanmirza/ds/10_fault_tolerance_2.pdf",
+      "fileName": "10_fault_tolerance_2.pdf",
+      "bytes": 710457,
+      "sha256": "1fd6136b1b0fc1383ff1ca71551b7318dfbc0ec4f28318d545901c3dfa8e0de6",
+      "pdf": {
+        "url": "https://wp.kntu.ac.ir/h.khanmirza/ds/10_fault_tolerance_2.pdf",
+        "fileName": "10_fault_tolerance_2.pdf",
+        "kind": "pdf",
+        "localPath": "public/slides/byzantine.pdf",
+        "bytes": 710457,
+        "sha256": "1fd6136b1b0fc1383ff1ca71551b7318dfbc0ec4f28318d545901c3dfa8e0de6"
+      },
+      "fallback": null
+    },
+    {
+      "id": "dfs",
+      "number": 10,
+      "title": "Distributed File Systems",
+      "deckFile": "11_dfs.pdf",
+      "summary": "NFS, AFS, Coda, and the Google File System.",
+      "chapterUrl": "https://distributed-systems-1.vercel.app/dfs/",
+      "deckUrl": "https://wp.kntu.ac.ir/h.khanmirza/ds/11_dfs.pdf",
+      "downloadedDeckUrl": "https://wp.kntu.ac.ir/h.khanmirza/ds/11_dfs.pdf",
+      "fileName": "11_dfs.pdf",
+      "bytes": 670959,
+      "sha256": "6f30a533137089ecb28a6df12846d3ae564799b4cd8b0ead151383b0307276e5",
+      "pdf": {
+        "url": "https://wp.kntu.ac.ir/h.khanmirza/ds/11_dfs.pdf",
+        "fileName": "11_dfs.pdf",
+        "kind": "pdf",
+        "localPath": "public/slides/dfs.pdf",
+        "bytes": 670959,
+        "sha256": "6f30a533137089ecb28a6df12846d3ae564799b4cd8b0ead151383b0307276e5"
+      },
+      "fallback": null
+    },
+    {
+      "id": "nosql",
+      "number": 11,
+      "title": "NoSQL & Amazon Dynamo",
+      "deckFile": "12_nosql_dynamo.pdf",
+      "summary": "NoSQL models, partitioning, replication, and Dynamo.",
+      "chapterUrl": "https://distributed-systems-1.vercel.app/nosql/",
+      "deckUrl": "https://wp.kntu.ac.ir/h.khanmirza/ds/12_nosql_dynamo.pdf",
+      "downloadedDeckUrl": "https://wp.kntu.ac.ir/h.khanmirza/ds/12_nosql_dynamo.pdf",
+      "fileName": "12_nosql_dynamo.pdf",
+      "bytes": 715909,
+      "sha256": "fb53634259fd99cf7ad9ced8a8c80234f51f19fadd11735e2508963b21bee041",
+      "pdf": {
+        "url": "https://wp.kntu.ac.ir/h.khanmirza/ds/12_nosql_dynamo.pdf",
+        "fileName": "12_nosql_dynamo.pdf",
+        "kind": "pdf",
+        "localPath": "public/slides/nosql.pdf",
+        "bytes": 715909,
+        "sha256": "fb53634259fd99cf7ad9ced8a8c80234f51f19fadd11735e2508963b21bee041"
+      },
+      "fallback": null
+    },
+    {
+      "id": "blockchain",
+      "number": 12,
+      "title": "Blockchain",
+      "deckFile": "13_blockchain.pdf",
+      "summary": "Distributed ledgers, cryptocurrencies, and consensus.",
+      "chapterUrl": "https://distributed-systems-1.vercel.app/blockchain/",
+      "deckUrl": "https://wp.kntu.ac.ir/h.khanmirza/ds/13_blockchain.pdf",
+      "downloadedDeckUrl": "https://wp.kntu.ac.ir/h.khanmirza/ds/13_blockchain.pdf",
+      "fileName": "13_blockchain.pdf",
+      "bytes": 1602933,
+      "sha256": "d705758ee65cb2e4751e720c8b339860089cd6a06aed8834fa36145ceb9e6ba7",
+      "pdf": {
+        "url": "https://wp.kntu.ac.ir/h.khanmirza/ds/13_blockchain.pdf",
+        "fileName": "13_blockchain.pdf",
+        "kind": "pdf",
+        "localPath": "public/slides/blockchain.pdf",
+        "bytes": 1602933,
+        "sha256": "d705758ee65cb2e4751e720c8b339860089cd6a06aed8834fa36145ceb9e6ba7"
+      },
+      "fallback": null
+    }
+  ],
+  "handbook": [
+    {
+      "url": "https://distributed-systems-1.vercel.app/",
+      "kind": "html",
+      "sections": [],
+      "localPath": "99 - Source/handbook/original/handbook/index.html",
+      "bytes": 92992,
+      "sha256": "24cb03268c34ca60a31e8085edc6b33085be0442dc713422a0b3fd8c5a10c321"
+    },
+    {
+      "url": "https://distributed-systems-1.vercel.app/intro/",
+      "kind": "html",
+      "sections": [
+        "map",
+        "definition",
+        "middleware",
+        "resource-sharing",
+        "transparency",
+        "openness",
+        "scalability",
+        "types",
+        "cloud",
+        "information",
+        "pervasive",
+        "bonus",
+        "exam-cards",
+        "quiz"
+      ],
+      "localPath": "99 - Source/handbook/original/handbook/intro.html",
+      "bytes": 387179,
+      "sha256": "6cb4bece1dfe91a27496a5cf47e0559ecc25337079842f5951098d9fd213cb8b"
+    },
+    {
+      "url": "https://distributed-systems-1.vercel.app/architecture/",
+      "kind": "html",
+      "sections": [
+        "map",
+        "styles",
+        "layered",
+        "soa",
+        "pubsub",
+        "middleware",
+        "p2p",
+        "hybrid",
+        "exam-cards",
+        "quiz"
+      ],
+      "localPath": "99 - Source/handbook/original/handbook/architecture.html",
+      "bytes": 335423,
+      "sha256": "61d5eb3c7a12efba20736000f01753039bc2279146f225ae2661065efc2a798b"
+    },
+    {
+      "url": "https://distributed-systems-1.vercel.app/virtualization/",
+      "kind": "html",
+      "sections": [
+        "map",
+        "virtualization",
+        "process-vm",
+        "vmm",
+        "full-para",
+        "containers",
+        "other",
+        "why-migrate",
+        "paradigms",
+        "hetero",
+        "exam-cards",
+        "quiz"
+      ],
+      "localPath": "99 - Source/handbook/original/handbook/virtualization.html",
+      "bytes": 335855,
+      "sha256": "139299ff647d0a71603e4ae9c7c1643021944c4656a5a5caeba91d35c6cdacc7"
+    },
+    {
+      "url": "https://distributed-systems-1.vercel.app/communication/",
+      "kind": "html",
+      "sections": [
+        "map",
+        "layers",
+        "types",
+        "rpc",
+        "marshalling",
+        "rmi",
+        "rpc-failures",
+        "mom",
+        "mpi-dsm",
+        "tuple-spaces",
+        "multicast",
+        "gossip",
+        "bonus",
+        "exam-cards",
+        "quiz"
+      ],
+      "localPath": "99 - Source/handbook/original/handbook/communication.html",
+      "bytes": 416250,
+      "sha256": "f44b050809c4e9c2c74934e5b26897f016f35ab7410b5fbc03eb481fb448262c"
+    },
+    {
+      "url": "https://distributed-systems-1.vercel.app/coordination/",
+      "kind": "html",
+      "sections": [
+        "map",
+        "why",
+        "physical-clocks",
+        "measuring-time",
+        "sync-algorithms",
+        "wsn",
+        "lamport",
+        "total-order",
+        "vector",
+        "mutex",
+        "election",
+        "snapshots",
+        "debugging",
+        "bonus",
+        "exam-cards",
+        "quiz"
+      ],
+      "localPath": "99 - Source/handbook/original/handbook/coordination.html",
+      "bytes": 447004,
+      "sha256": "e52080ac813bc689ff296ba37d2dc08eeaea3bf233a54afdf6e3c2603398f6ff"
+    },
+    {
+      "url": "https://distributed-systems-1.vercel.app/naming/",
+      "kind": "html",
+      "sections": [
+        "map",
+        "names",
+        "flat",
+        "dht",
+        "structured",
+        "cdn",
+        "p2p",
+        "bittorrent",
+        "structured-p2p",
+        "ccn",
+        "bonus",
+        "exam-cards",
+        "quiz"
+      ],
+      "localPath": "99 - Source/handbook/original/handbook/naming.html",
+      "bytes": 426890,
+      "sha256": "0a74ae2bf466bc76e0d31ebd9aa2a9c15a7adf94a0a06189f5de989d42222a36"
+    },
+    {
+      "url": "https://distributed-systems-1.vercel.app/consistency/",
+      "kind": "html",
+      "sections": [
+        "map",
+        "why",
+        "models",
+        "data-centric",
+        "checker",
+        "eventual",
+        "client-centric",
+        "placement",
+        "distribution",
+        "protocols",
+        "quorum",
+        "bonus",
+        "exam-cards",
+        "quiz"
+      ],
+      "localPath": "99 - Source/handbook/original/handbook/consistency.html",
+      "bytes": 431213,
+      "sha256": "c19d5fc09906d63f18fab1d47d935cc3e4c902ca39ef6092a8edd46e4da85a03"
+    },
+    {
+      "url": "https://distributed-systems-1.vercel.app/fault-tolerance/",
+      "kind": "html",
+      "sections": [
+        "map",
+        "dependability",
+        "failures",
+        "redundancy",
+        "consensus",
+        "commit",
+        "flp",
+        "paxos",
+        "raft",
+        "bonus",
+        "exam-cards",
+        "quiz"
+      ],
+      "localPath": "99 - Source/handbook/original/handbook/fault-tolerance.html",
+      "bytes": 354801,
+      "sha256": "d81f5bcdd9208489b91f69525f2f360285ebc8868ff30f00d25356947af60386"
+    },
+    {
+      "url": "https://distributed-systems-1.vercel.app/byzantine/",
+      "kind": "html",
+      "sections": [
+        "map",
+        "byzantine",
+        "generals",
+        "om",
+        "sm",
+        "pbft",
+        "consensus-map",
+        "cap",
+        "bonus",
+        "exam-cards",
+        "quiz"
+      ],
+      "localPath": "99 - Source/handbook/original/handbook/byzantine.html",
+      "bytes": 275256,
+      "sha256": "946e846e6d92e485c5aa12db98eefd87d5c1e548623617e650b34fea835188f4"
+    },
+    {
+      "url": "https://distributed-systems-1.vercel.app/dfs/",
+      "kind": "html",
+      "sections": [
+        "map",
+        "why",
+        "architectures",
+        "nfs",
+        "afs",
+        "coda",
+        "semantics",
+        "caching",
+        "coda-replication",
+        "gfs",
+        "gfs-ops",
+        "bonus",
+        "exam-cards",
+        "quiz"
+      ],
+      "localPath": "99 - Source/handbook/original/handbook/dfs.html",
+      "bytes": 415721,
+      "sha256": "33ea8f64acb74725088a1010696eedb64ac1ffaa74ff36c516bb606c5acc3f23"
+    },
+    {
+      "url": "https://distributed-systems-1.vercel.app/nosql/",
+      "kind": "html",
+      "sections": [
+        "map",
+        "rdbms",
+        "scale",
+        "nosql",
+        "models",
+        "dynamo",
+        "partition",
+        "versioning",
+        "quorum",
+        "failures",
+        "membership",
+        "bonus",
+        "exam-cards",
+        "quiz"
+      ],
+      "localPath": "99 - Source/handbook/original/handbook/nosql.html",
+      "bytes": 412755,
+      "sha256": "efd267154a65efb1d7f0bd65694f659ee93d1f4215311f2d456e24d095c5bbe7"
+    },
+    {
+      "url": "https://distributed-systems-1.vercel.app/blockchain/",
+      "kind": "html",
+      "sections": [
+        "map",
+        "ledger",
+        "crypto",
+        "chain",
+        "elements",
+        "types",
+        "contracts",
+        "currency",
+        "consensus",
+        "pow",
+        "pos",
+        "others",
+        "bft",
+        "bonus",
+        "exam-cards",
+        "quiz"
+      ],
+      "localPath": "99 - Source/handbook/original/handbook/blockchain.html",
+      "bytes": 442450,
+      "sha256": "33dead83ec603aaa59ef94648835f57fbc771e76b1bf57a6deae56f57535b765"
+    },
+    {
+      "url": "https://distributed-systems-1.vercel.app/map/",
+      "kind": "html",
+      "sections": [],
+      "localPath": "99 - Source/handbook/original/handbook/map.html",
+      "bytes": 121537,
+      "sha256": "18405a70b59f9954070fe52bdf728a09f44d57518715d20b681e6bb37db604b6"
+    }
+  ],
+  "assets": [
+    {
+      "url": "https://distributed-systems-1.vercel.app/_next/static/media/07a39a8a4660cc7c-s.p.0r6juujl39pe6.woff2",
+      "kind": "asset",
+      "sha256": "5f3d6ad60f29d6cb708414ec6887163d63bf197377ef5417d2483ff31ace6c3b",
+      "localPath": "99 - Source/handbook/original/_next/static/media/07a39a8a4660cc7c-s.p.0r6juujl39pe6.woff2",
+      "bytes": 23108
+    },
+    {
+      "url": "https://distributed-systems-1.vercel.app/_next/static/media/605ce01b664af129-s.p.0wgildi0cnwt9.woff2",
+      "kind": "asset",
+      "sha256": "9b6f5ff45b278c744b5f379a2c4ecbaf858a842b8eaf82ac8d21b699ca16c608",
+      "localPath": "99 - Source/handbook/original/_next/static/media/605ce01b664af129-s.p.0wgildi0cnwt9.woff2",
+      "bytes": 29288
+    },
+    {
+      "url": "https://distributed-systems-1.vercel.app/_next/static/chunks/38uj6xm43dgmw.css",
+      "kind": "asset",
+      "sha256": "a9c421b8cee43c2968c3bdccd4fc59f003aeb427ffcac69f277fb9dd89bf6115",
+      "localPath": "99 - Source/handbook/original/_next/static/chunks/38uj6xm43dgmw.css",
+      "bytes": 57419
+    },
+    {
+      "url": "https://distributed-systems-1.vercel.app/_next/static/chunks/2-udbph09zzod.js",
+      "kind": "asset",
+      "sha256": "11f3cdd96d3c963967c99354a431b66758cc313520d0d6ff0cb9675bc0985a9d",
+      "localPath": "99 - Source/handbook/original/_next/static/chunks/2-udbph09zzod.js",
+      "bytes": 5600
+    },
+    {
+      "url": "https://distributed-systems-1.vercel.app/_next/static/chunks/07p617es3wpe4.js",
+      "kind": "asset",
+      "sha256": "53ccc8cdc4808c329989e0f70d3438d78db462d937f4875ab1a5197c9d325477",
+      "localPath": "99 - Source/handbook/original/_next/static/chunks/07p617es3wpe4.js",
+      "bytes": 29263
+    },
+    {
+      "url": "https://distributed-systems-1.vercel.app/_next/static/chunks/3vjq_p03x-2ve.js",
+      "kind": "asset",
+      "sha256": "787dc790434fd1c6bcfbf0af99c4f90dec3340b6d434d594b6bdaae9f3e65a07",
+      "localPath": "99 - Source/handbook/original/_next/static/chunks/3vjq_p03x-2ve.js",
+      "bytes": 229046
+    },
+    {
+      "url": "https://distributed-systems-1.vercel.app/_next/static/chunks/3e5dfrbkt9f6d.js",
+      "kind": "asset",
+      "sha256": "63c174375b26d765f44c6d555a98b3124e75140accebbb46de1718be2651870c",
+      "localPath": "99 - Source/handbook/original/_next/static/chunks/3e5dfrbkt9f6d.js",
+      "bytes": 169987
+    },
+    {
+      "url": "https://distributed-systems-1.vercel.app/_next/static/chunks/turbopack-2u1d16houkiyo.js",
+      "kind": "asset",
+      "sha256": "d5cb345dec8e9d5d25ca933eb5dde165d16ad6b12645b3eafd3af9989cc60ad6",
+      "localPath": "99 - Source/handbook/original/_next/static/chunks/turbopack-2u1d16houkiyo.js",
+      "bytes": 10435
+    },
+    {
+      "url": "https://distributed-systems-1.vercel.app/_next/static/chunks/2x2q8i_4m3uom.js",
+      "kind": "asset",
+      "sha256": "029b60b65c5db8fbba908ca63592c62351e527f03d292a8574503649ba92ae28",
+      "localPath": "99 - Source/handbook/original/_next/static/chunks/2x2q8i_4m3uom.js",
+      "bytes": 14090
+    },
+    {
+      "url": "https://distributed-systems-1.vercel.app/_next/static/chunks/2ggc3r16po5f8.js",
+      "kind": "asset",
+      "sha256": "e345c5b0880f6c1500867a9ab165390ab5f1183f1d6929317f753a0402e8b7f3",
+      "localPath": "99 - Source/handbook/original/_next/static/chunks/2ggc3r16po5f8.js",
+      "bytes": 67330
+    },
+    {
+      "url": "https://distributed-systems-1.vercel.app/_next/static/chunks/0cz1d0mv5g_q7.js",
+      "kind": "asset",
+      "sha256": "0973c1d64c88adc8e3c950410cb58b288f72118d5965b78049438deb8f2f9683",
+      "localPath": "99 - Source/handbook/original/_next/static/chunks/0cz1d0mv5g_q7.js",
+      "bytes": 112594
+    },
+    {
+      "url": "https://distributed-systems-1.vercel.app/logo-full.png",
+      "kind": "asset",
+      "sha256": "8958a533bf6d1ed2ff8228334203c1fd324c3520c54efeb11fc1bb5241037455",
+      "localPath": "99 - Source/handbook/original/logo-full.png",
+      "bytes": 133912
+    },
+    {
+      "url": "https://distributed-systems-1.vercel.app/logo-mark.png",
+      "kind": "asset",
+      "sha256": "1a8f7bdb2af9d7a1205fcbcdc68844edad29a3b49bd2565e90a474d642daebad",
+      "localPath": "99 - Source/handbook/original/logo-mark.png",
+      "bytes": 118114
+    },
+    {
+      "url": "https://distributed-systems-1.vercel.app/favicon.ico?favicon.1xdl4-84gqu3p.ico",
+      "kind": "asset",
+      "sha256": "ed814a24c479b67e7d8e18c08a56270570de2806771b0d15486eeed7c5f7e89c",
+      "localPath": "99 - Source/handbook/original/favicon.ico",
+      "bytes": 10708
+    },
+    {
+      "url": "https://distributed-systems-1.vercel.app/icon.png?icon.1m7w5jd86g3o7.png",
+      "kind": "asset",
+      "sha256": "16bc3c444a7c84293a30a88aa89028bf34ce4957f7df9e3e47f2c080208a9e27",
+      "localPath": "99 - Source/handbook/original/icon.png",
+      "bytes": 86383
+    },
+    {
+      "url": "https://distributed-systems-1.vercel.app/apple-icon.png?apple-icon.33-3k_ll65wyr.png",
+      "kind": "asset",
+      "sha256": "b84dccb3cb627a60c6b681a26dac1341ff698ded8170d443b39b3ef91c7148f9",
+      "localPath": "99 - Source/handbook/original/apple-icon.png",
+      "bytes": 16243
+    },
+    {
+      "url": "https://distributed-systems-1.vercel.app/_next/static/chunks/1_2qtcfm9ofm8.js",
+      "kind": "asset",
+      "sha256": "61a21f5aa822878847ccb75f7cc9ee08085c878615566cfa131db9797903be7d",
+      "localPath": "99 - Source/handbook/original/_next/static/chunks/1_2qtcfm9ofm8.js",
+      "bytes": 28079
+    },
+    {
+      "url": "https://distributed-systems-1.vercel.app/_next/static/chunks/19jwfqzqkab79.js",
+      "kind": "asset",
+      "sha256": "0874a5e83701fa47ae28b26f522ba1511960219f4e0c199fa53309c4e27f7121",
+      "localPath": "99 - Source/handbook/original/_next/static/chunks/19jwfqzqkab79.js",
+      "bytes": 53239
+    },
+    {
+      "url": "https://distributed-systems-1.vercel.app/_next/static/chunks/0oixlzw35ewgj.js",
+      "kind": "asset",
+      "sha256": "0b3056293923dd6af98c818ee461e62180cd29fe2b63cb0d97fa91b44a401fe8",
+      "localPath": "99 - Source/handbook/original/_next/static/chunks/0oixlzw35ewgj.js",
+      "bytes": 40310
+    },
+    {
+      "url": "https://distributed-systems-1.vercel.app/_next/static/chunks/13f4y1i67r5of.js",
+      "kind": "asset",
+      "sha256": "07a18203ddb963954e897515e21d1e54878ec984581e3d8df9b6d4ed2de139b2",
+      "localPath": "99 - Source/handbook/original/_next/static/chunks/13f4y1i67r5of.js",
+      "bytes": 5914
+    },
+    {
+      "url": "https://distributed-systems-1.vercel.app/_next/static/chunks/1ismud2zi6fyf.js",
+      "kind": "asset",
+      "sha256": "04ba3ea6d699187cf1fd3ad37b62453f1da4e5de694745881fc647b1b8e6e433",
+      "localPath": "99 - Source/handbook/original/_next/static/chunks/1ismud2zi6fyf.js",
+      "bytes": 2681
+    },
+    {
+      "url": "https://distributed-systems-1.vercel.app/_next/static/chunks/0wnfaa5kjz5az.js",
+      "kind": "asset",
+      "sha256": "772926e9f41c54514d8a725865a086b028f833d3137fe7530ab421677d2a3370",
+      "localPath": "99 - Source/handbook/original/_next/static/chunks/0wnfaa5kjz5az.js",
+      "bytes": 12888
+    },
+    {
+      "url": "https://distributed-systems-1.vercel.app/_next/static/chunks/39keflg1valc6.js",
+      "kind": "asset",
+      "sha256": "19cad86fe00dd050b19afd84657e53b3752a66a3dec53372c1af2b385ab31b1b",
+      "localPath": "99 - Source/handbook/original/_next/static/chunks/39keflg1valc6.js",
+      "bytes": 50079
+    },
+    {
+      "url": "https://distributed-systems-1.vercel.app/_next/static/chunks/0ywtpj3jmx_k2.js",
+      "kind": "asset",
+      "sha256": "688088416c52bb49efb7524db242260a982da05289a40de25b56ee28b927a911",
+      "localPath": "99 - Source/handbook/original/_next/static/chunks/0ywtpj3jmx_k2.js",
+      "bytes": 176
+    },
+    {
+      "url": "https://distributed-systems-1.vercel.app/_next/static/chunks/0ps01bk5pl9e2.js",
+      "kind": "asset",
+      "sha256": "0425f21f7b7e1fa8e88404e7eee3e96712a1c7951b105d3763b7bbd473e2758b",
+      "localPath": "99 - Source/handbook/original/_next/static/chunks/0ps01bk5pl9e2.js",
+      "bytes": 79918
+    },
+    {
+      "url": "https://distributed-systems-1.vercel.app/_next/static/chunks/3gcw-vhh27zq0.js",
+      "kind": "asset",
+      "sha256": "e534f8373de55235fbfd10e47ac6fd617cf85eea90f524c32ed39b63673cfc30",
+      "localPath": "99 - Source/handbook/original/_next/static/chunks/3gcw-vhh27zq0.js",
+      "bytes": 4266
+    },
+    {
+      "url": "https://distributed-systems-1.vercel.app/_next/static/chunks/1zufbzn5b3nxa.js",
+      "kind": "asset",
+      "sha256": "87961e498505846b6d27660556b1bf7201f948babc7ca6f82e7bbf0f0308eea3",
+      "localPath": "99 - Source/handbook/original/_next/static/chunks/1zufbzn5b3nxa.js",
+      "bytes": 41547
+    },
+    {
+      "url": "https://distributed-systems-1.vercel.app/_next/static/chunks/1d0oisibeyyp5.js",
+      "kind": "asset",
+      "sha256": "eafe4b2610f36049159ec6e78056704daefe6b7d1499c59ca5fa6b4f843f27e7",
+      "localPath": "99 - Source/handbook/original/_next/static/chunks/1d0oisibeyyp5.js",
+      "bytes": 37338
+    },
+    {
+      "url": "https://distributed-systems-1.vercel.app/_next/static/chunks/37egub4yd2fgt.js",
+      "kind": "asset",
+      "sha256": "8c8207134895564d79cfee578f995fc567aa4003b589efca50143f8daab1bf62",
+      "localPath": "99 - Source/handbook/original/_next/static/chunks/37egub4yd2fgt.js",
+      "bytes": 33891
+    },
+    {
+      "url": "https://distributed-systems-1.vercel.app/_next/static/chunks/33f251bkogs9b.js",
+      "kind": "asset",
+      "sha256": "b591c247a0632fde1d1c517f431fe9b8e9ce7794b04b89498abb8c2c8c82c77e",
+      "localPath": "99 - Source/handbook/original/_next/static/chunks/33f251bkogs9b.js",
+      "bytes": 15009
+    },
+    {
+      "url": "https://distributed-systems-1.vercel.app/_next/static/chunks/35v4wqqewshkf.js",
+      "kind": "asset",
+      "sha256": "0640781a55e025bc83eca2bd5f7922f554ad1b58e7e0199c27973f4c0660ded5",
+      "localPath": "99 - Source/handbook/original/_next/static/chunks/35v4wqqewshkf.js",
+      "bytes": 27829
+    },
+    {
+      "url": "https://distributed-systems-1.vercel.app/_next/static/chunks/0kkl5qv57bstr.js",
+      "kind": "asset",
+      "sha256": "796deaaa72693662f2cf1c448980abe4820fac053d9174b42a3346dbf5682423",
+      "localPath": "99 - Source/handbook/original/_next/static/chunks/0kkl5qv57bstr.js",
+      "bytes": 59911
+    },
+    {
+      "url": "https://distributed-systems-1.vercel.app/_next/static/chunks/2sdbb2hpikrac.js",
+      "kind": "asset",
+      "sha256": "3826a17c7b045739c4ebe9f693d17d2ffe462d0a40cd6b32d7324a1f97fc346d",
+      "localPath": "99 - Source/handbook/original/_next/static/chunks/2sdbb2hpikrac.js",
+      "bytes": 15692
+    },
+    {
+      "url": "https://distributed-systems-1.vercel.app/_next/static/chunks/2d7gs76ng2ulj.js",
+      "kind": "asset",
+      "sha256": "5bfc8c62acaa3655983e01268550c5ce15dfadc1cdf7ade3313d17f6ffbcfba8",
+      "localPath": "99 - Source/handbook/original/_next/static/chunks/2d7gs76ng2ulj.js",
+      "bytes": 38246
+    },
+    {
+      "url": "https://distributed-systems-1.vercel.app/_next/static/media/4f6667dd39116621-s.3p2_lha1f2xer.woff2",
+      "kind": "asset",
+      "sha256": "b7a545bbb08256bd809f11cfe66d88da3e22d169ea4407737b1ef0ec1ed3d791",
+      "localPath": "99 - Source/handbook/original/_next/static/media/4f6667dd39116621-s.3p2_lha1f2xer.woff2",
+      "bytes": 7252
+    },
+    {
+      "url": "https://distributed-systems-1.vercel.app/_next/static/media/07935285219a259d-s.1qq4vpdcun5oj.woff2",
+      "kind": "asset",
+      "sha256": "6129fc8571c3e0cb0a4c41f5160c974a843b055009dc4ad8858bd808e18a2d86",
+      "localPath": "99 - Source/handbook/original/_next/static/media/07935285219a259d-s.1qq4vpdcun5oj.woff2",
+      "bytes": 14900
+    },
+    {
+      "url": "https://distributed-systems-1.vercel.app/_next/static/media/f58031ded4338640-s.390ncx5urfkfu.woff2",
+      "kind": "asset",
+      "sha256": "f689f638f29fff460a2d5749edb5d5c38d7bef0389f32032d871f23fc6ebb008",
+      "localPath": "99 - Source/handbook/original/_next/static/media/f58031ded4338640-s.390ncx5urfkfu.woff2",
+      "bytes": 7968
+    },
+    {
+      "url": "https://distributed-systems-1.vercel.app/_next/static/media/77814b00d5ca94a4-s.21jp631_3pja2.woff2",
+      "kind": "asset",
+      "sha256": "58a6b173d5ca1dec92166ea3c6cb1a84a4144556d10928ac14e8e6b40e4787bd",
+      "localPath": "99 - Source/handbook/original/_next/static/media/77814b00d5ca94a4-s.21jp631_3pja2.woff2",
+      "bytes": 16540
+    },
+    {
+      "url": "https://distributed-systems-1.vercel.app/_next/static/media/b0c6b664fd57c2c6-s.31988l_ccedte.woff2",
+      "kind": "asset",
+      "sha256": "e27f657e38d52887baa3b6b2f812bef93dfdd356f0810e40edd4ee284cc7e9f6",
+      "localPath": "99 - Source/handbook/original/_next/static/media/b0c6b664fd57c2c6-s.31988l_ccedte.woff2",
+      "bytes": 6204
+    },
+    {
+      "url": "https://distributed-systems-1.vercel.app/_next/static/media/6e342921ee4dcd9d-s.2tuy5pz7dlieh.woff2",
+      "kind": "asset",
+      "sha256": "75b3bedbebc35f347c0ae3b416aa871941555357e7b0f83767eb5987875589ed",
+      "localPath": "99 - Source/handbook/original/_next/static/media/6e342921ee4dcd9d-s.2tuy5pz7dlieh.woff2",
+      "bytes": 12872
+    },
+    {
+      "url": "https://distributed-systems-1.vercel.app/_next/static/media/2bb852295097cd96-s.2dbetqa9o8jxf.woff2",
+      "kind": "asset",
+      "sha256": "d67e4a94ba498635f764ddca7d1ec4271f5642f032eb24b426764480f66f8497",
+      "localPath": "99 - Source/handbook/original/_next/static/media/2bb852295097cd96-s.2dbetqa9o8jxf.woff2",
+      "bytes": 5892
+    },
+    {
+      "url": "https://distributed-systems-1.vercel.app/_next/static/media/9eb5a876700c0028-s.1uyisp29ctx0d.woff2",
+      "kind": "asset",
+      "sha256": "16e1d48b6dd29eb240aec5db36184eb182933c082cd43de7f35af686d58087d2",
+      "localPath": "99 - Source/handbook/original/_next/static/media/9eb5a876700c0028-s.1uyisp29ctx0d.woff2",
+      "bytes": 7728
+    },
+    {
+      "url": "https://distributed-systems-1.vercel.app/_next/static/media/2a04751c893bf294-s.1rgnod-3esatf.woff2",
+      "kind": "asset",
+      "sha256": "745994b5cd950ec201b66526375f057d540847cccfc70f4f24f5f571d26d3923",
+      "localPath": "99 - Source/handbook/original/_next/static/media/2a04751c893bf294-s.1rgnod-3esatf.woff2",
+      "bytes": 14712
+    },
+    {
+      "url": "https://distributed-systems-1.vercel.app/_next/static/chunks/0ferakg0dy2dv.js",
+      "kind": "asset",
+      "sha256": "8ffbada1355d1d046652aa37fdda9ccc66c0d98caa50e5bf0940119c6b9efe85",
+      "localPath": "99 - Source/handbook/original/_next/static/chunks/0ferakg0dy2dv.js",
+      "bytes": 453136
+    }
+  ],
+  "errors": []
+}

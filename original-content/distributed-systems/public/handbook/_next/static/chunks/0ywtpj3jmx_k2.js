@@ -1,0 +1,1 @@
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,90284,t=>{"use strict";t.s(["f",0,t=>Math.round(100*t)/100])}]);

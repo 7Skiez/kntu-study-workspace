@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "study-guide-source-notes.schema.json",
+  "title": "Native study guide source notes",
+  "description": "Schema for the hand-authored source notes in 99 - Source/study-guide/. Each chapter file (intro.json ... blockchain.json) validates against the chapterNote document shape below. aliases.json validates against $defs/aliases. Evidence rule: every evidence.phrase must occur exactly once, on the stated evidence.page, in that chapter's deck text recorded in public/slides/index.json (page text whitespace-normalized to single spaces). Page numbers are never written by hand; they are endpoints of verified phrase matches.",
+  "type": "object",
+  "required": ["schemaVersion", "chapterId", "number", "title", "examSprint", "studySheet", "lectureMap"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "chapterId": { "$ref": "#/$defs/entryId" },
+    "number": { "type": "integer", "minimum": 1, "maximum": 12 },
+    "title": { "type": "string", "minLength": 1 },
+    "examSprint": {
+      "type": "object",
+      "required": ["ideas"],
+      "additionalProperties": false,
+      "properties": {
+        "ideas": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 5,
+          "items": { "$ref": "#/$defs/sprintIdea" }
+        }
+      }
+    },
+    "studySheet": {
+      "type": "object",
+      "required": ["topics"],
+      "additionalProperties": false,
+      "properties": {
+        "topics": {
+          "type": "array",
+          "minItems": 8,
+          "maxItems": 12,
+          "items": { "$ref": "#/$defs/studySheetTopic" }
+        }
+      }
+    },
+    "lectureMap": {
+      "type": "object",
+      "required": ["groups"],
+      "additionalProperties": false,
+      "properties": {
+        "groups": {
+          "type": "array",
+          "minItems": 3,
+          "items": { "$ref": "#/$defs/lectureMapGroup" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "entryId": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "description": "Stable native anchor id; unique across all three modes within a chapter."
+    },
+    "evidence": {
+      "type": "object",
+      "required": ["page", "phrase"],
+      "additionalProperties": false,
+      "properties": {
+        "page": { "type": "integer", "minimum": 1 },
+        "phrase": { "type": "string", "minLength": 1 }
+      }
+    },
+    "sprintIdea": {
+      "type": "object",
+      "required": ["id", "title", "text", "examCue", "evidence"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/entryId" },
+        "title": { "type": "string", "minLength": 1 },
+        "text": { "type": "string", "minLength": 1, "description": "Plain-language key claim for the idea." },
+        "distinction": { "type": "string", "minLength": 1, "description": "Optional explicit separation of commonly confused concepts." },
+        "examCue": { "type": "string", "minLength": 1, "description": "The likely exam trap, trade-off, or comparison." },
+        "evidence": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/evidence" } }
+      }
+    },
+    "studySheetTopic": {
+      "type": "object",
+      "required": ["id", "title", "text", "prompt", "answer", "evidence"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/entryId" },
+        "title": { "type": "string", "minLength": 1 },
+        "text": { "type": "string", "minLength": 1, "description": "Short definition, explanation, or worked comparison." },
+        "prompt": { "type": "string", "minLength": 1, "description": "Self-check question; hidden until activated in the UI." },
+        "answer": { "type": "string", "minLength": 1, "description": "Self-check answer." },
+        "evidence": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/evidence" } }
+      }
+    },
+    "lectureMapGroup": {
+      "type": "object",
+      "required": ["id", "title", "text", "evidence"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/entryId" },
+        "title": { "type": "string", "minLength": 1 },
+        "text": { "type": "string", "minLength": 1, "description": "One- or two-sentence description of the deck group, in deck order." },
+        "evidence": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/evidence" } }
+      }
+    },
+    "aliases": {
+      "type": "object",
+      "description": "aliases.json: \"chapterId:oldHandbookSectionId\" -> \"chapterId:nativeEntryId\", only where a historical handbook route has a real native counterpart.",
+      "patternProperties": {
+        "^[a-z0-9]+(?:-[a-z0-9]+)*:[a-z0-9]+(?:-[a-z0-9]+)*$": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*:[a-z0-9]+(?:-[a-z0-9]+)*$"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

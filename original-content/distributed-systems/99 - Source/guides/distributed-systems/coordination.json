@@ -1,0 +1,257 @@
+{
+  "schemaVersion": 1,
+  "chapterId": "coordination",
+  "number": 5,
+  "title": "Coordination",
+  "examSprint": {
+    "ideas": [
+      {
+        "id": "coordination-vs-synchronization",
+        "title": "Coordination vs synchronization",
+        "text": "Coordination manages the interactions and dependencies between activities — who locks a file, which process sends or receives messages in what order. Synchronization is the narrower mechanism: one process waits for another to finish (process synchronization), or data is kept consistent across threads and CPUs (data synchronization).",
+        "distinction": "Coordination is the goal (managing dependencies); synchronization is one tool for reaching it.",
+        "examCue": "If a question names a concrete waiting rule between two processes, it is synchronization; if it asks who coordinates whom and in what order, it is coordination.",
+        "evidence": [
+          { "page": 2, "phrase": "Goal is to manage the interactions and dependencies between activities" },
+          { "page": 3, "phrase": "one process waits for another to complete its operation" }
+        ]
+      },
+      {
+        "id": "lamport-vs-vector",
+        "title": "Lamport clocks vs vector clocks",
+        "text": "Lamport's logical clock guarantees a → b implies C(a) < C(b), but the converse fails: C(a) < C(b) does not prove causality, because unrelated events can be ordered arbitrarily. Vector clocks fix this by keeping one counter per node, so C(a) < C(b) holds exactly when a → b — causality becomes observable without storing full history.",
+        "distinction": "Lamport = one counter, orders everything, proves no causality; vector = one counter per node, proves exactly causality.",
+        "examCue": "The classic exam line is 'Lamport model do not capture Causality' — answer with the vector-clock converse test.",
+        "evidence": [
+          { "page": 51, "phrase": "Lamport model do not capture Causality." },
+          { "page": 53, "phrase": "No need to keep all the history, just keep the number of events happened in a node" }
+        ]
+      },
+      {
+        "id": "mutual-exclusion-family",
+        "title": "Mutual exclusion algorithms",
+        "text": "Centralized mutual exclusion lets a coordinator grant access but costs O(N) messages per request and dies with the coordinator. Token ring needs only one message per request and has low overhead, but the token may be lost and a failed process forces token passing around the hole. Ricart-Agrawala is fully distributed: each process keeps a request queue and a logical clock, replies only when its request is older or it has priority, and no message loss is assumed.",
+        "distinction": "Centralized = simple but single point of failure; token ring = one message but token loss; Ricart-Agrawala = distributed but assumes reliable channels.",
+        "examCue": "Comparison tables ask for message counts: central O(N) per request, token ring 1 per request, Ricart-Agrawala 2(N−1).",
+        "evidence": [
+          { "page": 70, "phrase": "Each process maintains a request queue and a logical clock" },
+          { "page": 65, "phrase": "Low message overhead" }
+        ]
+      },
+      {
+        "id": "election-algorithms",
+        "title": "Bully and ring elections",
+        "text": "Election algorithms pick a coordinator after a failure. The bully algorithm: a process that notices no coordinator sends ELECTION to all higher identifiers; silence means you win, any reply means back off — the highest id always wins, at O(N²) messages. The ring algorithm: each process knows only its successor, ELECTION messages circulate collecting ids, and the largest id becomes coordinator, costing O(N) messages but O(N) ring traversals.",
+        "distinction": "Bully = O(N²) messages, direct contests, highest id wins; ring = O(N) messages, sequential circulation.",
+        "examCue": "Message-cost questions decide it: bully worst case is N², ring is linear — but ring needs traversal rounds.",
+        "evidence": [
+          { "page": 89, "phrase": "Always the process with higher identifier wins!" },
+          { "page": 93, "phrase": "Each process only knows its successor" }
+        ]
+      },
+      {
+        "id": "consistent-cuts",
+        "title": "Global states and consistent cuts",
+        "text": "A global state is a set of local states, one per process, plus the in-transit messages. It must be a consistent cut: if receive(m) is in the cut, then send(m) must be too — no recorded effect without its cause. Chandy-Lamport records this with FIFO channels: a process records its own state, then records messages on the marker channel, giving a consistent run whose stable predicates (deadlock, termination) can be checked.",
+        "distinction": "A consistent cut forbids orphan messages; an inconsistent cut records a receive without its send.",
+        "examCue": "Given four events, ask whether the cut is consistent — apply 'receive in cut ⇒ send in cut' first.",
+        "evidence": [
+          { "page": 107, "phrase": "If recv(m) is in C, then send(m) must belong to C" },
+          { "page": 111, "phrase": "Connected by FIFO channels" }
+        ]
+      }
+    ]
+  },
+  "studySheet": {
+    "topics": [
+      {
+        "id": "coordination-basics",
+        "title": "What coordination and synchronization mean",
+        "text": "Distributed processes need coordination for locking files and exclusive resource access (who gets the lock) and for ordering events (which process sends or receives messages in what order). Coordination's goal is to manage interactions and dependencies between activities; synchronization covers process-level waiting between processes and data-level consistency between threads and CPUs.",
+        "prompt": "Give the two concrete coordination needs listed on the opening slides.",
+        "answer": "Locking a file (exclusive resource access, who gets the lock) and ordering events (which process sends or receives messages in what order).",
+        "evidence": [
+          { "page": 2, "phrase": "Goal is to manage the interactions and dependencies between activities" },
+          { "page": 3, "phrase": "one process waits for another to complete its operation" }
+        ]
+      },
+      {
+        "id": "physical-clocks",
+        "title": "Physical clocks and clock ticks",
+        "text": "Every computer has a timer: a quartz crystal oscillates in an electric field, with a counter and holding register; each oscillation decrements the counter, and at zero an interrupt fires and the counter reloads — each interrupt is one clock tick, programmable to any frequency (e.g. 60/s). In multi-CPU systems each CPU has its own clock, and crystals are accurate but drift.",
+        "prompt": "What happens each time the timer counter reaches zero?",
+        "answer": "An interrupt (one clock tick) is generated and the counter is reloaded from the holding register.",
+        "evidence": [
+          { "page": 6, "phrase": "Each interrupt is called one clock tick" },
+          { "page": 7, "phrase": "each CPU has its own clock" }
+        ]
+      },
+      {
+        "id": "time-standards",
+        "title": "Mean solar seconds, TAI, and UTC",
+        "text": "Mean solar seconds come from the sun's transit, but Earth's rotation is not constant, so days vary. TAI (International Atomic Time) is defined by the cesium-133 atom's radiation period — about 9,192,631,770 oscillations per second — and is highly stable. UTC adds leap seconds to keep atomic time aligned with astronomical day length.",
+        "prompt": "Which time scale is defined by an atomic transition, and why is UTC needed alongside it?",
+        "answer": "TAI, from the cesium-133 atom's oscillation; UTC is TAI adjusted with leap seconds because Earth's rotation (astronomical time) is not constant.",
+        "evidence": [
+          { "page": 11, "phrase": "the time for the cesium 133 atom to make exactly" },
+          { "page": 12, "phrase": "TAI is highly stable," }
+        ]
+      },
+      {
+        "id": "clock-synchronization",
+        "title": "Clock synchronization algorithms",
+        "text": "Goals differ: with a UTC receiver, keep every machine synchronized to it; without one, each machine keeps its own time and the goal is simply keeping them together. Cristian's method lets clients contact a time server; NTP uses several Time Master machines and polls; Berkeley time is averaged without any UTC source. Hierarchical schemes (Huygens) sync neighbors level by level.",
+        "prompt": "How does NTP differ from Cristian's method as presented?",
+        "answer": "NTP contacts several Time Master machines and polls them to estimate offsets; Cristian's method simply lets clients contact one time server and derive the time from a round trip.",
+        "evidence": [
+          { "page": 13, "phrase": "Having a UTC receiver, keep all the machines synchronized to it" },
+          { "page": 23, "phrase": "Several Time Master machines" }
+        ]
+      },
+      {
+        "id": "sensor-synchronization",
+        "title": "Synchronization in sensor networks",
+        "text": "Wireless sensor networks add constraints: energy efficiency of protocols is important, and propagation time to other nodes is roughly constant (distance effects are negligible), so timing information can be inferred rather than measured. Reference Broadcast Synchronization has one node broadcast a reference message that listeners timestamp on arrival; the Level Discovery phase then builds a hierarchy of hops.",
+        "prompt": "Why does constant propagation time help sensor clock sync?",
+        "answer": "Because distance-based delays are roughly constant across nodes, listeners hear the same reference at effectively the same instant, so relative offsets can be derived from arrival timestamps.",
+        "evidence": [
+          { "page": 24, "phrase": "Energy efficiency of protocols is important" },
+          { "page": 25, "phrase": "In WSNs propagation time to other nodes is roughly constant" }
+        ]
+      },
+      {
+        "id": "logical-clocks",
+        "title": "Happened-before and Lamport clocks",
+        "text": "Physical clocks are unnecessary for ordering: with a logical clock it is enough that processes agree on the order events occur, with no relation to physical time. A logical clock is a local monotonically increasing software counter: increment before each event, stamp outgoing messages, and on receive set the clock to max(local, timestamp) + 1. Total ordering follows: if a → b then C(a) < C(b), so totally ordered multicast delivers every receiver's copies in the same order.",
+        "prompt": "State the Lamport receive rule.",
+        "answer": "On receiving a message, set C = max(C_local, C_message) + 1, so the receive is ordered after both the send and any local event.",
+        "evidence": [
+          { "page": 30, "phrase": "it is enough, processes agree on the order of events occur" },
+          { "page": 33, "phrase": "A logical clock is a local monotonically increasing software counter" }
+        ]
+      },
+      {
+        "id": "vector-clocks",
+        "title": "Vector clocks and causality",
+        "text": "Lamport's clock cannot capture causality: C(a) < C(b) does not imply a → b, because unrelated events are ordered arbitrarily. Tracking causality by full history is expensive; vector clocks keep only the number of events per node — one counter per node — so the vector comparison a → b ⟺ VC(a) < VC(b) holds, and messages piggyback the whole vector.",
+        "prompt": "What does a Lamport clock fail to prove that a vector clock proves?",
+        "answer": "Causality: with Lamport, C(a) < C(b) does not imply a → b; with vector clocks, VC(a) < VC(b) holds exactly when a → b.",
+        "evidence": [
+          { "page": 51, "phrase": "Lamport model do not capture Causality." },
+          { "page": 52, "phrase": "We can track causalities by keeping history of causes" }
+        ]
+      },
+      {
+        "id": "causal-delivery",
+        "title": "Causal broadcast",
+        "text": "Causal broadcast enforces the happened-before order on deliveries: a message is delivered only if every message that may have causally preceded it has already been received. Messages not related by causality have no required relative order — we do not care in which order they are delivered to applications — so the protocol delivers a partial, not total, order.",
+        "prompt": "What must be true before a message may be delivered in causal broadcast?",
+        "answer": "All messages that may have causally preceded it must already have been received; unrelated messages may arrive in any order.",
+        "evidence": [
+          { "page": 58, "phrase": "A message is delivered only if all messages that may have causally precede it have been received as well" },
+          { "page": 58, "phrase": "we do not care in which order they are delivered to applications" }
+        ]
+      },
+      {
+        "id": "mutual-exclusion",
+        "title": "Distributed mutual exclusion",
+        "text": "Centralized mutual exclusion asks a coordinator per request — simple, but O(N) messages and the coordinator can crash (recovery or takeover needed). Token ring passes one token (one message per request, low overhead) but token loss or a failed process forces workarounds. Ricart-Agrawala is fully distributed with request queues and logical clocks. Maekawa's algorithm uses quorums: access requires a majority vote, trading fewer messages for voting complexity.",
+        "prompt": "What are the main drawbacks of the token ring algorithm?",
+        "answer": "The token may be lost, and when a process fails the token must be passed around the hole in the ring.",
+        "evidence": [
+          { "page": 84, "phrase": "Access requires a majority vote" },
+          { "page": 65, "phrase": "Low message overhead" }
+        ]
+      },
+      {
+        "id": "leader-election",
+        "title": "Leader election algorithms",
+        "text": "Many distributed algorithms require one process to act as coordinator, so a failure must trigger an election. The bully algorithm broadcasts ELECTION to higher ids, backs off on any reply, and declares itself coordinator on silence — highest id always wins, O(N²) messages. The ring algorithm circulates ELECTION messages that each process extends with its own id; the largest id wins after a full lap, O(N) messages. Chang-Roberts sends a single candidate token around the ring.",
+        "prompt": "How does a process react in the bully algorithm when someone replies to its ELECTION message?",
+        "answer": "It goes silent and waits, letting the higher-identified process take over as coordinator.",
+        "evidence": [
+          { "page": 88, "phrase": "Many distributed algorithms require one process to act as coordinator," },
+          { "page": 96, "phrase": "A node sends an ELECTION message to its immediate neighbors" }
+        ]
+      },
+      {
+        "id": "global-state",
+        "title": "Global snapshots and consistent cuts",
+        "text": "A global state is a set of local states (one per process) plus in-transit messages; it is useful for checkpointing, debugging, and measuring, and measurements must be done on consistent global states. A cut is consistent when every recorded receive has its send recorded too. Chandy-Lamport's algorithm assumes FIFO channels: each process records its own state and, on the first marker, records messages that follow it — yielding a consistent run whose stable predicates (deadlock, termination) can be evaluated.",
+        "prompt": "What does the FIFO channel assumption buy the snapshot algorithm?",
+        "answer": "It guarantees that messages received after the first marker are exactly the ones sent after it, so no in-transit message is misclassified.",
+        "evidence": [
+          { "page": 105, "phrase": "A set of local states" },
+          { "page": 127, "phrase": "Measurements must be done on consistent global states" }
+        ]
+      }
+    ]
+  },
+  "lectureMap": {
+    "groups": [
+      {
+        "id": "coordination-and-time",
+        "title": "Coordination needs, clocks, and time standards",
+        "text": "Pages 2–12 open with coordination's goals (locking, event ordering) and synchronization's two meanings, then physical clocks and ticks, clock drift, and the time scale chain from mean solar seconds through TAI to UTC with leap seconds.",
+        "evidence": [
+          { "page": 2, "phrase": "Goal is to manage the interactions and dependencies between activities" },
+          { "page": 11, "phrase": "the time for the cesium 133 atom to make exactly" }
+        ]
+      },
+      {
+        "id": "map-clock-synchronization",
+        "title": "Clock synchronization algorithms",
+        "text": "Pages 13–29 cover the two synchronization goals (UTC receiver or not), Cristian's method, NTP with Time Masters, Berkeley time without UTC, hierarchical Huygens, and sensor-network schemes: reference broadcast and level discovery.",
+        "evidence": [
+          { "page": 18, "phrase": "let clients contact a time server." },
+          { "page": 28, "phrase": "Level Discovery phase" }
+        ]
+      },
+      {
+        "id": "event-ordering",
+        "title": "Logical clocks and total ordering",
+        "text": "Pages 30–50 build happened-before from Lamport, show why physical clocks are unnecessary, derive the logical clock algorithm, and apply it to totally ordered multicast with timestamped local queues.",
+        "evidence": [
+          { "page": 35, "phrase": "Before each event at process p:" },
+          { "page": 40, "phrase": "Puts messages in a local queue ordered by their timestamp" }
+        ]
+      },
+      {
+        "id": "vectors-and-causality",
+        "title": "Vector clocks and causal delivery",
+        "text": "Pages 51–59 show Lamport's causality gap, the vector-clock alternative that records per-node event counts, and causal broadcast, where only causally preceding messages constrain delivery order.",
+        "evidence": [
+          { "page": 53, "phrase": "No need to keep all the history, just keep the number of events happened in a node" },
+          { "page": 58, "phrase": "A message is delivered only if all messages that may have causally precede it have been received as well" }
+        ]
+      },
+      {
+        "id": "map-mutual-exclusion",
+        "title": "Distributed mutual exclusion",
+        "text": "Pages 60–86 compare the mutual exclusion family: centralized coordination, token ring, Ricart-Agrawala's distributed queue, Maekawa's quorum majority vote, and a comparison by coordinator count and retries.",
+        "evidence": [
+          { "page": 70, "phrase": "Each process maintains a request queue and a logical clock" },
+          { "page": 86, "phrase": "number of retries for acquiring lock" }
+        ]
+      },
+      {
+        "id": "map-leader-election",
+        "title": "Distributed leader election",
+        "text": "Pages 87–104 motivate coordinator election, then the bully algorithm (ELECTION/COORDINATOR messages, O(N²)), the ring algorithm (successor-only knowledge, id lists), Chang-Roberts, and variants.",
+        "evidence": [
+          { "page": 89, "phrase": "Always the process with higher identifier wins!" },
+          { "page": 93, "phrase": "Each process only knows its successor" }
+        ]
+      },
+      {
+        "id": "map-global-state",
+        "title": "Global snapshots and stable predicates",
+        "text": "Pages 105–127 define global states and consistent cuts (send/receive pairing), motivate checkpointing and debugging, present the Chandy-Lamport marker algorithm over FIFO channels, and finish with stable predicates and consistent runs.",
+        "evidence": [
+          { "page": 106, "phrase": "Why Snapshots?" },
+          { "page": 118, "phrase": "Records its own state" }
+        ]
+      }
+    ]
+  }
+}

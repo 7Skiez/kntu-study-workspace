@@ -1,0 +1,246 @@
+{
+  "schemaVersion": 1,
+  "chapterId": "naming",
+  "number": 6,
+  "title": "Naming",
+  "examSprint": {
+    "ideas": [
+      {
+        "id": "flat-vs-structured",
+        "title": "Flat vs structured naming",
+        "text": "Flat names are strings or random numbers that reveal nothing about where the entity lives, so resolution has to search the network. Structured names are composed from sections like an IP address or a file path, so a resolver can follow the structure down to a directory instead of searching.",
+        "distinction": "Flat = location-oblivious, search-based resolution; structured = hierarchical, directory-based resolution.",
+        "examCue": "If the name in the question carries path-like sections, it is structured naming; if resolving it requires a network-wide search, it is flat.",
+        "evidence": [
+          { "page": 4, "phrase": "Name do not reveal anything about the location of the entity" },
+          { "page": 4, "phrase": "Names involves several sections like IP address" }
+        ]
+      },
+      {
+        "id": "consistent-hashing-remap",
+        "title": "Consistent hashing remaps only k/n keys",
+        "text": "A normal hash table with n buckets must re-map every key when the bucket count changes. Consistent hashing maps servers and objects into the same ID ring, so adding or removing a server moves only about k/n of the keys; giving each machine several virtual nodes evens out the load when servers receive imbalanced key counts.",
+        "distinction": "Normal hashing: resize means remap all keys. Consistent hashing: resize means move roughly k/n keys, plus virtual nodes to cut load variance.",
+        "examCue": "The number a question wants is k/n keys moved per server change — not all keys.",
+        "evidence": [
+          { "page": 10, "phrase": "Changing number of buckets needs re-mapping of all keys" },
+          { "page": 14, "phrase": "keys are distributed evenly" }
+        ]
+      },
+      {
+        "id": "search-cost-triangle",
+        "title": "Napster, Gnutella and the search cost",
+        "text": "Napster keeps a centralized index: search scope is O(1) but the server holds O(N) state and does all the processing. Old Gnutella floods queries with a TTL: fully decentralized with the search cost spread across nodes, but scope is O(N) and an obscure file may never be found. Kazaa adds super-nodes as temporary indexing servers, a two-level hierarchy that still keeps a centralized registration.",
+        "distinction": "Napster = cheap search, central state; Gnutella = no central state, expensive search; Kazaa = super-node hierarchy between the two.",
+        "examCue": "Scope-versus-state is the comparison table: O(1) search with O(N) server state for Napster, O(N) search with none for Gnutella.",
+        "evidence": [
+          { "page": 46, "phrase": "Search scope is O(1)" },
+          { "page": 49, "phrase": "Search scope is O(N)" }
+        ]
+      },
+      {
+        "id": "recursive-vs-iterative",
+        "title": "Recursive vs iterative name resolution",
+        "text": "In recursive resolution the local DNS server walks the hierarchy on the client's behalf: the model is bandwidth-efficient, simpler to implement, and the answer ends up cached in the asking host. In iterative resolution every referral is returned to the client, which puts less pressure on the DNS servers themselves.",
+        "distinction": "Recursive = the server does the walking (cheap bandwidth, cache at the client); iterative = the client does the walking (light on servers).",
+        "examCue": "When the question asks who carries the load, the bandwidth view favours recursive and the server-load view favours iterative.",
+        "evidence": [
+          { "page": 27, "phrase": "More efficient from the bandwidth view" },
+          { "page": 27, "phrase": "Less pressure on DNS servers" }
+        ]
+      },
+      {
+        "id": "ccn-packets",
+        "title": "CCN asks for content, not hosts",
+        "text": "Content-centric networking replaces host addressing with content naming: an Interest packet asks for content by name and carries no destination address, and a Data packet returns immutable, signed content. A forwarder keeps three tables — content store, pending interests, forwarding information base — and routes by longest-prefix match on the name.",
+        "distinction": "IP routes to where a host is; CCN routes to what the content is — two packet types instead of one, and caching at every node.",
+        "examCue": "The recurring CCN trio: two packet types (Interest, Data) and three tables (content store, PIT, FIB).",
+        "evidence": [
+          { "page": 87, "phrase": "CCN has two packet types" },
+          { "page": 91, "phrase": "No destination address in interest packets" }
+        ]
+      }
+    ]
+  },
+  "studySheet": {
+    "topics": [
+      {
+        "id": "names",
+        "title": "Names, addresses, and resolution",
+        "text": "Names appear as registers, memory addresses, host and user names, e-mail addresses, file names, URLs, and MAC addresses. Name resolution lets a process access a named entity, which requires a naming system; that system can itself be spread over multiple machines, and the way names are distributed there determines the scalability and fault tolerance it can offer.",
+        "prompt": "Why does the way names are distributed matter?",
+        "answer": "It determines the degree of scalability and fault tolerance of the naming system.",
+        "evidence": [
+          { "page": 2, "phrase": "Name resolution allows a process to access a named entity" },
+          { "page": 2, "phrase": "It determines degree of scalability or fault tolerancy" }
+        ]
+      },
+      {
+        "id": "flat",
+        "title": "Flat name resolution methods",
+        "text": "Flat names are resolved by broadcast (ARP on a LAN — not scalable), by multicast groups that entities join, by forwarding pointers left behind when an object moves (simple, but the chain can grow long and a lost intermediate node loses the object), and by home-based approaches where a fixed home agent forwards to the object's current address, hiding mobility from the client at the cost of a permanent, possibly distant home.",
+        "prompt": "What is the main failure risk of forwarding pointers?",
+        "answer": "The forwarding chain can become very long, and if one of the intermediate nodes is lost, the object is also lost.",
+        "evidence": [
+          { "page": 6, "phrase": "If one of the intermediate nodes is lost, the object is also lost" },
+          { "page": 7, "phrase": "Each entity has an ID, registered in fixed location named Home" }
+        ]
+      },
+      {
+        "id": "dht",
+        "title": "Consistent hashing and DHTs",
+        "text": "Consistent hashing places servers and objects in one ID space so a resize moves only about k/n keys; virtual nodes give each machine many IDs and reduce load variance sharply. The slides list DHT, Chord, Amazon Dynamo, Cassandra, and MemCached as practical projects built on it — consistent hashing is one way of implementing a DHT.",
+        "prompt": "How do virtual nodes fix an imbalanced key distribution?",
+        "answer": "Each server claims many IDs on the circle, so keys spread more evenly and the variance of mapped keys per server drops.",
+        "evidence": [
+          { "page": 15, "phrase": "This approach reduces the variance in server loads, significantly" },
+          { "page": 17, "phrase": "Consistent Hashing is a way of implementing DHT" }
+        ]
+      },
+      {
+        "id": "hierarchical",
+        "title": "Hierarchical domains and the three-layer namespace",
+        "text": "A network is split into domains: a top-level domain spans the network, the lowest level is the leaf domain, and each domain has a directory node that tracks its entities with location records — real locations only in leaf domains, pointers above. Namespaces are then distributed in three layers: global (very rare changes), administrative (few changes, one organization), and managerial (regular user-level changes, e.g. LAN hosts and user files, with DNS as the real-world example).",
+        "prompt": "Which namespace layer changes most often, and who manages it?",
+        "answer": "The managerial layer — hosts in a LAN and user-defined files or directories, managed by users rather than system administrators.",
+        "evidence": [
+          { "page": 18, "phrase": "The lowest level domain is called Leaf domain" },
+          { "page": 20, "phrase": "Generally composed of three layers" }
+        ]
+      },
+      {
+        "id": "structured",
+        "title": "Structured naming, DNS, and resolution methods",
+        "text": "Structured names are human-readable and organized into a namespace drawn as a labeled directed graph of leaf nodes (the entities) and directory nodes, with path names built from edge labels. DNS realizes this with root name servers labelled A through M, top-level domain servers, authoritative servers, and a local DNS server per ISP that caches and proxies into the hierarchy. Resolution is iterative (referrals returned to the client) or recursive (the server walks for you), and attribute-based lookup instead searches by properties via LDAP or Active Directory.",
+        "prompt": "What are the four DNS server roles named in the slides?",
+        "answer": "Root name servers (A–M), top-level domain servers, authoritative servers, and the local DNS name server.",
+        "evidence": [
+          { "page": 19, "phrase": "Namespaces represented as a labeled, directed graph with two types of nodes" },
+          { "page": 25, "phrase": "Does not strictly belong to hierarchy" }
+        ]
+      },
+      {
+        "id": "cdn",
+        "title": "Content delivery networks",
+        "text": "Web pages are many typically small, heavy-tailed objects, so a single large datacenter cannot serve a global audience and TCP handshakes and slow starts dominate. A CDN company installs hundreds of content servers geographically close to users, replicates provider content into them, and answers a subscriber with a nearby copy — switching if a path is congested. The research challenges are how, where, and to which replica to replicate, and how to direct clients there.",
+        "prompt": "Why do many small objects hurt web performance?",
+        "answer": "They force many TCP three-way handshakes, slow starts, and connection states for objects that are individually tiny.",
+        "evidence": [
+          { "page": 31, "phrase": "File sizes are heavy-tailed (files with small sizes are more)" },
+          { "page": 35, "phrase": "How to choose among known replicas" }
+        ]
+      },
+      {
+        "id": "p2p",
+        "title": "Peer-to-peer systems and the three generations",
+        "text": "P2P aims at a fully decentralized, self-organizing service that balances storage and processing as members join and leave; every node has the same capabilities and no centrally administered system is required. The search problem is framed with four primitives — join, publish, search, fetch — and the slides split the field into three generations: Napster-style centralized indexing, Gnutella/Kazaa/BitTorrent with more scalability and fault tolerance, and middleware overlays (Chord, Pastry, Tapestry, CAN) that guarantee delivery within a bounded number of hops.",
+        "prompt": "What four primitives frame the P2P search problem?",
+        "answer": "Join (how to begin participating), publish (how to advertise an owned file), search (how to find a file), and fetch (how to retrieve it).",
+        "evidence": [
+          { "page": 41, "phrase": "Join: how to begin participating?" },
+          { "page": 39, "phrase": "All nodes have the same functional capabilities and responsibilities" }
+        ]
+      },
+      {
+        "id": "bittorrent",
+        "title": "BitTorrent chunks and tit-for-tat",
+        "text": "A file is split into fixed-size chunks that peers exchange in parallel; a seeder holds a complete copy, a leecher holds only part, and a tracker keeps download status (tracker-less torrents use a DHT instead). Chunks are requested rarest-first, and tit-for-tat drives incentives: a client uploads to the four peers sending at the highest rate, re-evaluates that top four every 10 seconds, and every 30 seconds optimistically unchokes one more peer so a newcomer can enter the top four.",
+        "prompt": "How does tit-for-tat fight freeloaders?",
+        "answer": "Uploads go only to the four fastest peers (re-checked every 10 seconds) plus one optimistically unchoked peer every 30 seconds, so not contributing means not receiving.",
+        "evidence": [
+          { "page": 56, "phrase": "Client requests missing chunks from peers, rarest first" },
+          { "page": 56, "phrase": "Re-evaluate top 4 every 10 secs" }
+        ]
+      },
+      {
+        "id": "structured-p2p",
+        "title": "Chord, Pastry, CAN and Tapestry",
+        "text": "Structured overlays are DHT implementations with guaranteed lookup. Chord assigns m-bit ids, stores a key at its successor, and routes through finger-table shortcut links in O(log N) steps with a guaranteed lookup time; nodes keep their tables fresh with a periodic stabilizing procedure. Pastry keeps a leaf set, a routing table keyed on shared-prefix digits, and a neighborhood set for physical locality; CAN coordinates nodes in a d-dimensional space; Tapestry reuses Pastry-style prefix routing with owner-controlled replication.",
+        "prompt": "What lookup cost does Chord guarantee, and what provides it?",
+        "answer": "O(log N) steps, provided by each node's finger table of shortcut links around the ring.",
+        "evidence": [
+          { "page": 61, "phrase": "The highest finger table id which is smaller than k" },
+          { "page": 67, "phrase": "It provides a guaranteed lookup time/steps" }
+        ]
+      },
+      {
+        "id": "ccn",
+        "title": "Content-centric networking internals",
+        "text": "CCN (also Named Data Networking) sends Interests without a destination address; a forwarder decides where to store content, how to balance load, and which route is best using three components: a content store (any node can cache any content), a pending interests table keyed by name with nonce and incoming faces, and a forwarding information base of URI prefixes with next hops matched by longest prefix. Data packets are immutable — when content changes, the name and signature change too.",
+        "prompt": "What three components does a CCN forwarder keep?",
+        "answer": "Content store, pending interests table, and forwarding information base.",
+        "evidence": [
+          { "page": 91, "phrase": "The forwarding engine decides" },
+          { "page": 94, "phrase": "Created when a new Interest is forwarded" }
+        ]
+      }
+    ]
+  },
+  "lectureMap": {
+    "groups": [
+      {
+        "id": "naming-basics",
+        "title": "What names are for, and the flat/structured split",
+        "text": "The opening pages cover what names are used for, examples from registers to URLs, how a distributed naming system's structure shapes scalability and fault tolerance, and the split between flat and structured naming.",
+        "evidence": [
+          { "page": 2, "phrase": "Naming System can be distributed on multiple machines" },
+          { "page": 4, "phrase": "Name do not reveal anything about the location of the entity" }
+        ]
+      },
+      {
+        "id": "flat-resolution",
+        "title": "Flat resolution and consistent hashing",
+        "text": "Broadcast, multicast, forwarding pointers, and home-based resolution for flat names, then the DHT path: hash tables, the re-mapping problem, consistent hashing on a ring, virtual nodes, and the projects that build on it.",
+        "evidence": [
+          { "page": 8, "phrase": "Before DHT, we have to study Consistent Hashing" },
+          { "page": 17, "phrase": "Consistent Hashing is used in several practical projects" }
+        ]
+      },
+      {
+        "id": "structured-dns",
+        "title": "Hierarchical namespaces and DNS",
+        "text": "Domains and directory nodes with location records, structured namespaces as labeled graphs, the three-layer distribution of a namespace, the DNS hierarchy of root, TLD, authoritative and local servers, iterative versus recursive resolution, and attribute-based lookup with LDAP.",
+        "evidence": [
+          { "page": 18, "phrase": "A network is divided in to Domains" },
+          { "page": 28, "phrase": "Search an entity using its properties" }
+        ]
+      },
+      {
+        "id": "cdn-case-study",
+        "title": "Case study: content delivery networks",
+        "text": "The web workload argument for CDNs, how a CDN replicates content close to users, the NetCinema/KingCDN access scenario resolved through DNS, and the list of CDN research challenges.",
+        "evidence": [
+          { "page": 31, "phrase": "Multiple (typically small) objects per page" },
+          { "page": 35, "phrase": "How to replicate content" }
+        ]
+      },
+      {
+        "id": "p2p-unstructured",
+        "title": "Unstructured P2P: Napster, Gnutella, Kazaa, BitTorrent",
+        "text": "P2P characteristics and the join/publish/search/fetch primitives, the three generations, then the concrete protocols: Napster's centralized index, Gnutella's query flooding, Kazaa's super-node hierarchy, and BitTorrent's chunks, tracker, and tit-for-tat incentives.",
+        "evidence": [
+          { "page": 43, "phrase": "A music sharing system" },
+          { "page": 52, "phrase": "A peer that holds a complete copy of a file" }
+        ]
+      },
+      {
+        "id": "p2p-structured",
+        "title": "Structured overlays: Chord, Pastry, CAN, Tapestry",
+        "text": "Chord's ring, successor lookup, finger tables, joins and stabilization; Pastry's leaf set, routing table, and join mechanism; CAN's d-dimensional coordinate space; and Tapestry's Pastry-like routing with different replication control.",
+        "evidence": [
+          { "page": 58, "phrase": "A tracker-less P2P" },
+          { "page": 68, "phrase": "Another DHT implementation" }
+        ]
+      },
+      {
+        "id": "ccn-stack",
+        "title": "Content-centric networks end to end",
+        "text": "Why ask for content by name, CCN history, Interest and Data packets, hierarchical names, the content store / PIT / FIB forwarding engine, and the claimed gains in reliability, scalability, and security.",
+        "evidence": [
+          { "page": 82, "phrase": "Why we just not ask about what we want" },
+          { "page": 97, "phrase": "It is shown that CCN is better than current IP networks in" }
+        ]
+      }
+    ]
+  }
+}

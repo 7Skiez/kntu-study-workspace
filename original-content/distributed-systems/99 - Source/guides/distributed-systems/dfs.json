@@ -1,0 +1,257 @@
+{
+  "schemaVersion": 1,
+  "chapterId": "dfs",
+  "number": 10,
+  "title": "Distributed File Systems",
+  "examSprint": {
+    "ideas": [
+      {
+        "id": "dfs-transparency",
+        "title": "The five DFS transparencies",
+        "text": "Access transparency: one unified interface for local and remote files. Location transparency: a uniform name space, files relocate without path changes. Mobility transparency: moved files need no client or administration-table edits. Performance transparency: satisfactory service across a load range. Scaling transparency: incremental growth of the service. Plus heterogeneity, fault tolerance, latency, and security as the non-transparency challenges.",
+        "distinction": "Location = names never change when a file moves; mobility = neither programs nor admin tables change when files or volumes move.",
+        "examCue": "A question listing 'client programs should see a uniform file name space' is asking for location transparency by name.",
+        "evidence": [
+          { "page": 3, "phrase": "One unified interface to access remote and local files" },
+          { "page": 4, "phrase": "Performance transparency" }
+        ]
+      },
+      {
+        "id": "nfs-stateless-vs-stateful",
+        "title": "NFS: stateless v1–v3, stateful v4",
+        "text": "NFS servers in versions 1–3 were stateless: simple to implement and needing no failure recovery, but unable to do file locking or authentication (separate daemons filled the gaps). NFSv4 is stateful, designed for the WAN where delays demand caching, and adds callbacks — the server can RPC to clients.",
+        "distinction": "Stateless = simple, no recovery, no locking. Stateful = callbacks and caching support, but server keeps state.",
+        "examCue": "The callback is the tell: 'server initiates RPC to client' only exists in stateful NFSv4.",
+        "evidence": [
+          { "page": 22, "phrase": "NFS server in v[1-3] was stateless" },
+          { "page": 23, "phrase": "NFSv4 is stateful" }
+        ]
+      },
+      {
+        "id": "afs-whole-file-caching",
+        "title": "AFS whole-file serving and caching",
+        "text": "AFS transmits entire files and directories, caches the downloaded copy on the local disk (hundreds of recent files, surviving reboots), and serves local opens from cache whenever possible — all built on the observations that files are small, reads outnumber writes ~6x, access is sequential and bursty, and most files have one writer. Local work on close uploads the updated copy.",
+        "distinction": "NFS caches blocks and polls; AFS caches whole files and serves them locally until close.",
+        "examCue": "The five design observations are the justification for whole-file caching — quote 'reads more common than writes (~6 times)' when asked why caching pays off.",
+        "evidence": [
+          { "page": 25, "phrase": "Read operations on files are more common than writes" },
+          { "page": 26, "phrase": "Whole-file caching" }
+        ]
+      },
+      {
+        "id": "file-sharing-semantics",
+        "title": "The four file-sharing semantics",
+        "text": "UNIX semantics: a read after a write returns the recent data, successive writes — last wins; easy on one machine, costly distributed. Session semantics: changes visible only after close, download/upload style, last closer overwrites. Immutable semantics: files are read-only; changing means atomically replacing with a new file of the same name. Transactional semantics: parallel transactions behave as if run in some sequential order.",
+        "distinction": "UNIX = immediate visibility; session = visibility at close; immutable = replace instead of write; transactional = serializable groups.",
+        "examCue": "Given 'readers must see the last close's version', that is session semantics; 'file replaced while a reader holds it' is the immutable case.",
+        "evidence": [
+          { "page": 39, "phrase": "When a read follows a write, read operation must return the recent data" },
+          { "page": 42, "phrase": "Client can create or open a file for reading, not writing!" }
+        ]
+      },
+      {
+        "id": "gfs-primary-order",
+        "title": "GFS consistency through the primary lease",
+        "text": "Updates to each chunk must be ordered identically at all replicas. One replica is the Primary — chosen by the master through a renewable lease — and it defines the update order that all secondaries follow; the primary serializes buffer instances and replies only after the writes finish elsewhere. Append follows append-at-least-once semantics with the offset set by the master, so readers detect duplicates via checksums or identifiers.",
+        "distinction": "Write = primary orders data instances; Append = master assigns offset, at-least-once, duplicates possible.",
+        "examCue": "Consistency questions on GFS all route through one sentence: 'Primary defines the update order, all secondaries follows this order'.",
+        "evidence": [
+          { "page": 86, "phrase": "Primary defines the update order, all secondaries follows this order" },
+          { "page": 90, "phrase": "Append operations follow append-at-least-once semantics" }
+        ]
+      }
+    ]
+  },
+  "studySheet": {
+    "topics": [
+      {
+        "id": "why",
+        "title": "Why a DFS, and what makes it hard",
+        "text": "A DFS lets multiple processes share data over long periods in a secure, reliable way — useful for data sharing, user mobility, location transparency, and backups with centralized management. The hard parts: the five transparencies, hardware/OS heterogeneity, fault tolerance (continuing service after failure), geographic distance and latency, security and authentication, replication for scalability, concurrent updates (consistency: all readers see the same content), and efficiency comparable with local file systems.",
+        "prompt": "Name the two sides of the concurrent-update challenge in a DFS.",
+        "answer": "Consistency — all readers should see the same content of a file — and efficiency — performance and reliability comparable with local file systems.",
+        "evidence": [
+          { "page": 2, "phrase": "DFS allows multiple processes to share data over long periods of time in a secure and reliable way" },
+          { "page": 6, "phrase": "Several copies of a file is kept in different locations for fault-tolerance or load-balancing" }
+        ]
+      },
+      {
+        "id": "architectures",
+        "title": "Client-server, cluster, and symmetric architectures",
+        "text": "Client-server comes as a remote-access model (a file server exposes a standardized view of its local file system regardless of its OS, clients talk RPC through an abstraction layer) or an upload/download model (download, work, upload — like FTP). Cluster-based DFS runs a file server over a cluster: file striping stores one file across an array of servers for parallel access, or whole files spread over the cluster. Symmetric architecture is P2P with distributed hash tables.",
+        "prompt": "What are the two data-placement options in cluster-based DFS?",
+        "answer": "File striping — one file split across an array of servers for parallel access — or whole files across the cluster, one file per server.",
+        "evidence": [
+          { "page": 8, "phrase": "A file server provides a standardized view of its local file system" },
+          { "page": 11, "phrase": "Symmetric Architecture" }
+        ]
+      },
+      {
+        "id": "modules",
+        "title": "The three main modules: flat file, directory, client",
+        "text": "The flat file service implements operations on file contents; every file has a Unique File Identifier (UFID), generated once and unique across the whole distributed environment, and the service exposes RPC. The directory service is the client of the flat file service, mapping text names to UFIDs, with each directory stored as a conventional file carrying its own UFID. The client module runs on each machine, unifies both under one API (emulating UNIX multi-part names via iterative directory requests), knows the servers' locations, and may cache.",
+        "prompt": "What is the UFID and who generates it?",
+        "answer": "A unique file identifier for a file in the whole distributed environment, generated by the flat file module; the directory service maps text names to UFIDs.",
+        "evidence": [
+          { "page": 13, "phrase": "Unique file identifier (UFID)" },
+          { "page": 15, "phrase": "Provides a mapping between text names for files and their UFIDs" }
+        ]
+      },
+      {
+        "id": "nfs",
+        "title": "NFS: the first DFS product",
+        "text": "Created by Sun Microsystems in 1984, NFS offers client-server architecture with access transparency over a symmetric client-server architecture (a host can be both), and its main design principle is heterogeneity — it must work with all hardware platforms and operating systems, via the Virtual File System layer. Versions 1–3 were stateless (simple, no failure recovery, but no locking/authentication — separate daemons handled those); NFSv4 is stateful for the WAN with callbacks.",
+        "prompt": "What is NFS's main design principle, and what does the VFS layer do?",
+        "answer": "Heterogeneity — work with all hardware platforms and operating systems — with VFS mediating local file operations onto the network service.",
+        "evidence": [
+          { "page": 19, "phrase": "Created by Sun Microsystems in 1984" },
+          { "page": 20, "phrase": "VFS: Virtual File System" }
+        ]
+      },
+      {
+        "id": "afs",
+        "title": "AFS: whole-file caching at campus scale",
+        "text": "Andrew File System, built at CMU as a campus computing system, supports large-scale sharing by minimizing client-server communication and performs well with more active users than other DFSs; it reuses NFS file handles, runs on Linux, and forms the base of DCE. Its design rests on five observations (small files, reads ~6x writes, sequential bursty access, single writers, temporal locality), producing whole-file serving and whole-file caching: the downloaded copy lives on local disk across reboots, and local copies satisfy opens before remote ones.",
+        "prompt": "State the five workload observations AFS is designed around.",
+        "answer": "Files are small (<10 KB); reads outnumber writes ~6 times; sequential access common, random rare; most files single-writer; files are referenced in bursts.",
+        "evidence": [
+          { "page": 24, "phrase": "Supports sharing on a large scale by minimizing client-server communication" },
+          { "page": 27, "phrase": "All read, write and other operations on the file are done locally" }
+        ]
+      },
+      {
+        "id": "coda",
+        "title": "Coda: availability and disconnected operation",
+        "text": "Coda is based on AFS2 with one key difference: AFS allows only one write server (others are read-only replicas), while Coda allows all servers to receive updates. That policy buys availability: clients keep working through network partitions, files are shared at large scale, and the system runs on portable devices. Its RPC2 protocol is a reliable RPC over UDP with side effects (a separate connection for application-specific messages) and multicasting/MultiRPC for notifying all owners of a file change.",
+        "prompt": "How does Coda differ from AFS in its replica write policy?",
+        "answer": "AFS allows only one write server with all others read-only; Coda allows all servers to receive updates.",
+        "evidence": [
+          { "page": 30, "phrase": "Coda allows all servers to receive updates" },
+          { "page": 34, "phrase": "Reliable RPC on UDP" }
+        ]
+      },
+      {
+        "id": "semantics",
+        "title": "File-sharing semantics: UNIX, session, immutable, transactional",
+        "text": "When several clients read or write the same file the semantics must be defined precisely, and the slides give four families. UNIX semantics make reads-after-writes see fresh data (easy on one machine; distributed only with one write server, no caching, strict sequencing — very poor performance). Session semantics publish changes at close (download/upload: last closer wins). Immutable semantics forbid writing — create a new file and atomically replace the old. Transactional semantics commit groups of operations so the result equals some sequential order.",
+        "prompt": "How do session and immutable semantics each handle concurrent writers?",
+        "answer": "Session: both clients downloaded and changed the file — the last update simply overwrites the server copy. Immutable: both create replacement files — the last upload (or any, nondeterministically) becomes visible.",
+        "evidence": [
+          { "page": 41, "phrase": "Changes to an open file are initially visible only to the process" },
+          { "page": 43, "phrase": "the final result is the same as if they were all run in some" }
+        ]
+      },
+      {
+        "id": "caching",
+        "title": "Client caching, locking, and callbacks",
+        "text": "Caching is where consistency is actually fought over. NFS clients cache results and poll the server for fresh data — changes are not reflected immediately, so inconsistent data exists across clients; NFSv4 offers timestamp-based validation and open delegation. Server-side, NFS uses write-through or commit-on-close strategies with UNIX delayed-write plus 30-second sync. Locks synchronize access: NFSv4 explicit byte-range locks (Lock, Lockt, Locku, Renew) and implicit share reservations. Callbacks beat timestamps — less communication, activity only on updates — because files are mostly not shared concurrently and reads dominate.",
+        "prompt": "Why are callbacks more scalable than timestamp-based validation?",
+        "answer": "They cause less client-server communication — server activity happens only when the file is updated — and most files are not accessed concurrently with reads predominate.",
+        "evidence": [
+          { "page": 49, "phrase": "This leads to existence of inconsistent data in clients" },
+          { "page": 53, "phrase": "Callback is more scalable" }
+        ]
+      },
+      {
+        "id": "coda-replication",
+        "title": "Coda replication: volumes, AVSG, and version vectors",
+        "text": "The unit of replication is a volume (a collection of files, like a disk partition). The Volume Storage Group is the set of Coda servers holding a copy; the Accessible VSG is what the client can currently contact — empty means disconnected. Coda uses a replicated-write protocol optimistically, a variant of Read-One, Write-All: writes go to all AVSG servers via multiRPC, which can leave inconsistency after partial network failure. A Coda Version Vector attached to each file version detects conflicts: incomparable vectors mean conflict, and Coda does not resolve conflicts automatically.",
+        "prompt": "When do two CVVs indicate a conflict?",
+        "answer": "When neither vector dominates the other — CVVᵢ is not greater than CVVⱼ and CVVⱼ is not greater than CVVᵢ — meaning concurrent updates exist that Coda will not merge by itself.",
+        "evidence": [
+          { "page": 58, "phrase": "Volume is the unit of replication which is a collection of files" },
+          { "page": 60, "phrase": "Coda Version Vector (CVV) is attached to each version of a file" }
+        ]
+      },
+      {
+        "id": "gfs",
+        "title": "Google File System: design and architecture",
+        "text": "GFS appears as a single disk over a native filesystem and survives disk and machine crashes (HDFS is its open-source relative). Assumptions: built from many failing commodity components, large files over 100 MB, workload of large sequential reads and appends with few small random reads/writes. It is good for terabyte files, streaming access (write once, read many), and cheap hardware; not for low-latency reads, many small files, or multiple writers — single writer per file, writes only at the end. Files are split into 64 MB chunks to reduce client-master interactions; the namespace is a lookup table with no links, guarded by read locks on directories and write locks on leaves.",
+        "prompt": "Why are GFS chunks so large (64 MB)?",
+        "answer": "Large chunks reduce client-master interactions, let the client do more per chunk cutting network overhead, and shrink seek tables/times.",
+        "evidence": [
+          { "page": 70, "phrase": "Single writer per file" },
+          { "page": 72, "phrase": "Files are split in chunks" }
+        ]
+      },
+      {
+        "id": "gfs-ops",
+        "title": "GFS operations: reads, updates, and fault tolerance",
+        "text": "Reads go client → master (chunk handle + replica locations) → chunk server → application. Updates push data to all replica buffers, then the primary serializes instances in its buffer and orders the secondaries; the primary waits until writes finish elsewhere before replying, so regions may contain mingled fragments from different clients. Stale replicas are tracked with chunk version numbers (raised on new leases, old versions garbage-collected). Fault tolerance: per-64KB checksums verified on every read, chunk versioning, a master operation log with checkpoints, replicated master state, and heartbeats for liveness, garbage collection, and lease renewal.",
+        "prompt": "How does GFS detect and handle stale chunk replicas?",
+        "answer": "Chunk version numbers, increased when the master grants a new lease but not for unavailable replicas; stale replicas are deleted by the master during regular garbage collection, though some clients may still read stale data.",
+        "evidence": [
+          { "page": 89, "phrase": "The primary determines serial order for data instances in its buffer" },
+          { "page": 92, "phrase": "Version number updated when a new lease is granted" }
+        ]
+      }
+    ]
+  },
+  "lectureMap": {
+    "groups": [
+      {
+        "id": "dfs-challenges",
+        "title": "Purpose, transparency, and challenges",
+        "text": "Why DFS exists — sharing, mobility, location transparency, backups — then the five transparency variants across two pages, followed by heterogeneity, fault tolerance, latency, security, replication, and the consistency/efficiency pair.",
+        "evidence": [
+          { "page": 5, "phrase": "Service continuation after failure" },
+          { "page": 6, "phrase": "Several copies of a file is kept in different locations for fault-tolerance or load-balancing" }
+        ]
+      },
+      {
+        "id": "architectures-and-modules",
+        "title": "Architectures and the main modules",
+        "text": "Client-server (remote access and upload/download), cluster-based striping, and symmetric P2P architectures, then the module decomposition: flat file service with UFIDs, directory service mapping names, and the client module with its API and caching.",
+        "evidence": [
+          { "page": 8, "phrase": "A file server provides a standardized view of its local file system" },
+          { "page": 13, "phrase": "Unique file identifier (UFID)" }
+        ]
+      },
+      {
+        "id": "implementation-tour",
+        "title": "The three implementations: NFS, AFS, Coda",
+        "text": "NFS from Sun in 1984 with VFS, stateless servers, and WAN-oriented v4; AFS's workload observations, whole-file caching, and open scenario; and Coda's all-writable replicas with its availability and disconnected-operation benefits.",
+        "evidence": [
+          { "page": 24, "phrase": "Supports sharing on a large scale by minimizing client-server communication" },
+          { "page": 30, "phrase": "Coda allows all servers to receive updates" }
+        ]
+      },
+      {
+        "id": "communication-naming",
+        "title": "DFS communication and naming",
+        "text": "How the systems talk: NFS over simple ONC RPC (not good for the WAN) versus v4 compound procedures grouping several RPCs without transactions, and Coda's RPC2 — reliable RPC over UDP with side effects and MultiRPC. The naming section is left for self-study.",
+        "evidence": [
+          { "page": 32, "phrase": "NFS uses simple RPC" },
+          { "page": 33, "phrase": "Several RPCs can be grouped into a single request" }
+        ]
+      },
+      {
+        "id": "sharing-and-locks",
+        "title": "Sharing, semantics, locks, and caching",
+        "text": "Replication through caching and its consistency fallout, the four file-sharing semantics, file locking (explicit and share-reservation models), NFS server and client caching with timestamp versus delegation, and the callback comparison.",
+        "evidence": [
+          { "page": 37, "phrase": "Replication in DFS is naturally done through caching files in clients" },
+          { "page": 45, "phrase": "It supports read & write locks" }
+        ]
+      },
+      {
+        "id": "coda-availability",
+        "title": "Coda replication and availability",
+        "text": "Volumes, VSG and AVSG with disconnected clients, the optimistic replicated-write (Read-One, Write-All variant) over multiRPC, Coda version vectors for conflict detection, the worked split-brain example, and Coda's two availability levers: replicated files and fully cached operation.",
+        "evidence": [
+          { "page": 59, "phrase": "Coda uses a replicated-write protocol to maintain consistency of a replicated volume" },
+          { "page": 64, "phrase": "Ability of clients to operate entirely out of their caches" }
+        ]
+      },
+      {
+        "id": "gfs-tour",
+        "title": "Google File System end to end",
+        "text": "Why another filesystem, GFS as a single disk over commodity components, design assumptions and anti-goals, chunking, master/chunk-server/client roles, namespace locking, replication placement, read and update flows, consistency, and fault tolerance.",
+        "evidence": [
+          { "page": 67, "phrase": "Appears as a single disk" },
+          { "page": 93, "phrase": "Master state replicated for reliability on multiple machines" }
+        ]
+      }
+    ]
+  }
+}

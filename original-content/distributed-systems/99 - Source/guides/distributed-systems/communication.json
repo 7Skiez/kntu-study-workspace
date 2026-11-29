@@ -1,0 +1,268 @@
+{
+  "schemaVersion": 1,
+  "chapterId": "communication",
+  "number": 4,
+  "title": "Communication",
+  "examSprint": {
+    "ideas": [
+      {
+        "id": "persistent-vs-transient",
+        "title": "Persistent vs transient communication",
+        "text": "Persistent communication lets the receiver be absent when the message is submitted: a middleware stores the message until it can be delivered, which is how mail systems work. Transient communication requires both sender and receiver to be alive, otherwise the message is discarded — all transport-level communication is transient.",
+        "distinction": "Persistent = middleware buffers for an absent receiver; transient = both ends must be up or the message is lost.",
+        "examCue": "'Sender sends email, receiver not running' is the persistent example — the deciding question is who stores the message, not how fast it arrives.",
+        "evidence": [
+          { "page": 10, "phrase": "The receiver need not be alive when the message is submitted." },
+          { "page": 10, "phrase": "Sender and receiver must be alive; otherwise message will be discarded" }
+        ]
+      },
+      {
+        "id": "sync-vs-async",
+        "title": "Synchronous, asynchronous, and partial sync",
+        "text": "Asynchronous senders continue to the next task immediately, get a callback when a reply arrives, and assume no bounds on speed or delivery. Synchronous senders block until a middleware takes the message, it is delivered, or the response returns — assuming bounded speeds. Partial synchronization estimates a bound and uses timeouts, which may falsely conclude a crash.",
+        "distinction": "Sync/async is about blocking, not about persistence; partial-sync adds timeouts on top of estimated bounds.",
+        "examCue": "Timeouts can be wrong: partial-synchronous systems conclude the other side crashed 'but it can be false'.",
+        "evidence": [
+          { "page": 11, "phrase": "Sender continues to the next task after sending with no waiting" },
+          { "page": 11, "phrase": "We assume execution speed and message-delivery time is bounded" }
+        ]
+      },
+      {
+        "id": "rpc-stubs-and-marshalling",
+        "title": "RPC transparency and parameter passing",
+        "text": "RPC hides explicit message exchange so a remote call looks like a local one, on top of layers that already hide routing (IP) and reliable transport (TCP). Because client and server live in different address spaces and possibly different platforms, parameters are un/marshalled into a machine- and network-independent format (normally big-endian), and pointers cannot cross the boundary.",
+        "distinction": "Marshalling solves representation (endianness, packing); pointer solutions are structural — forbid them or copy by value.",
+        "examCue": "If the question mentions pointers or a big-endian/little-endian clash, it is testing parameter passing, not the RPC mechanism itself.",
+        "evidence": [
+          { "page": 17, "phrase": "RPC hides complexities of explicit message exchange" },
+          { "page": 23, "phrase": "Use machine- and network-independent format" }
+        ]
+      },
+      {
+        "id": "rpc-failure-semantics",
+        "title": "RPC semantics under failure",
+        "text": "Five failure cases structure the discussion: server not locatable (transparency is lost when reporting the error), lost request (timeout and re-send), server crash after the request (timeout trick), lost reply (client sees timeout), and client crash (orphan computations). Exactly-once execution is desirable but both outcomes look like a timeout, so idempotent requests matter.",
+        "distinction": "Idempotent requests (solving an equation) can be retried safely; non-idempotent ones (depositing money) cannot.",
+        "examCue": "Orphans after a client crash are handled by orphan extermination (log and kill) or reincarnation (epoch numbers broadcast on reboot).",
+        "evidence": [
+          { "page": 43, "phrase": "Idempotent requests vs. non-idempotent" },
+          { "page": 49, "phrase": "Orphan Extermination:" }
+        ]
+      },
+      {
+        "id": "gossip-vs-flooding",
+        "title": "Flooding vs gossip",
+        "text": "Broadcast in an overlay can simply flood every node, but that is very inefficient for large graphs. Gossiping — epidemic behavior — instead periodically sends update data to random targets: it is lightweight in large groups, spreads a multicast message very quickly, and is highly fault-tolerant, with pull and push-pull variants converging faster.",
+        "distinction": "Flooding is deterministic and exhaustive; gossip is probabilistic and round-based.",
+        "examCue": "Expect a 'why not flood?' question: flooding's message complexity grows with the graph while gossip needs no synchronization and tolerates failures.",
+        "evidence": [
+          { "page": 85, "phrase": "Just flood a message in a multicast group" },
+          { "page": 87, "phrase": "Main theme is periodically send update data to random targets" }
+        ]
+      }
+    ]
+  },
+  "studySheet": {
+    "topics": [
+      {
+        "id": "layers",
+        "title": "Layered communication architecture",
+        "text": "Endpoints talk through a set of protocols that determine the meaning of the bits; layering breaks a complex system into sub-systems where each layer gets service from the layer below and gives service to the layer above. In networks this is the protocol stack (OSI replaced by the Internet model). Why layer: separation of concerns, easier development, maintenance, debugging, updating, testing — at the cost of dividing subsystems well and avoiding duplicate functions.",
+        "prompt": "Give two advantages and one disadvantage of layering from the slides.",
+        "answer": "Advantages: separation of concerns and easier development/maintenance; disadvantage: proper dividing of subsystems is hard (with cross-layer design and duplicate functions as risks).",
+        "evidence": [
+          { "page": 3, "phrase": "An approach to break a complex system into sub-systems" },
+          { "page": 6, "phrase": "Why Layering" }
+        ]
+      },
+      {
+        "id": "types",
+        "title": "Types of communication",
+        "text": "Two axes classify communication: persistent vs transient (who stores messages for an absent receiver) and synchronous vs asynchronous (does the sender block). Partial-synchronous estimates bounds with possibly false timeouts, and isochronous communication bounds both end-to-end delay and jitter. The combinations slide pairs them: persistent+synchronous gives email and message queuing; transient+synchronous gives RPC.",
+        "prompt": "Which combination is RPC, and which is email?",
+        "answer": "RPC is transient + synchronous; email is persistent + synchronous.",
+        "evidence": [
+          { "page": 15, "phrase": "Persistent + Synchronous" },
+          { "page": 12, "phrase": "We use time-outs to conclude the other side has been crashed," }
+        ]
+      },
+      {
+        "id": "rpc",
+        "title": "Remote procedure calls",
+        "text": "RPC lets process A call a function on machine B while blocked until completion, hiding explicit message exchange behind a local-call look. Client and server stubs do the packaging: the client stub finds the function and sends the request, the server stub receives and unpacks it. Problems include parameter passing across address spaces, failure handling, and the loss of transparency when errors must be reported.",
+        "prompt": "What does the client stub do when a local call is really remote?",
+        "answer": "It finds the function, packs the call into a message, and sends it to the server stub, which unpacks it and runs the real function — the caller stays blocked as if the call were local.",
+        "evidence": [
+          { "page": 17, "phrase": "RPC transparency, make it looks like a local procedure call" },
+          { "page": 22, "phrase": "Processes run on different address space" }
+        ]
+      },
+      {
+        "id": "marshalling",
+        "title": "Marshalling and pointer problems",
+        "text": "Un/marshalling packs parameters into a message; differing platforms raise the big-endian/little-endian battle, settled by a machine- and network-independent format (normally big-endian). Pointers are meaningless in another address space, so they are forbidden or restricted to fixed-size or easily measured dynamic structures, replaced by copy-by-value/restore — which still fails when a pointer targets a file.",
+        "prompt": "How does RPC deal with pointer parameters?",
+        "answer": "It forbids raw pointers and references, allowing them only for fixed-size or runtime-measurable structures, and otherwise copies by value instead of by reference.",
+        "evidence": [
+          { "page": 23, "phrase": "Un/Packing parameters in a message" },
+          { "page": 26, "phrase": "Just do Copy-By-Value/Restore instead of Copy-By-Ref" }
+        ]
+      },
+      {
+        "id": "rmi",
+        "title": "Remote method invocation and beyond",
+        "text": "RMI is the first object-oriented RPC: it calls methods of an object in another Java virtual machine and generates the client stub code that RPC programmers wrote by hand. Its mechanism works only inside the JVM; platform-independent alternatives are CORBA (language-independent objects over IIOP, procedures defined in an IDL, later killed by XML and Web Services) and Web Services, whose IDL is WSDL.",
+        "prompt": "What are the two platform-independent alternatives to RMI in the deck, and what killed CORBA?",
+        "answer": "CORBA and Web Services; CORBA was heavyweight with vendor lock-in and was killed by the emergence of XML and Web Services.",
+        "evidence": [
+          { "page": 27, "phrase": "The first Object-Oriented RPC" },
+          { "page": 37, "phrase": "RMI mechanism works only in Java Virtual Machine" }
+        ]
+      },
+      {
+        "id": "failure-semantics",
+        "title": "RPC failures, orphans, and exactly-once",
+        "text": "The five failure cases are: server not locatable, request lost, server crash after request, reply lost, and client crash. A lost reply leaves the client with a timeout and no knowledge of whether the request ran; a crashed client leaves orphan computations, handled by orphan extermination (log per RPC, kill on restart) or reincarnation (numbered epochs, broadcast on reboot). Exactly-once is desirable but not guaranteed; multicast RPC keeps the first reply.",
+        "prompt": "Why is exactly-once execution hard after a server crash?",
+        "answer": "Because for the client both outcomes — request executed or request lost — appear as a timeout, so only idempotent requests can be retried safely.",
+        "evidence": [
+          { "page": 40, "phrase": "Loss of transparency in case of reporting error!" },
+          { "page": 49, "phrase": "Orphan Extermination:" }
+        ]
+      },
+      {
+        "id": "message-queues",
+        "title": "Message-oriented communication",
+        "text": "Transport-level sockets are too low-level, so message-oriented communication adds persistent message queuing with common patterns; famous products are ZeroMQ, RabbitMQ, and Apache ActiveMQ. ZeroMQ is a wrapper on the socket API with paired socket types implementing request-reply, publish-subscribe, pipeline, and router-dealer patterns plus proxy/broker. AMQP is the open wire-level standard (no standard API) that products implement.",
+        "prompt": "What does AMQP define, and what does it not define?",
+        "answer": "It defines a binary wire-level protocol — the format of data sent across the network — but no standard API.",
+        "evidence": [
+          { "page": 53, "phrase": "Persistent message-oriented communication" },
+          { "page": 64, "phrase": "Open application-layer standard for exchanging messages" }
+        ]
+      },
+      {
+        "id": "mpi",
+        "title": "Message Passing Interface",
+        "text": "MPI sits a level above sockets with minimal overhead: collectives such as sum and reduce run on IP with a fast efficient protocol for server clusters. It deliberately assumes serious failures — process crashes and network partitions — are fatal and do not require automatic recovery, giving users maximum control over forms of communication.",
+        "prompt": "How does MPI treat serious failures?",
+        "answer": "It assumes failures like process crashes and network partitions are fatal and does not attempt automatic recovery.",
+        "evidence": [
+          { "page": 66, "phrase": "A higher level than sockets with minimal overhead" },
+          { "page": 66, "phrase": "Assumes serious failures such as process crashes or network partitions are fatal" }
+        ]
+      },
+      {
+        "id": "dsm",
+        "title": "Distributed shared memory",
+        "text": "DSM is the highest abstraction: it provides the illusion of shared memory on a distributed system, so a programmer writes threads, shared variables, and locks while the DSM system farms threads out to a cluster. Compared with messaging, variables are accessed directly (often via virtual-memory page faults), but efficiency is hard to measure because it depends implicitly on data-sharing patterns and needs mechanisms like distributed locks.",
+        "prompt": "What is DSM's main transparency benefit and its main measurement problem?",
+        "answer": "Existing code and libraries need no changes (transparency), but efficiency is very difficult to measure because it depends on data-access patterns.",
+        "evidence": [
+          { "page": 69, "phrase": "DSM provides the illusion of shared memory on a distributed system" },
+          { "page": 73, "phrase": "Variables are accessed directly" }
+        ]
+      },
+      {
+        "id": "tuple-spaces",
+        "title": "Tuple spaces",
+        "text": "A tuple space is a form of DSM or content-based publish-subscribe: processes communicate indirectly by placing tuples in a shared collection, and several processes can read or remove them. Tuples have no address — they are accessed by pattern matching on content — and cannot be modified in place: take the tuple, modify it, write it back. The model, born as Linda, is extended by Java Spaces with notify and transactions.",
+        "prompt": "How is a tuple located in a tuple space?",
+        "answer": "By content, through pattern matching — tuples have no address, unlike messages or variables.",
+        "evidence": [
+          { "page": 74, "phrase": "Tuples do not have an address but are accessed by pattern matching on content" },
+          { "page": 75, "phrase": "sequence of one or more typed data fields:" }
+        ]
+      },
+      {
+        "id": "multicast",
+        "title": "Multicast and broadcast trees",
+        "text": "Multicast sends one data item to several receivers; the classic problem is setting up the minimum data distribution tree to deliver it, originally studied at network layers 2–4 and now mostly implemented in applications for peer-to-peer systems. Broadcast is a special case of multicast: the design goal is minimizing intermediate nodes that are not recipients, which means building a tree per multicast group — a burden for nodes in many groups.",
+        "prompt": "Why is per-group tree building awkward for nodes in several groups?",
+        "answer": "Each group needs its own tree and list, so a multi-group node must keep several lists and manage higher traffic.",
+        "evidence": [
+          { "page": 81, "phrase": "Sending one data to several receivers" },
+          { "page": 84, "phrase": "Broadcast is a special case of Multicast" }
+        ]
+      },
+      {
+        "id": "gossip",
+        "title": "Gossiping and epidemic dissemination",
+        "text": "Gossiping (epidemic behavior) borrows the theory of infectious disease to infect all nodes with new information fast: the main theme is periodically sending update data to random targets. Data exchange comes as push-only, pull-only, or push-pull; pull is faster and push-pull combines both. Anti-entropy is extremely effective when nodes stay up, and rumor spreading is a variant where an updated node contacts random others.",
+        "prompt": "Which dissemination model is fastest in the deck, and why is anti-entropy effective?",
+        "answer": "Push-pull (combining both methods); anti-entropy works extremely well assuming nodes remain up and running.",
+        "evidence": [
+          { "page": 91, "phrase": "Spreads a multicast message very quickly" },
+          { "page": 94, "phrase": "anti-entropy is an extremely effective dissemination protocol" }
+        ]
+      }
+    ]
+  },
+  "lectureMap": {
+    "groups": [
+      {
+        "id": "foundations-and-layering",
+        "title": "Foundations: protocols and layering",
+        "text": "Pages 2–8 open with communication as the heart of distributed systems, define protocols as the meaning of the bits, walk the layered protocol stack and why layering pays off, and place middleware logically in the application layer beside DNS and distributed locking.",
+        "evidence": [
+          { "page": 3, "phrase": "Each layer get service from underlying layer and give service to the upper layer." },
+          { "page": 7, "phrase": "Middleware is logically resides in Application layer" }
+        ]
+      },
+      {
+        "id": "communication-types",
+        "title": "Types of communication",
+        "text": "Pages 9–15 classify communication as persistent vs transient and synchronous vs asynchronous, add partial-synchronous timeouts and isochronous delay bounds, then combine the axes into email, message queuing, and RPC.",
+        "evidence": [
+          { "page": 10, "phrase": "Needs a middleware to store messages until delivery" },
+          { "page": 14, "phrase": "Communication has maximum and minimum end-to-end delays" }
+        ]
+      },
+      {
+        "id": "rpc-and-rmi",
+        "title": "RPC, parameter passing, and RMI",
+        "text": "Pages 16–38 develop RPC from stubs and hiding complexity through marshalling, endianness, and pointer problems, then object-oriented RMI with generated stubs, its JVM limitation, CORBA and Web Services, and RPC variations (asynchronous and multicast RPC).",
+        "evidence": [
+          { "page": 19, "phrase": "server stub receives the message" },
+          { "page": 38, "phrase": "Multicast RPC for fault-tolerant communication" }
+        ]
+      },
+      {
+        "id": "rpc-failure-cases",
+        "title": "RPC semantics in failures",
+        "text": "Pages 39–50 walk the five failure cases — unlocatable server, lost request, server crash, lost reply, client crash — with exactly-once discussion (idempotency), server and client strategies, orphan computations, extermination, reincarnation, and expiration.",
+        "evidence": [
+          { "page": 44, "phrase": "Suppose server crashes after receiving a request," },
+          { "page": 50, "phrase": "Consider a Time T," }
+        ]
+      },
+      {
+        "id": "message-orientation",
+        "title": "Message-oriented communication",
+        "text": "Pages 51–64 move from low-level sockets to persistent message queuing, then ZeroMQ's wrapper API and its request-reply, publish-subscribe, pipeline, and router-dealer patterns with proxy/broker advantages, and finish with the AMQP wire standard.",
+        "evidence": [
+          { "page": 54, "phrase": "A wrapper on Socket API" },
+          { "page": 59, "phrase": "Clients subscribe to specific messages that are published by servers" }
+        ]
+      },
+      {
+        "id": "higher-abstractions",
+        "title": "Higher abstractions: MPI, DSM, tuple spaces",
+        "text": "Pages 65–79 present MPI's collectives over IP, distributed shared memory as the highest abstraction with its NUMA analogy and messaging comparison, and tuple spaces (Linda) with pattern-matched tuples, in-place modification limits, variations, and Java Spaces.",
+        "evidence": [
+          { "page": 67, "phrase": "Why so many different forms of communication" },
+          { "page": 71, "phrase": "Very similar to NUMA architecture" }
+        ]
+      },
+      {
+        "id": "multicast-and-gossip",
+        "title": "Multicast, broadcast, and gossip",
+        "text": "Pages 80–96 cover multicast trees and broadcast as a special case with flooding costs and probabilistic reduction, then epidemic gossiping: terminology, anti-entropy push/pull/push-pull models, advantages, rumor spreading, and scalability without synchronization.",
+        "evidence": [
+          { "page": 82, "phrase": "Hosts cooperatively construct a tree" },
+          { "page": 95, "phrase": "A variant of Gossiping" }
+        ]
+      }
+    ]
+  }
+}

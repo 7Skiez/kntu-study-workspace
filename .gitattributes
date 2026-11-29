@@ -1,0 +1,6 @@
+# Large reference book (>100 MB, exists in two places) tracked via Git LFS;
+# GitHub rejects plain blobs over 100 MB. Everything else stays ordinary git
+# content. Note: gitattributes patterns cannot contain literal spaces, so the
+# spaced segments are matched with globs.
+original-content/software-architecture/02*References/07* filter=lfs diff=lfs merge=lfs -text
+original-content/software-architecture/public/courses/software-architecture/library/software-architecture-foundations-theory-and-practice.pdf filter=lfs diff=lfs merge=lfs -text

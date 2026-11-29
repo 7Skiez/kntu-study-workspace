@@ -1,0 +1,1497 @@
+{
+  "title": "Distributed Systems",
+  "subtitle": "KNTU interactive study handbook",
+  "description": "Study the professor’s lecture slides and a student’s interactive handbook, together and offline.",
+  "professor": "Hamed Khanmirza",
+  "professorPage": "https://wp.kntu.ac.ir/h.khanmirza/ds.html",
+  "handbookOrigin": "https://distributed-systems-1.vercel.app/",
+  "grading": [
+    {
+      "label": "Exam 1",
+      "percent": 25
+    },
+    {
+      "label": "Exam 2",
+      "percent": 25
+    },
+    {
+      "label": "Exam 3",
+      "percent": 35
+    },
+    {
+      "label": "Research",
+      "percent": 15
+    }
+  ],
+  "textbooks": [
+    "Distributed Systems: Principles and Paradigms — Andrew S. Tanenbaum, Maarten van Steen, 2nd ed., 2007",
+    "Distributed Systems: Principles and Paradigms — Andrew S. Tanenbaum, Maarten van Steen, 3rd ed., 2017",
+    "Distributed Systems: Concepts and Design — George Coulouris, Gordon Blair, 5th ed., 2012"
+  ],
+  "chapters": [
+    {
+      "id": "intro",
+      "number": 1,
+      "title": "Introduction",
+      "summary": "Goals, middleware, transparency, scalability, and distributed-system models.",
+      "chapterUrl": "https://distributed-systems-1.vercel.app/intro/",
+      "deckUrl": "https://wp.kntu.ac.ir/h.khanmirza/ds/01_intro_new.pdf",
+      "downloadedDeckUrl": "https://wp.kntu.ac.ir/h.khanmirza/ds/01_intro.pdf",
+      "fileName": "01_intro.pdf",
+      "bytes": 1396158,
+      "sha256": "4ec58b3d4e54bb9583e0c3e0b3dc2105f142d8f24f0c5445c82289c2c2658256",
+      "fallback": null,
+      "document": "handbook/intro.html",
+      "slides": "slides/intro.pdf",
+      "sections": [
+        {
+          "id": "map",
+          "title": "Concept map",
+          "text": "Overview Concept map The whole chapter on one page. Branches are topics, pills are concepts, and the dashed lines show how concepts depend on, solve or trade off against each other. Click anything to light up its connections, then jump to the section that expl"
+        },
+        {
+          "id": "definition",
+          "title": "What is a distributed system?",
+          "text": "The big picture What is a distributed system? “A collection of autonomous computing elements that appears to its users as a single coherent system.” Two halves, and both matter: 1 · Autonomous elements Nodes are independent. Each has its own CPU, memory and it"
+        },
+        {
+          "id": "middleware",
+          "title": "Middleware",
+          "text": "The glue Middleware An operating system hides hardware from applications. Middleware does the same for a network of machines: a layer on top of each local OS giving applications common services. Communication between applications (RPC, message queues) Security"
+        },
+        {
+          "id": "resource-sharing",
+          "title": "Resource sharing",
+          "text": "Goal 1 Resource sharing The oldest reason: let users reach remote resources such as printers, files, web pages and CPU cycles. Sharing is economic (expensive devices are used by many) and social (people collaborate and exchange information). It also buys perfo"
+        },
+        {
+          "id": "transparency",
+          "title": "Distribution transparency",
+          "text": "Goal 2 Distribution transparency Hide the fact that processes and resources are spread across machines, possibly far apart. The more transparent, the friendlier the system. The slides list six dimensions; pick each one below and see what the user sees versus w"
+        },
+        {
+          "id": "openness",
+          "title": "Openness",
+          "text": "Goal 3 Openness An open system offers components that are easy to use in, or integrate into, other systems, and may itself be built from components that come from elsewhere. That needs three properties: Interoperability Two processes on different platforms can"
+        },
+        {
+          "id": "scalability",
+          "title": "Scalability",
+          "text": "Goal 4 Scalability A system is scalable if it keeps performing as well along any of three dimensions: Size More users and resources, with no loss of performance. Geographic Users and servers far apart; delays and losses must not hurt. Administrative Remains ma"
+        },
+        {
+          "id": "types",
+          "title": "Types of distributed systems",
+          "text": "A taxonomy Types of distributed systems The slides group them into three families. Click through; each entry includes a system you have probably used. Interactive Taxonomy browser High-performance computing Cluster Grid Cloud Distributed information systems Tr"
+        },
+        {
+          "id": "cloud",
+          "title": "Cloud computing",
+          "text": "Utility computing Cloud computing Cloud computing is “an easily usable pool of virtualised resources, configured dynamically, billed pay-per-use, with guarantees via Service Level Agreements ”. More work? Acquire more resources. Four layers: Hardware: data cen"
+        },
+        {
+          "id": "information",
+          "title": "Distributed information systems",
+          "text": "Enterprise Distributed information systems As applications grow they split into independent components that need special relationships. Distributed transactions: ACID Atomic: to the outside it happens indivisibly. Consistent: system invariants are not violated"
+        },
+        {
+          "id": "pervasive",
+          "title": "Pervasive systems",
+          "text": "Beyond the data centre Pervasive systems Earlier systems assumed fixed nodes with permanent, good connections. Pervasive systems drop those assumptions: nodes may be battery-powered, wireless, short-range, anywhere. This is close to today’s Internet of Things "
+        },
+        {
+          "id": "bonus",
+          "title": "Refreshers: ideas worth revisiting",
+          "text": "Bonus Refreshers: ideas worth revisiting Short background notes on things this chapter takes for granted. Open the ones you have forgotten. The eight fallacies of distributed computing Mindset Peter Deutsch and colleagues at Sun listed assumptions that newcome"
+        },
+        {
+          "id": "exam-cards",
+          "title": "Concept cards: the 7-part format",
+          "text": "Exam prep Concept cards: the 7-part format Every concept in this chapter, in the same seven-part shape: Problem → Analogy → Diagram → Tradeoff → Interview questions → Used by → Mistake . Read a card top to bottom to learn it; cover everything but the question "
+        },
+        {
+          "id": "quiz",
+          "title": "Check yourself",
+          "text": "Practice Check yourself Question 1 of 6 0 correct · 0 answered 1 2 3 4 5 6 A user of a CDN-backed website never notices that content is served from several copies in different cities. Which transparencies are at work? A Location and replication B Relocation on"
+        }
+      ],
+      "topics": [
+        {
+          "sectionId": "transparency",
+          "page": 23,
+          "provenance": "Verified PDF text on physical page 23: distribution transparency"
+        },
+        {
+          "sectionId": "scalability",
+          "page": 12,
+          "provenance": "Verified PDF text on physical page 12: scalability"
+        },
+        {
+          "sectionId": "middleware",
+          "page": 18,
+          "provenance": "Verified PDF text on physical page 18: middleware"
+        }
+      ]
+    },
+    {
+      "id": "architecture",
+      "number": 2,
+      "title": "Architectures",
+      "summary": "Architectural styles, layers, services, peer-to-peer, and deployment.",
+      "chapterUrl": "https://distributed-systems-1.vercel.app/architecture/",
+      "deckUrl": "https://wp.kntu.ac.ir/h.khanmirza/ds/02_Architecture.pdf",
+      "downloadedDeckUrl": "https://wp.kntu.ac.ir/h.khanmirza/ds/02_Architecture.pdf",
+      "fileName": "02_Architecture.pdf",
+      "bytes": 942384,
+      "sha256": "7bfb6fb00c94aab4755899bacbb86b7ab5dd8ebc84736127b8ce9626627756f7",
+      "fallback": null,
+      "document": "handbook/architecture.html",
+      "slides": "slides/architecture.pdf",
+      "sections": [
+        {
+          "id": "map",
+          "title": "Concept map",
+          "text": "Overview Concept map The whole chapter on one page. Click a node to see its connections, then jump to the section that explains it. Concept map Click a concept to see what it connects to. map outline − + part of builds on / needs solves / enables trade-off / l"
+        },
+        {
+          "id": "styles",
+          "title": "Architectural styles, patterns, components and connectors",
+          "text": "Vocabulary Architectural styles, patterns, components and connectors An architectural style is a high-level structural framework describing how components are organised and interact. It defines three things: the types of components , the rules for their intera"
+        },
+        {
+          "id": "layered",
+          "title": "Layered and multi-tiered architecture",
+          "text": "Style 1 Layered and multi-tiered architecture Components are organised in layers. A component at layer L i may make a downcall to a component at a lower layer L j (i < j) and generally expects a response. Occasionally a lower layer notifies an upper one: an up"
+        },
+        {
+          "id": "soa",
+          "title": "Service-oriented: objects, microservices and REST",
+          "text": "Style 2 Service-oriented: objects, microservices and REST Instead of a stack, build a system by composing existing components and running each service separately, as its own process, thread, VM or container. Object-based style Objects encapsulate data and offe"
+        },
+        {
+          "id": "pubsub",
+          "title": "Publish-subscribe and the coupling quadrants",
+          "text": "Style 3 Publish-subscribe and the coupling quadrants When processes can join and leave, dependencies between them should be as loose as possible. That needs a strong separation between processing and coordination : view the system as autonomously operating pro"
+        },
+        {
+          "id": "middleware",
+          "title": "Middleware organisation: wrappers, brokers, interceptors",
+          "text": "Patterns Middleware organisation: wrappers, brokers, interceptors Two important design patterns inside middleware. Wrappers (adapters) The interface of a legacy component is rarely suitable for every application. A wrapper offers an interface acceptable to the"
+        },
+        {
+          "id": "p2p",
+          "title": "Vertical vs horizontal distribution and peer-to-peer",
+          "text": "System organisation Vertical vs horizontal distribution and peer-to-peer In multi-tiered systems, vertical distribution places logically different components on different machines (client-server). Horizontal distribution splits a client or server into logicall"
+        },
+        {
+          "id": "hybrid",
+          "title": "Cloud, edge, fog and blockchain organisations",
+          "text": "Hybrid Cloud, edge, fog and blockchain organisations Real systems are hybrids: client-server inside P2P, cloud with edge devices, and so on. Edge-cloud Edge computing processes data at the edge of the network, close to the source or device, which reduces laten"
+        },
+        {
+          "id": "exam-cards",
+          "title": "Concept cards: the 7-part format",
+          "text": "Exam prep Concept cards: the 7-part format Every concept in this chapter, in the same seven-part shape: Problem → Analogy → Diagram → Tradeoff → Interview questions → Used by → Mistake . Read a card top to bottom to learn it; cover everything but the question "
+        },
+        {
+          "id": "quiz",
+          "title": "Check yourself",
+          "text": "Practice Check yourself Question 1 of 6 0 correct · 0 answered 1 2 3 4 5 6 A team separates UI, business logic and data access into packages, but everything runs in one process on one server. This is… A Peer-to-peer B Microservices C Multi-tier D Multi-layer ←"
+        }
+      ],
+      "topics": [
+        {
+          "sectionId": "layered",
+          "page": 2,
+          "provenance": "Verified PDF text on physical page 2: layered architecture"
+        },
+        {
+          "sectionId": "soa",
+          "page": 14,
+          "provenance": "Verified PDF text on physical page 14: service-oriented"
+        },
+        {
+          "sectionId": "pubsub",
+          "page": 2,
+          "provenance": "Verified PDF text on physical page 2: publish-subscribe"
+        }
+      ]
+    },
+    {
+      "id": "virtualization",
+      "number": 3,
+      "title": "Virtualization & Code Migration",
+      "summary": "Processes, threads, virtual machines, containers, and migration.",
+      "chapterUrl": "https://distributed-systems-1.vercel.app/virtualization/",
+      "deckUrl": "https://wp.kntu.ac.ir/h.khanmirza/ds/04_process_virtualiztion.pdf",
+      "downloadedDeckUrl": "https://wp.kntu.ac.ir/h.khanmirza/ds/04_process_virtualiztion.pdf",
+      "fileName": "04_process_virtualiztion.pdf",
+      "bytes": 747140,
+      "sha256": "13141a824f5436fc2b08ba8529dc2f4b51ddb8fc547a596c3d036ee4b36263e8",
+      "fallback": null,
+      "document": "handbook/virtualization.html",
+      "slides": "slides/virtualization.pdf",
+      "sections": [
+        {
+          "id": "map",
+          "title": "Concept map",
+          "text": "Overview Concept map The chapter on one page. Click a node to light up its connections. Concept map Click a concept to see what it connects to. map outline − + part of builds on / needs solves / enables trade-off / limit example / instance Interfaces Four inte"
+        },
+        {
+          "id": "virtualization",
+          "title": "What virtualization is",
+          "text": "Foundations What virtualization is Resource virtualization pretends to have more of a limited resource. More generally, virtualization extends or replaces an existing interface to mimic the behaviour of another system. A computer offers four interfaces at thre"
+        },
+        {
+          "id": "process-vm",
+          "title": "Process virtual machines",
+          "text": "Implementation 1 Process virtual machines Virtualization only for a single process : a runtime system provides an abstract instruction set for executing applications. It isolates only the application process. Main purpose: portability (write once, run anywhere"
+        },
+        {
+          "id": "vmm",
+          "title": "Virtual machine monitors (hypervisors)",
+          "text": "Implementation 2 Virtual machine monitors (hypervisors) A VMM is a layer shielding the original hardware but offering the complete instruction set of that same hardware as its interface; the layer (the hypervisor) emulates the hardware. Purpose: system consoli"
+        },
+        {
+          "id": "full-para",
+          "title": "Full virtualization versus paravirtualization",
+          "text": "VMM techniques Full virtualization versus paravirtualization Full virtualization The guest OS is unmodified : it thinks it runs on real hardware. When it issues a sensitive instruction the hypervisor traps it, then emulates or rewrites it into a safe equivalen"
+        },
+        {
+          "id": "containers",
+          "title": "Containers",
+          "text": "OS-level Containers A lightweight virtualization technology, originally for software shipment . Containers share the host OS kernel while keeping applications isolated; they do not emulate hardware or run a full guest OS. A container packages the application w"
+        },
+        {
+          "id": "other",
+          "title": "Other kinds of virtualization",
+          "text": "Beyond CPUs Other kinds of virtualization Storage Abstracts physical storage into logical pools: SAN, RAID, virtual disks in the cloud. Focus: scalability and simple management. Network Abstracts physical networking into logical networks: SDN, VLANs, NFV. Focu"
+        },
+        {
+          "id": "why-migrate",
+          "title": "Why move code?",
+          "text": "Code migration Why move code? Until now we exchanged data . We can also exchange code , a running process, or a VM. Three reasons: Performance through load distribution : move processes from heavily loaded to lightly loaded machines; keep machines sufficiently"
+        },
+        {
+          "id": "paradigms",
+          "title": "Migration paradigms",
+          "text": "Code migration Migration paradigms A process consists of three segments, and which of them move defines the paradigm: Code segment The set of instructions of the program. Resource segment References to external resources: files, printers, devices, other proces"
+        },
+        {
+          "id": "hetero",
+          "title": "Migration in heterogeneous systems",
+          "text": "Hard part Migration in heterogeneous systems The target machine may not be able to run the migrated code: process, thread and processor context depend on local hardware, OS and runtime. Two answers: Abstract virtual machine : compile to machine-independent int"
+        },
+        {
+          "id": "exam-cards",
+          "title": "Concept cards: the 7-part format",
+          "text": "Exam prep Concept cards: the 7-part format Every concept in this chapter, in the same seven-part shape: Problem → Analogy → Diagram → Tradeoff → Interview questions → Used by → Mistake . Read a card top to bottom to learn it; cover everything but the question "
+        },
+        {
+          "id": "quiz",
+          "title": "Check yourself",
+          "text": "Practice Check yourself Question 1 of 7 0 correct · 0 answered 1 2 3 4 5 6 7 Which technique lets an unmodified guest OS run on x86 hardware that lacked trapping for some sensitive instructions? A Containers B Paravirtualization C Process VM D Binary translati"
+        }
+      ],
+      "topics": [
+        {
+          "sectionId": "virtualization",
+          "page": 2,
+          "provenance": "Verified PDF text on physical page 2: Virtualization 11/10/26"
+        },
+        {
+          "sectionId": "full-para",
+          "page": 14,
+          "provenance": "Verified PDF text on physical page 14: full virtualization"
+        },
+        {
+          "sectionId": "containers",
+          "page": 23,
+          "provenance": "Verified PDF text on physical page 23: containers"
+        },
+        {
+          "sectionId": "why-migrate",
+          "page": 1,
+          "provenance": "Verified PDF text on physical page 1: Code Migration"
+        },
+        {
+          "sectionId": "paradigms",
+          "page": 33,
+          "provenance": "Verified PDF text on physical page 33: Migration Paradigms"
+        },
+        {
+          "sectionId": "hetero",
+          "page": 40,
+          "provenance": "Verified PDF text on physical page 40: Migration in Heterogeneous Systems"
+        }
+      ]
+    },
+    {
+      "id": "communication",
+      "number": 4,
+      "title": "Communication",
+      "summary": "RPC, RMI, message queues, shared memory, and multicast.",
+      "chapterUrl": "https://distributed-systems-1.vercel.app/communication/",
+      "deckUrl": "https://wp.kntu.ac.ir/h.khanmirza/ds/05_communication.pdf",
+      "downloadedDeckUrl": "https://wp.kntu.ac.ir/h.khanmirza/ds/05_communication.pdf",
+      "fileName": "05_communication.pdf",
+      "bytes": 1232366,
+      "sha256": "4d3e17e50085b0a1a9ed2afe69dc0fd0b1f2d37bf4f60b49a9e86066be27ad21",
+      "fallback": null,
+      "document": "handbook/communication.html",
+      "slides": "slides/communication.pdf",
+      "sections": [
+        {
+          "id": "map",
+          "title": "Concept map",
+          "text": "Overview Concept map The whole chapter on one page. Branches are topics, pills are concepts, and the dashed lines show how concepts depend on, solve or trade off against each other. Click anything to light up its connections, then jump to the section that expl"
+        },
+        {
+          "id": "layers",
+          "title": "Layered architecture",
+          "text": "Foundations Layered architecture How can two endpoints talk? By agreeing on a protocol : rules that give meaning to bits. Protocols are organised in a stack (the OSI reference model, replaced in practice by the Internet model). Each layer uses the service of t"
+        },
+        {
+          "id": "types",
+          "title": "Types of communication",
+          "text": "Vocabulary Types of communication Persistent vs. transient Persistent: the receiver need not be running when the message is submitted; middleware stores it until delivery. Mail system. Transient: both parties must be alive, else the message is discarded. All t"
+        },
+        {
+          "id": "rpc",
+          "title": "Remote procedure call (RPC)",
+          "text": "Hiding the network Remote procedure call (RPC) IP hides routing complexity; TCP hides reliability complexity; RPC hides message exchange itself. Process A calls function C that runs on machine B; A is blocked until the result returns. The goal is RPC transpare"
+        },
+        {
+          "id": "marshalling",
+          "title": "Parameter passing",
+          "text": "RPC problem #1 Parameter passing Marshalling means packing parameters into a message. If client and server have different platforms, the same bytes mean different numbers: the big-endian / little-endian battle. The cure is a machine- and network-independent fo"
+        },
+        {
+          "id": "rmi",
+          "title": "RMI, CORBA and web services",
+          "text": "Objects & the web RMI, CORBA and web services Remote Method Invocation is object-oriented RPC for Java: call methods on an object living in another JVM. Marshalling is easy (make objects Serializable ), and distributed garbage collection frees remote objects o"
+        },
+        {
+          "id": "rpc-failures",
+          "title": "RPC under failure",
+          "text": "RPC problem #2 RPC under failure A local call either works or crashes along with you. A remote call has five distinct ways to fail: Client can’t locate server. Transparency is lost when you must report the error. Request is lost. Use a timeout and resend; afte"
+        },
+        {
+          "id": "mom",
+          "title": "Message-oriented communication",
+          "text": "Persistent messaging Message-oriented communication Sockets are low-level (you code every feature beyond TCP/UDP and easily make mistakes). RPC is transient and still low-level. Message queuing gives persistent message-oriented communication and common pattern"
+        },
+        {
+          "id": "mpi-dsm",
+          "title": "MPI and distributed shared memory",
+          "text": "Higher abstractions MPI and distributed shared memory Message Passing Interface MPI is a level above sockets with minimal overhead: send , recv , collective operations like Reduce , Bcast , Scatter . It runs over fast cluster interconnects and assumes serious "
+        },
+        {
+          "id": "tuple-spaces",
+          "title": "Tuple spaces",
+          "text": "Linda Tuple spaces A tuple space is a form of DSM, or a content-based publish/subscribe system. Processes communicate indirectly by placing tuples (typed data fields) into a shared space . Tuples have no address; they’re retrieved by pattern matching on conten"
+        },
+        {
+          "id": "multicast",
+          "title": "Multicast and broadcast",
+          "text": "One to many Multicast and broadcast Multicast sends one datum to several receivers. At first it was handled in lower layers (2, 3, 4): routers and switches cooperatively build a multicast tree (ideally a minimum spanning tree), which needs heavy management. Wi"
+        },
+        {
+          "id": "gossip",
+          "title": "Gossip protocols",
+          "text": "Epidemics Gossip protocols Instead of controlling the spread, borrow from epidemiology: infect everyone as fast as possible . Periodically, each node sends updates to a random target. Node states: Infected Has the data. Susceptible Hasn’t seen it yet. Removed "
+        },
+        {
+          "id": "bonus",
+          "title": "Refreshers: ideas worth revisiting",
+          "text": "Bonus Refreshers: ideas worth revisiting Short background notes on things this chapter takes for granted. Open the ones you have forgotten. TCP vs UDP: what “reliable” really means Networking TCP gives a byte stream between two endpoints: a three-way handshake"
+        },
+        {
+          "id": "exam-cards",
+          "title": "Concept cards: the 7-part format",
+          "text": "Exam prep Concept cards: the 7-part format Every concept in this chapter, in the same seven-part shape: Problem → Analogy → Diagram → Tradeoff → Interview questions → Used by → Mistake . Read a card top to bottom to learn it; cover everything but the question "
+        },
+        {
+          "id": "quiz",
+          "title": "Check yourself",
+          "text": "Practice Check yourself Question 1 of 7 0 correct · 0 answered 1 2 3 4 5 6 7 A client calls deposit(100), times out, and retries. The first reply was lost after the server had executed. What is the outcome without de-duplication? A Balance is correct B Deposit"
+        }
+      ],
+      "topics": [
+        {
+          "sectionId": "rpc",
+          "page": 7,
+          "provenance": "Verified PDF text on physical page 7: RPC (Remote Procedural Call)"
+        },
+        {
+          "sectionId": "rpc-failures",
+          "page": 39,
+          "provenance": "Verified PDF text on physical page 39: RPC Semantics in Failures"
+        },
+        {
+          "sectionId": "mom",
+          "page": 52,
+          "provenance": "Verified PDF text on physical page 52: Message-Oriented Communication"
+        },
+        {
+          "sectionId": "mpi-dsm",
+          "page": 66,
+          "provenance": "Verified PDF text on physical page 66: Message Passing Interface (MPI)"
+        },
+        {
+          "sectionId": "tuple-spaces",
+          "page": 74,
+          "provenance": "Verified PDF text on physical page 74: tuple space"
+        },
+        {
+          "sectionId": "multicast",
+          "page": 80,
+          "provenance": "Verified PDF text on physical page 80: Multicast Communication"
+        }
+      ]
+    },
+    {
+      "id": "coordination",
+      "number": 5,
+      "title": "Coordination",
+      "summary": "Clocks, ordering, mutual exclusion, elections, and snapshots.",
+      "chapterUrl": "https://distributed-systems-1.vercel.app/coordination/",
+      "deckUrl": "https://wp.kntu.ac.ir/h.khanmirza/ds/06_coordination.pdf",
+      "downloadedDeckUrl": "https://wp.kntu.ac.ir/h.khanmirza/ds/06_coordination.pdf",
+      "fileName": "06_coordination.pdf",
+      "bytes": 1463155,
+      "sha256": "07f2887a90298c8998970ef4a74b118d359944c618915ee99e24a148b436f84a",
+      "fallback": null,
+      "document": "handbook/coordination.html",
+      "slides": "slides/coordination.pdf",
+      "sections": [
+        {
+          "id": "map",
+          "title": "Concept map",
+          "text": "Overview Concept map The whole chapter on one page. Branches are topics, pills are concepts, and the dashed lines show how concepts depend on, solve or trade off against each other. Click anything to light up its connections, then jump to the section that expl"
+        },
+        {
+          "id": "why",
+          "title": "Why coordinate?",
+          "text": "Motivation Why coordinate? Locking a file or any exclusive resource: who gets the lock? Ordering events : which process sends or receives what, in which order? Coordination manages interactions and dependencies between activities. It includes synchronisation :"
+        },
+        {
+          "id": "physical-clocks",
+          "title": "Physical clocks and drift",
+          "text": "Time & clock synchronisation Physical clocks and drift What we call a “clock” is a timer : a precisely cut quartz crystal that oscillates in an electric field. Two registers sit beside it: a counter and a holding register . Each oscillation decrements the coun"
+        },
+        {
+          "id": "measuring-time",
+          "title": "Measuring time",
+          "text": "What is a second? Measuring time Mean solar second: the sun’s transits define a solar day; one second = 1/86 400 of it. In the 1940s it was found that Earth’s rotation is not constant, so the average over many days is used. TAI (International Atomic Time): a s"
+        },
+        {
+          "id": "sync-algorithms",
+          "title": "NTP, Berkeley and TrueTime",
+          "text": "Algorithms NTP, Berkeley and TrueTime Two possible goals: with a UTC receiver, keep every machine synchronised to it; without one, keep all machines together as well as possible. Network Time Protocol (NTP) A client A asks a time server B. Four timestamps (eac"
+        },
+        {
+          "id": "wsn",
+          "title": "Time synchronisation in sensor networks",
+          "text": "Constrained devices Time synchronisation in sensor networks Wireless sensor nodes have limited power (so energy per message matters), limited processing, expensive multi-hop routing, harsh environments (temperature swings → more drift), lossy wireless links, m"
+        },
+        {
+          "id": "lamport",
+          "title": "Lamport logical clocks",
+          "text": "Logical time Lamport logical clocks Lamport’s insight: processes need to agree on the order of events , not on what time it is. He defines the happened-before relation “→”: Events at the same process: if a occurs before b there, a → b. A message: send(m) → rec"
+        },
+        {
+          "id": "total-order",
+          "title": "Totally ordered multicast",
+          "text": "Application of Lamport clocks Totally ordered multicast Replicated databases need updates delivered in the same order everywhere. Example: an account has $1000; X = “add $100”, Y = “add 1% interest”. If one replica applies X then Y it holds $1111; another that"
+        },
+        {
+          "id": "vector",
+          "title": "Vector clocks",
+          "text": "Capturing causality Vector clocks Lamport clocks lose information: C(a) < C(b) ⇏ a → b. To capture causality exactly, a node could carry the whole history of events that causally precede it; then “p₃ causally precedes q” just means H(p₃) ⊂ H(q). Correct but hu"
+        },
+        {
+          "id": "mutex",
+          "title": "Distributed mutual exclusion",
+          "text": "Locks Distributed mutual exclusion perform local operations Acquire(lock) execute critical section Release(lock) Only one process may be in the critical section at a time. With threads you use shared memory; across machines you can only use messages . Desired "
+        },
+        {
+          "id": "election",
+          "title": "Leader election",
+          "text": "Who leads? Leader election Many algorithms need one process to play a special role (coordinator, initiator, master, root of a spanning tree). An election makes everyone agree on who it is. Assumptions: processes have unique ids (any comparable value: battery, "
+        },
+        {
+          "id": "snapshots",
+          "title": "Global states and snapshots",
+          "text": "Global state Global states and snapshots A snapshot is a set of local states, each recorded after a send, receive or internal action. They are needed for checkpointing , garbage collection , deadlock detection and debugging . Cuts A cut is a set of events cont"
+        },
+        {
+          "id": "debugging",
+          "title": "Distributed debugging",
+          "text": "Putting it together Distributed debugging Question: did a property φ hold at some point during a run? With unstable predicates (those that hold only intermittently, e.g. |x₁ − x₂| < 100) you need to examine consistent global states only. Stable predicates (ter"
+        },
+        {
+          "id": "bonus",
+          "title": "Refreshers: ideas worth revisiting",
+          "text": "Bonus Refreshers: ideas worth revisiting Short background notes on things this chapter takes for granted. Open the ones you have forgotten. Partial orders and total orders Maths An order relates items by “comes before”. A total order compares every pair (numbe"
+        },
+        {
+          "id": "exam-cards",
+          "title": "Concept cards: the 7-part format",
+          "text": "Exam prep Concept cards: the 7-part format Every concept in this chapter, in the same seven-part shape: Problem → Analogy → Diagram → Tradeoff → Interview questions → Used by → Mistake . Read a card top to bottom to learn it; cover everything but the question "
+        },
+        {
+          "id": "quiz",
+          "title": "Check yourself",
+          "text": "Practice Check yourself Question 1 of 8 0 correct · 0 answered 1 2 3 4 5 6 7 8 Clocks with drift rate ρ = 10⁻⁶ must stay within π = 10 ms. How often must they resynchronise? A Every 5 s B Every 11 days C Every 5000 s (≈ 83 min) D Every day ← Back Keys: 1 – 4 a"
+        }
+      ],
+      "topics": [
+        {
+          "sectionId": "physical-clocks",
+          "page": 6,
+          "provenance": "Verified PDF text on physical page 6: Physical Clocks"
+        },
+        {
+          "sectionId": "lamport",
+          "page": 34,
+          "provenance": "Verified PDF text on physical page 34: Lamport Logical Clock"
+        },
+        {
+          "sectionId": "total-order",
+          "page": 38,
+          "provenance": "Verified PDF text on physical page 38: Totally Ordered Multicast"
+        },
+        {
+          "sectionId": "vector",
+          "page": 51,
+          "provenance": "Verified PDF text on physical page 51: Vector Clock"
+        },
+        {
+          "sectionId": "mutex",
+          "page": 62,
+          "provenance": "Verified PDF text on physical page 62: mutual exclusion"
+        },
+        {
+          "sectionId": "election",
+          "page": 87,
+          "provenance": "Verified PDF text on physical page 87: Distributed Leader Election"
+        },
+        {
+          "sectionId": "snapshots",
+          "page": 104,
+          "provenance": "Verified PDF text on physical page 104: global states"
+        }
+      ]
+    },
+    {
+      "id": "naming",
+      "number": 6,
+      "title": "Naming",
+      "summary": "Flat and structured naming, DHTs, CDNs, and peer-to-peer lookup.",
+      "chapterUrl": "https://distributed-systems-1.vercel.app/naming/",
+      "deckUrl": "https://wp.kntu.ac.ir/h.khanmirza/ds/07_naming.pdf",
+      "downloadedDeckUrl": "https://wp.kntu.ac.ir/h.khanmirza/ds/07_naming.pdf",
+      "fileName": "07_naming.pdf",
+      "bytes": 1354117,
+      "sha256": "3b8c8518f8e34b667b36f346291afbe12d824b9f52a37cc5d2552c5b466c05c8",
+      "fallback": null,
+      "document": "handbook/naming.html",
+      "slides": "slides/naming.pdf",
+      "sections": [
+        {
+          "id": "map",
+          "title": "Concept map",
+          "text": "Overview Concept map The whole chapter on one page. Branches are topics, pills are concepts, and the dashed lines show how concepts depend on, solve or trade off against each other. Click anything to light up its connections, then jump to the section that expl"
+        },
+        {
+          "id": "names",
+          "title": "Names, addresses, resolution",
+          "text": "Basics Names, addresses, resolution Names share resources, uniquely identify entities and refer to locations. You already use dozens of kinds: registers ( R5 ), memory ( 0xdeadbeef ), host names, user names, e-mail, file paths, URLs, Ethernet MACs ( f8:e4:fb:b"
+        },
+        {
+          "id": "flat",
+          "title": "Flat naming",
+          "text": "Resolving flat names Flat naming Broadcast and multicast Broadcast: shout “who has this name?” on the LAN: ARP does exactly that to map IP → MAC. Simple, but does not scale beyond one network. Multicast: hosts join a group identified by a multicast address; re"
+        },
+        {
+          "id": "dht",
+          "title": "Consistent hashing and DHTs",
+          "text": "Spreading a key space Consistent hashing and DHTs A normal hash table maps a key to one of n buckets: b = hash(key) mod n . Change n (a cache server crashes or you add one) and nearly all keys move : for a cache fleet that means every page is suddenly a miss. "
+        },
+        {
+          "id": "structured",
+          "title": "Structured naming and DNS",
+          "text": "Human-readable names Structured naming and DNS Structured names live in a name space : a labelled, directed graph. Leaf nodes are entities (files, hosts); directory nodes have a directory table of (edge label, node) pairs; the root has no incoming edge. A path"
+        },
+        {
+          "id": "cdn",
+          "title": "Content Delivery Networks",
+          "text": "Case study Content Delivery Networks Web workloads consist of many small objects per page, with heavy-tailed file sizes (most are small). That hurts TCP: handshakes, repeated slow-starts, connection state. Popular sites serve millions of simultaneous users wor"
+        },
+        {
+          "id": "p2p",
+          "title": "Peer-to-peer systems",
+          "text": "No servers at all Peer-to-peer systems A P2P system delivers a service that is fully decentralised and self-organising , dynamically balancing storage and processing among all participating computers as they join and leave. Typically each member stores or prov"
+        },
+        {
+          "id": "bittorrent",
+          "title": "BitTorrent",
+          "text": "Incentives BitTorrent Bram Cohen’s 2003 design splits a file into fixed-size chunks (256 KB in the slides), so a client downloads many chunks in parallel from different peers . Seeder: has the complete file. Leecher: downloads, holds some chunks. .torrent file"
+        },
+        {
+          "id": "structured-p2p",
+          "title": "Chord, Pastry, CAN and Tapestry",
+          "text": "Guaranteed lookup Chord, Pastry, CAN and Tapestry All four give the same four primitives: Join via a bootstrap node and get an ID; Publish by routing toward the node ID closest to the file ID; Search by routing a query toward the same node (the structure guara"
+        },
+        {
+          "id": "ccn",
+          "title": "Content-centric networking (CCN / NDN)",
+          "text": "A different Internet Content-centric networking (CCN / NDN) Today: someone publishes content; there’s no way to tell others it exists, so Google crawls it; you ask Google where , then connect to that address. Why translate what we want into numeric addresses? "
+        },
+        {
+          "id": "bonus",
+          "title": "Refreshers: ideas worth revisiting",
+          "text": "Bonus Refreshers: ideas worth revisiting Short background notes on things this chapter takes for granted. Open the ones you have forgotten. Modular arithmetic and the identifier ring Maths a mod n is the remainder of a ÷ n. It wraps numbers around a clock face"
+        },
+        {
+          "id": "exam-cards",
+          "title": "Concept cards: the 7-part format",
+          "text": "Exam prep Concept cards: the 7-part format Every concept in this chapter, in the same seven-part shape: Problem → Analogy → Diagram → Tradeoff → Interview questions → Used by → Mistake . Read a card top to bottom to learn it; cover everything but the question "
+        },
+        {
+          "id": "quiz",
+          "title": "Check yourself",
+          "text": "Practice Check yourself Question 1 of 7 0 correct · 0 answered 1 2 3 4 5 6 7 With hash(key) mod n and n going from 4 to 5 servers, roughly what fraction of keys move? A ≈ 20% B ≈ 80% C ≈ 50% D None ← Back Keys: 1 – 4 answer · ← → move Skip → Mark as read Finis"
+        }
+      ],
+      "topics": [
+        {
+          "sectionId": "flat",
+          "page": 4,
+          "provenance": "Verified PDF text on physical page 4: Flat Naming"
+        },
+        {
+          "sectionId": "dht",
+          "page": 8,
+          "provenance": "Verified PDF text on physical page 8: consistent hashing"
+        },
+        {
+          "sectionId": "structured",
+          "page": 20,
+          "provenance": "Verified PDF text on physical page 20: Distributing Namespace"
+        },
+        {
+          "sectionId": "p2p",
+          "page": 37,
+          "provenance": "Verified PDF text on physical page 37: Peer-To-Peer Networks (P2P)"
+        },
+        {
+          "sectionId": "bittorrent",
+          "page": 42,
+          "provenance": "Verified PDF text on physical page 42: BitTorrent"
+        },
+        {
+          "sectionId": "structured-p2p",
+          "page": 17,
+          "provenance": "Verified PDF text on physical page 17: Chord"
+        }
+      ]
+    },
+    {
+      "id": "consistency",
+      "number": 7,
+      "title": "Replication & Consistency",
+      "summary": "Data- and client-centric consistency models and protocols.",
+      "chapterUrl": "https://distributed-systems-1.vercel.app/consistency/",
+      "deckUrl": "https://wp.kntu.ac.ir/h.khanmirza/ds/08_consistency.pdf",
+      "downloadedDeckUrl": "https://wp.kntu.ac.ir/h.khanmirza/ds/08_consistency.pdf",
+      "fileName": "08_consistency.pdf",
+      "bytes": 667581,
+      "sha256": "5379b91f381835f8c6c60bfb9752855048a5cbf653cff1ed7e6e15576f11001b",
+      "fallback": null,
+      "document": "handbook/consistency.html",
+      "slides": "slides/consistency.pdf",
+      "sections": [
+        {
+          "id": "map",
+          "title": "Concept map",
+          "text": "Overview Concept map The whole chapter on one page. Branches are topics, pills are concepts, and the dashed lines show how concepts depend on, solve or trade off against each other. Click anything to light up its connections, then jump to the section that expl"
+        },
+        {
+          "id": "why",
+          "title": "Why replicate, and what it costs",
+          "text": "Motivation Why replicate, and what it costs Consistency means keeping the same content in all replicas: a read at any copy returns the same data. When and how updates propagate sets the price. ✎ Worked example · A far-away web page A page on a remote server ta"
+        },
+        {
+          "id": "models",
+          "title": "Consistency models",
+          "text": "The contract Consistency models Assume shared data (memory, database, file system) physically distributed and replicated; each process has a local copy; a write modifies, a read doesn’t, and writes are propagated. A consistency model is a contract : if process"
+        },
+        {
+          "id": "data-centric",
+          "title": "Data-centric consistency",
+          "text": "Models for shared data Data-centric consistency These come from parallel programming: many processes use shared resources at once, so operations need a consistent order , and replicas first have to agree when an update takes effect locally. Strict consistency "
+        },
+        {
+          "id": "checker",
+          "title": "Check a history against the models",
+          "text": "Hands on Check a history against the models Below are execution histories with real-time intervals. The tool decides whether each model allows the history. Start with “Stale read” (allowed by sequential but not linearizable), then “Readers disagree” (violates "
+        },
+        {
+          "id": "eventual",
+          "title": "Eventual consistency",
+          "text": "The scalable end Eventual consistency In practice many systems have few writers , very rare write-write conflicts and mostly reads. DNS records are updated only by the authority; web pages only by the admin: conflicts never happen. What matters is how fast an "
+        },
+        {
+          "id": "client-centric",
+          "title": "Client-centric consistency",
+          "text": "Per-client promises Client-centric consistency A special class of stores: mostly read, updated by one (or few) writers, with no simultaneous sharing. They provide guarantees to a single client about its own accesses. Eventual consistency works fine while a use"
+        },
+        {
+          "id": "placement",
+          "title": "Where do replicas go?",
+          "text": "Replica management Where do replicas go? Server location: with many data centres worldwide and better connectivity, exact placement matters less; it’s more a management and commercial question than a scientific one. It is a real problem in wireless/sensor netw"
+        },
+        {
+          "id": "distribution",
+          "title": "Propagating updates",
+          "text": "Replica management Propagating updates What to send? Invalidation protocols: send only a notification that data changed. Tiny; good when writes ≫ reads, else large updates are shipped and never read. Transfer the data (state): good when writes ≪ reads. Send a "
+        },
+        {
+          "id": "protocols",
+          "title": "Consistency protocols",
+          "text": "Implementations Consistency protocols A consistency protocol implements a model. Experience says simple methods succeed even if complex ones perform better. Two categories: Primary-based protocols Each data item has a primary that coordinates writes. Remote-wr"
+        },
+        {
+          "id": "quorum",
+          "title": "General quorums",
+          "text": "Voting General quorums Generalise: a read quorum of N R replicas and a write quorum of N W replicas with: N_R + N_W > N → every read quorum overlaps every write quorum (no read-write conflicts) N_W > N / 2 → two write quorums overlap (no write-write conflicts)"
+        },
+        {
+          "id": "bonus",
+          "title": "Refreshers: ideas worth revisiting",
+          "text": "Bonus Refreshers: ideas worth revisiting Short background notes on things this chapter takes for granted. Open the ones you have forgotten. Linearizability vs serializability Often confused The two words sound alike and are routinely mixed up. They answer diff"
+        },
+        {
+          "id": "exam-cards",
+          "title": "Concept cards: the 7-part format",
+          "text": "Exam prep Concept cards: the 7-part format Every concept in this chapter, in the same seven-part shape: Problem → Analogy → Diagram → Tradeoff → Interview questions → Used by → Mistake . Read a card top to bottom to learn it; cover everything but the question "
+        },
+        {
+          "id": "quiz",
+          "title": "Check yourself",
+          "text": "Practice Check yourself Question 1 of 6 0 correct · 0 answered 1 2 3 4 5 6 P1 completes W(x)a at t=2. At t=3 P2 reads NIL. Which is the strongest model that still allows this? A Strict consistency B Sequential consistency C Linearizability D None ← Back Keys: "
+        }
+      ],
+      "topics": [
+        {
+          "sectionId": "why",
+          "page": 1,
+          "provenance": "Verified PDF text on physical page 1: Consistency"
+        },
+        {
+          "sectionId": "models",
+          "page": 10,
+          "provenance": "Verified PDF text on physical page 10: Data-Centric Consistency Models"
+        },
+        {
+          "sectionId": "data-centric",
+          "page": 10,
+          "provenance": "Verified PDF text on physical page 10: Data-Centric Consistency Models"
+        },
+        {
+          "sectionId": "eventual",
+          "page": 35,
+          "provenance": "Verified PDF text on physical page 35: Eventual Consistency"
+        },
+        {
+          "sectionId": "client-centric",
+          "page": 37,
+          "provenance": "Verified PDF text on physical page 37: Client-Centric Consistency"
+        },
+        {
+          "sectionId": "placement",
+          "page": 62,
+          "provenance": "Verified PDF text on physical page 62: Content Replication & Placement"
+        },
+        {
+          "sectionId": "distribution",
+          "page": 65,
+          "provenance": "Verified PDF text on physical page 65: When an update is performed by a client?"
+        },
+        {
+          "sectionId": "protocols",
+          "page": 68,
+          "provenance": "Verified PDF text on physical page 68: Consistency Protocols"
+        },
+        {
+          "sectionId": "quorum",
+          "page": 75,
+          "provenance": "Verified PDF text on physical page 75: Quorum-based protocols"
+        }
+      ]
+    },
+    {
+      "id": "fault-tolerance",
+      "number": 8,
+      "title": "Fault Tolerance I",
+      "summary": "Failure models, redundancy, distributed commit, Paxos, and Raft.",
+      "chapterUrl": "https://distributed-systems-1.vercel.app/fault-tolerance/",
+      "deckUrl": "https://wp.kntu.ac.ir/h.khanmirza/ds/09_fault_tolerance.pdf",
+      "downloadedDeckUrl": "https://wp.kntu.ac.ir/h.khanmirza/ds/09_fault_tolerance.pdf",
+      "fileName": "09_fault_tolerance.pdf",
+      "bytes": 1155491,
+      "sha256": "d33df4bc953e81c42896aa5c3dddd108c77583548b59ed101f63148ad67ae8ae",
+      "fallback": null,
+      "document": "handbook/fault-tolerance.html",
+      "slides": "slides/fault-tolerance.pdf",
+      "sections": [
+        {
+          "id": "map",
+          "title": "Concept map",
+          "text": "Overview Concept map The whole chapter on one page. Branches are topics, pills are concepts, and the dashed lines show how concepts depend on, solve or trade off against each other. Click anything to light up its connections, then jump to the section that expl"
+        },
+        {
+          "id": "dependability",
+          "title": "Dependability and availability",
+          "text": "Concepts Dependability and availability Being fault tolerant is strongly related to being dependable , which covers four properties: Availability The system is ready to be used right now : the probability it is working at a given instant. Reliability It contin"
+        },
+        {
+          "id": "failures",
+          "title": "Faults and failure models",
+          "text": "Taxonomy Faults and failure models Transient Occurs once, then disappears; retrying works. A lost packet. Intermittent Appears and disappears randomly; hard to diagnose. Race conditions, loose connectors. Permanent Persists until the component is replaced. A b"
+        },
+        {
+          "id": "redundancy",
+          "title": "Redundancy and process groups",
+          "text": "The one weapon Redundancy and process groups Masking faults needs redundancy of four kinds: Information Extra bits to recover garbled bits (parity, Hamming, CRC, erasure codes). Time Perform an action, and repeat if needed (retries, transactions). Good for tra"
+        },
+        {
+          "id": "consensus",
+          "title": "Consensus",
+          "text": "Agreement Consensus In a fault-tolerant process group, all non-faulty processes must execute the same commands in the same order , so members must reach consensus on which command comes next. With no failures that’s easy. Flooding consensus (assumes fail-stop)"
+        },
+        {
+          "id": "commit",
+          "title": "Distributed commit: 1PC, 2PC, 3PC",
+          "text": "All or nothing Distributed commit: 1PC, 2PC, 3PC A set of operations should be performed by all group members or by none , and in the same order. First met in databases: a transaction touching data on several machines. Assumptions: asynchronous (uncertain timi"
+        },
+        {
+          "id": "flp",
+          "title": "FLP impossibility",
+          "text": "A limit FLP impossibility Fischer, Lynch and Paterson (JACM 1985): no deterministic algorithm can guarantee consensus in an asynchronous system if even one process may crash. You cannot guarantee both safety and progress when a single fault hits at an inopport"
+        },
+        {
+          "id": "paxos",
+          "title": "Paxos",
+          "text": "Consensus that works Paxos Fixing 2PC’s weaknesses: don’t rely on all participants, use a majority vote; one coordinator is a single point of failure, so allow several proposers . That’s Paxos. ● Note · A very Paxos history 1979: 2PC (Gray). 1981: 3PC (Stonebr"
+        },
+        {
+          "id": "raft",
+          "title": "Raft",
+          "text": "Designed for understandability Raft Raft solves the same problem, replicated state machines , with a design made to be taught. Each client command changes a replica’s state; each replica keeps a log ; replicas apply log entries in order. If all logs hold the s"
+        },
+        {
+          "id": "bonus",
+          "title": "Refreshers: ideas worth revisiting",
+          "text": "Bonus Refreshers: ideas worth revisiting Short background notes on things this chapter takes for granted. Open the ones you have forgotten. Safety vs liveness Correctness Almost every correctness property of a distributed algorithm is one of two kinds: Safety "
+        },
+        {
+          "id": "exam-cards",
+          "title": "Concept cards: the 7-part format",
+          "text": "Exam prep Concept cards: the 7-part format Every concept in this chapter, in the same seven-part shape: Problem → Analogy → Diagram → Tradeoff → Interview questions → Used by → Mistake . Read a card top to bottom to learn it; cover everything but the question "
+        },
+        {
+          "id": "quiz",
+          "title": "Check yourself",
+          "text": "Practice Check yourself Question 1 of 7 0 correct · 0 answered 1 2 3 4 5 6 7 A service has 99.9% availability and depends in series on 9 other services, each 99.9%. Roughly what is the overall availability? A 99.0% B 99.99% C 99.9% D 90% ← Back Keys: 1 – 4 ans"
+        }
+      ],
+      "topics": [
+        {
+          "sectionId": "dependability",
+          "page": 2,
+          "provenance": "Verified PDF text on physical page 2: dependable system"
+        },
+        {
+          "sectionId": "failures",
+          "page": 10,
+          "provenance": "Verified PDF text on physical page 10: Failure Models"
+        },
+        {
+          "sectionId": "redundancy",
+          "page": 16,
+          "provenance": "Verified PDF text on physical page 16: Redundancy"
+        },
+        {
+          "sectionId": "consensus",
+          "page": 24,
+          "provenance": "Verified PDF text on physical page 24: Consensus Problems"
+        },
+        {
+          "sectionId": "commit",
+          "page": 33,
+          "provenance": "Verified PDF text on physical page 33: Two-Phase Commit (2PC)"
+        },
+        {
+          "sectionId": "flp",
+          "page": 50,
+          "provenance": "Verified PDF text on physical page 50: FLP Impossibility"
+        },
+        {
+          "sectionId": "paxos",
+          "page": 51,
+          "provenance": "Verified PDF text on physical page 51: Paxos"
+        },
+        {
+          "sectionId": "raft",
+          "page": 90,
+          "provenance": "Verified PDF text on physical page 90: The Raft Consensus Algorithm"
+        }
+      ]
+    },
+    {
+      "id": "byzantine",
+      "number": 9,
+      "title": "Fault Tolerance II",
+      "summary": "Byzantine failures, signed messages, and PBFT.",
+      "chapterUrl": "https://distributed-systems-1.vercel.app/byzantine/",
+      "deckUrl": "https://wp.kntu.ac.ir/h.khanmirza/ds/10_fault_tolerance_2.pdf",
+      "downloadedDeckUrl": "https://wp.kntu.ac.ir/h.khanmirza/ds/10_fault_tolerance_2.pdf",
+      "fileName": "10_fault_tolerance_2.pdf",
+      "bytes": 710457,
+      "sha256": "1fd6136b1b0fc1383ff1ca71551b7318dfbc0ec4f28318d545901c3dfa8e0de6",
+      "fallback": null,
+      "document": "handbook/byzantine.html",
+      "slides": "slides/byzantine.pdf",
+      "sections": [
+        {
+          "id": "map",
+          "title": "Concept map",
+          "text": "Overview Concept map The whole chapter on one page. Branches are topics, pills are concepts, and the dashed lines show how concepts depend on, solve or trade off against each other. Click anything to light up its connections, then jump to the section that expl"
+        },
+        {
+          "id": "byzantine",
+          "title": "Byzantine failures",
+          "text": "Arbitrary faults Byzantine failures A Byzantine process still works but may send faulty replies: P1 may send different values to different processes , or P2 may report a wrong value it was given. Real examples: servers that compute incorrectly (bit flips, bugs"
+        },
+        {
+          "id": "generals",
+          "title": "The Byzantine generals problem",
+          "text": "Lamport, Shostak, Pease The Byzantine generals problem Version 1: several Byzantine generals encircle a city and must agree to attack or retreat (a split decision is slaughter). Some generals are traitors who tell different generals different things; they comm"
+        },
+        {
+          "id": "om",
+          "title": "Oral message algorithm: OM(n, m)",
+          "text": "Solution 1 Oral message algorithm: OM(n, m) Assumptions: every sent message is delivered correctly; the receiver knows who sent it; the absence of a message can be detected; but a traitor may forward forged content. Processes are connected as a complete graph."
+        },
+        {
+          "id": "sm",
+          "title": "Signed message algorithm: SM(n, m)",
+          "text": "Solution 2 Signed message algorithm: SM(n, m) Add unforgeable signatures : a loyal general’s signature cannot be forged, any alteration of a signed message is detectable, and anyone can verify a signature. Now a traitor can lie about his own messages but canno"
+        },
+        {
+          "id": "pbft",
+          "title": "PBFT: Practical Byzantine Fault Tolerance",
+          "text": "Making it practical PBFT: Practical Byzantine Fault Tolerance For a long time BFT was exotic: combining safety, liveness and practical performance seemed out of reach. Castro & Liskov (SOSP 1999) built a high-performance implementation processing thousands of "
+        },
+        {
+          "id": "consensus-map",
+          "title": "Consensus under different assumptions",
+          "text": "Discussion Consensus under different assumptions Reaching agreement is unavoidable: electing a coordinator, committing transactions, dividing tasks among workers, synchronisation. With perfect communication and processes it’s straightforward; with imperfect on"
+        },
+        {
+          "id": "cap",
+          "title": "CAP theorem",
+          "text": "The big trade-off CAP theorem A networked shared-data system can provide only two of three properties (Brewer): C · Consistency A replicated data item appears as a single, up-to-date copy . A · Availability Every request eventually gets a (correct) response: u"
+        },
+        {
+          "id": "bonus",
+          "title": "Refreshers: ideas worth revisiting",
+          "text": "Bonus Refreshers: ideas worth revisiting Short background notes on things this chapter takes for granted. Open the ones you have forgotten. Synchronous, asynchronous and partially synchronous System models Every impossibility or algorithm result is stated for "
+        },
+        {
+          "id": "exam-cards",
+          "title": "Concept cards: the 7-part format",
+          "text": "Exam prep Concept cards: the 7-part format Every concept in this chapter, in the same seven-part shape: Problem → Analogy → Diagram → Tradeoff → Interview questions → Used by → Mistake . Read a card top to bottom to learn it; cover everything but the question "
+        },
+        {
+          "id": "quiz",
+          "title": "Check yourself",
+          "text": "Practice Check yourself Question 1 of 6 0 correct · 0 answered 1 2 3 4 5 6 With oral messages, how many generals do you need to tolerate m traitors? A m + 2 B 2m + 1 C 3m + 1 D m + 1 ← Back Keys: 1 – 4 answer · ← → move Skip → Mark as read Finished this sectio"
+        }
+      ],
+      "topics": [
+        {
+          "sectionId": "byzantine",
+          "page": 2,
+          "provenance": "Verified PDF text on physical page 2: Byzantine (Arbitrary) Fault Tolerance (BFT)"
+        },
+        {
+          "sectionId": "generals",
+          "page": 5,
+          "provenance": "Verified PDF text on physical page 5: Byzantine Generals Problem"
+        },
+        {
+          "sectionId": "om",
+          "page": 10,
+          "provenance": "Verified PDF text on physical page 10: Oral Message Algorithm"
+        },
+        {
+          "sectionId": "sm",
+          "page": 20,
+          "provenance": "Verified PDF text on physical page 20: SM Solution"
+        },
+        {
+          "sectionId": "pbft",
+          "page": 27,
+          "provenance": "Verified PDF text on physical page 27: PBFT (Practical Byzantine Failure Tolerance)"
+        },
+        {
+          "sectionId": "consensus-map",
+          "page": 42,
+          "provenance": "Verified PDF text on physical page 42: Different assumptions about underlying system"
+        },
+        {
+          "sectionId": "cap",
+          "page": 45,
+          "provenance": "Verified PDF text on physical page 45: CAP Theorem"
+        }
+      ]
+    },
+    {
+      "id": "dfs",
+      "number": 10,
+      "title": "Distributed File Systems",
+      "summary": "NFS, AFS, Coda, and the Google File System.",
+      "chapterUrl": "https://distributed-systems-1.vercel.app/dfs/",
+      "deckUrl": "https://wp.kntu.ac.ir/h.khanmirza/ds/11_dfs.pdf",
+      "downloadedDeckUrl": "https://wp.kntu.ac.ir/h.khanmirza/ds/11_dfs.pdf",
+      "fileName": "11_dfs.pdf",
+      "bytes": 670959,
+      "sha256": "6f30a533137089ecb28a6df12846d3ae564799b4cd8b0ead151383b0307276e5",
+      "fallback": null,
+      "document": "handbook/dfs.html",
+      "slides": "slides/dfs.pdf",
+      "sections": [
+        {
+          "id": "map",
+          "title": "Concept map",
+          "text": "Overview Concept map The whole chapter on one page. Branches are topics, pills are concepts, and the dashed lines show how concepts depend on, solve or trade off against each other. Click anything to light up its connections, then jump to the section that expl"
+        },
+        {
+          "id": "why",
+          "title": "Why a DFS? The challenges",
+          "text": "Motivation Why a DFS? The challenges Why use one: data sharing among users, user mobility (log in anywhere, same home directory), location transparency , and backups and centralised management. Transparency Access One interface for local and remote files. Loca"
+        },
+        {
+          "id": "architectures",
+          "title": "Architectures and modules",
+          "text": "Structure Architectures and modules Three families of DFS architecture. Client-server Remote access model: the server exposes a standard view of its local file system whatever the OS; clients do RPCs for each operation, hidden behind an abstraction layer. Uplo"
+        },
+        {
+          "id": "nfs",
+          "title": "NFS: Network File System",
+          "text": "1984 · Sun Microsystems NFS: Network File System The first DFS product. Client-server architecture, access transparency and a symmetric setup (a host can be both client and server). Its main design principle is heterogeneity : it should work with any hardware "
+        },
+        {
+          "id": "afs",
+          "title": "AFS: Andrew File System",
+          "text": "CMU · campus scale AFS: Andrew File System Designed as a campus computing and information system. Supports sharing on a large scale by minimising client-server communication ; performs well with many more active users than other DFSs. Compatible with NFS (same"
+        },
+        {
+          "id": "coda",
+          "title": "Coda",
+          "text": "Disconnected operation Coda Based on AFS-2. The main difference: AFS allows only one write server , with all other servers read-only replicas; Coda lets all servers receive updates. Benefits: better availability, large-scale sharing, disconnected operation (su"
+        },
+        {
+          "id": "semantics",
+          "title": "File-sharing semantics",
+          "text": "What does a read see? File-sharing semantics Replication in a DFS happens naturally through client caching and creates consistency problems. Sharing is the more general concept: several processes use a file at once (read or write), or one process uses it while"
+        },
+        {
+          "id": "caching",
+          "title": "Client caching, server caching and locking",
+          "text": "Sharing issues Client caching, server caching and locking Three problems: file locking , client-side caching , server-side replication and consistency . NFS locking (v4) Explicit lock model: read and write locks on a byte range (not the whole file); simultaneo"
+        },
+        {
+          "id": "coda-replication",
+          "title": "Coda: sessions, volumes and version vectors",
+          "text": "Optimistic replication Coda: sessions, volumes and version vectors Coda uses session semantics plus a technique like NFS share reservations: a client opens a file READ or WRITE; if one process has it open for writing, other write-opens fail but reads proceed ("
+        },
+        {
+          "id": "gfs",
+          "title": "Google File System",
+          "text": "Google, 2003 Google File System Why another FS? “Crawl the whole web, store it all on one big disk”: doesn’t scale. GFS appears as a single disk , runs on top of native file systems, and tolerates disk and machine crashes. HDFS is the open-source Java system m"
+        },
+        {
+          "id": "gfs-ops",
+          "title": "GFS reads, writes and failures",
+          "text": "Data paths GFS reads, writes and failures Read Interactive Reading a chunk Step 1 of 6 The application issues a read. ◀ Back Next ▶ Restart Write (mutation) For consistency, updates to a chunk must be applied in the same order at every replica . For each chunk"
+        },
+        {
+          "id": "bonus",
+          "title": "Refreshers: ideas worth revisiting",
+          "text": "Bonus Refreshers: ideas worth revisiting Short background notes on things this chapter takes for granted. Open the ones you have forgotten. Files, inodes and the VFS layer Operating systems On a UNIX file system a file is not its name. An inode stores the file"
+        },
+        {
+          "id": "exam-cards",
+          "title": "Concept cards: the 7-part format",
+          "text": "Exam prep Concept cards: the 7-part format Every concept in this chapter, in the same seven-part shape: Problem → Analogy → Diagram → Tradeoff → Interview questions → Used by → Mistake . Read a card top to bottom to learn it; cover everything but the question "
+        },
+        {
+          "id": "quiz",
+          "title": "Check yourself",
+          "text": "Practice Check yourself Question 1 of 7 0 correct · 0 answered 1 2 3 4 5 6 7 Under session semantics, A and B open a file, both modify it, A closes first then B. What does the server end up with? A A merge B A’s version C B’s version (last close wins) D An err"
+        }
+      ],
+      "topics": [
+        {
+          "sectionId": "why",
+          "page": 2,
+          "provenance": "Verified PDF text on physical page 2: Distributed File Systems"
+        },
+        {
+          "sectionId": "architectures",
+          "page": 7,
+          "provenance": "Verified PDF text on physical page 7: Architectures"
+        },
+        {
+          "sectionId": "nfs",
+          "page": 19,
+          "provenance": "Verified PDF text on physical page 19: NFS – Network File System"
+        },
+        {
+          "sectionId": "afs",
+          "page": 18,
+          "provenance": "Verified PDF text on physical page 18: AFS"
+        },
+        {
+          "sectionId": "coda",
+          "page": 18,
+          "provenance": "Verified PDF text on physical page 18: Coda"
+        },
+        {
+          "sectionId": "semantics",
+          "page": 36,
+          "provenance": "Verified PDF text on physical page 36: No sharing no problem!"
+        },
+        {
+          "sectionId": "caching",
+          "page": 49,
+          "provenance": "Verified PDF text on physical page 49: NFS Client Caching"
+        },
+        {
+          "sectionId": "coda-replication",
+          "page": 60,
+          "provenance": "Verified PDF text on physical page 60: Coda Version Vector (CVV)"
+        },
+        {
+          "sectionId": "gfs",
+          "page": 65,
+          "provenance": "Verified PDF text on physical page 65: Google File System (GFS)"
+        }
+      ]
+    },
+    {
+      "id": "nosql",
+      "number": 11,
+      "title": "NoSQL & Amazon Dynamo",
+      "summary": "NoSQL models, partitioning, replication, and Dynamo.",
+      "chapterUrl": "https://distributed-systems-1.vercel.app/nosql/",
+      "deckUrl": "https://wp.kntu.ac.ir/h.khanmirza/ds/12_nosql_dynamo.pdf",
+      "downloadedDeckUrl": "https://wp.kntu.ac.ir/h.khanmirza/ds/12_nosql_dynamo.pdf",
+      "fileName": "12_nosql_dynamo.pdf",
+      "bytes": 715909,
+      "sha256": "fb53634259fd99cf7ad9ced8a8c80234f51f19fadd11735e2508963b21bee041",
+      "fallback": null,
+      "document": "handbook/nosql.html",
+      "slides": "slides/nosql.pdf",
+      "sections": [
+        {
+          "id": "map",
+          "title": "Concept map",
+          "text": "Overview Concept map The whole chapter on one page. Branches are topics, pills are concepts, and the dashed lines show how concepts depend on, solve or trade off against each other. Click anything to light up its connections, then jump to the section that expl"
+        },
+        {
+          "id": "rdbms",
+          "title": "Relational databases and ACID",
+          "text": "Where we start Relational databases and ACID A database is an organised collection of data; a DBMS is the software that lets users and applications capture and analyse it. The history is a story of moving the logical view away from the physical layout: 1960s ·"
+        },
+        {
+          "id": "scale",
+          "title": "Scaling a relational database",
+          "text": "Why it strained Scaling a relational database The Internet brought new requirements: Internet-scale data , high read and write rates , frequent schema changes , and joins that are expensive at that size. An RDBMS was not designed to be distributed . The two cl"
+        },
+        {
+          "id": "nosql",
+          "title": "NoSQL and BASE",
+          "text": "The alternative NoSQL and BASE NoSQL is a family of stores that favour: avoiding unneeded complexity , high throughput, horizontal scalability on commodity hardware, and compromising reliability for performance . They emphasise easy, frequent changes and fast "
+        },
+        {
+          "id": "models",
+          "title": "Four data models",
+          "text": "Shapes of data Four data models NoSQL stores come in four main shapes. They differ in how much structure the database understands, which decides what questions it can answer without scanning everything. Interactive Same record, four models Switch models and re"
+        },
+        {
+          "id": "dynamo",
+          "title": "Amazon Dynamo",
+          "text": "Case study Amazon Dynamo Dynamo is Amazon’s distributed, scalable, highly available key/value store . Many services on Amazon’s platform need only primary-key access : best-seller lists, shopping carts, customer preferences, session management, the product cat"
+        },
+        {
+          "id": "partition",
+          "title": "Partitioning and replication",
+          "text": "Spreading the data Partitioning and replication When data outgrows one machine you shard (horizontally partition) it. Dynamo uses consistent hashing , an automatic form of sharding (chapter 6): keys and servers hash onto a ring, and a key belongs to the first "
+        },
+        {
+          "id": "versioning",
+          "title": "Versioning and vector clocks",
+          "text": "Conflicts Versioning and vector clocks Updates propagate asynchronously . Each modification creates a new, immutable version of the item, so several versions can coexist and replicas eventually converge. Branching happens because of node failures, data-centre "
+        },
+        {
+          "id": "quorum",
+          "title": "Quorums: N, R, W",
+          "text": "Reads and writes Quorums: N, R, W Dynamo uses a quorum-like mechanism (chapter 7). A put : the coordinator generates the new vector clock, writes locally, sends the version to the N highest-ranked servers in the preference list and waits for W acknowledgements"
+        },
+        {
+          "id": "failures",
+          "title": "Hinted handoff and anti-entropy",
+          "text": "When nodes die Hinted handoff and anti-entropy Temporary failures: sloppy quorum and hinted handoff Requiring the first N servers on the ring would make a single dead server cut availability. Instead all reads and writes go to the first N healthy servers in th"
+        },
+        {
+          "id": "membership",
+          "title": "Membership and the big picture",
+          "text": "Putting it together Membership and the big picture An administrator explicitly adds or removes nodes; the affected key ranges move from or to the previous coordinators. Nodes then use gossip (chapter 4) to spread membership changes in a push-based fashion, so "
+        },
+        {
+          "id": "bonus",
+          "title": "Refreshers: ideas worth revisiting",
+          "text": "Bonus Refreshers: ideas worth revisiting Short background notes on things this chapter takes for granted. Open the ones you have forgotten. B-trees vs LSM-trees: two ways to store sorted data Storage engines Relational databases mostly use a B-tree : a shallow"
+        },
+        {
+          "id": "exam-cards",
+          "title": "Concept cards: the 7-part format",
+          "text": "Exam prep Concept cards: the 7-part format Every concept in this chapter, in the same seven-part shape: Problem → Analogy → Diagram → Tradeoff → Interview questions → Used by → Mistake . Read a card top to bottom to learn it; cover everything but the question "
+        },
+        {
+          "id": "quiz",
+          "title": "Check yourself",
+          "text": "Practice Check yourself Question 1 of 9 0 correct · 0 answered 1 2 3 4 5 6 7 8 9 Why can’t a sharded relational database simply run ordinary transactions across shards? A It would need a distributed commit, which is slow and blocks, and under a partition force"
+        }
+      ],
+      "topics": [
+        {
+          "sectionId": "rdbms",
+          "page": 4,
+          "provenance": "Verified PDF text on physical page 4: Relational Database Management System (RDBMS)"
+        },
+        {
+          "sectionId": "scale",
+          "page": 8,
+          "provenance": "Verified PDF text on physical page 8: RDBMS vs. New Requirements"
+        },
+        {
+          "sectionId": "nosql",
+          "page": 1,
+          "provenance": "Verified PDF text on physical page 1: NoSQL"
+        },
+        {
+          "sectionId": "models",
+          "page": 21,
+          "provenance": "Verified PDF text on physical page 21: Data Models"
+        },
+        {
+          "sectionId": "dynamo",
+          "page": 1,
+          "provenance": "Verified PDF text on physical page 1: Amazon Dynamo"
+        },
+        {
+          "sectionId": "partition",
+          "page": 40,
+          "provenance": "Verified PDF text on physical page 40: Data partitioning"
+        },
+        {
+          "sectionId": "versioning",
+          "page": 40,
+          "provenance": "Verified PDF text on physical page 40: Data Versioning"
+        },
+        {
+          "sectionId": "quorum",
+          "page": 53,
+          "provenance": "Verified PDF text on physical page 53: Dynamo uses quorum-like mechanism"
+        },
+        {
+          "sectionId": "failures",
+          "page": 56,
+          "provenance": "Verified PDF text on physical page 56: Hinted Handoff"
+        },
+        {
+          "sectionId": "membership",
+          "page": 40,
+          "provenance": "Verified PDF text on physical page 40: Membership Management"
+        }
+      ]
+    },
+    {
+      "id": "blockchain",
+      "number": 12,
+      "title": "Blockchain",
+      "summary": "Distributed ledgers, cryptocurrencies, and consensus.",
+      "chapterUrl": "https://distributed-systems-1.vercel.app/blockchain/",
+      "deckUrl": "https://wp.kntu.ac.ir/h.khanmirza/ds/13_blockchain.pdf",
+      "downloadedDeckUrl": "https://wp.kntu.ac.ir/h.khanmirza/ds/13_blockchain.pdf",
+      "fileName": "13_blockchain.pdf",
+      "bytes": 1602933,
+      "sha256": "d705758ee65cb2e4751e720c8b339860089cd6a06aed8834fa36145ceb9e6ba7",
+      "fallback": null,
+      "document": "handbook/blockchain.html",
+      "slides": "slides/blockchain.pdf",
+      "sections": [
+        {
+          "id": "map",
+          "title": "Concept map",
+          "text": "Overview Concept map The whole chapter on one page. Branches are topics, pills are concepts, and the dashed lines show how concepts depend on, solve or trade off against each other. Click anything to light up its connections, then jump to the section that expl"
+        },
+        {
+          "id": "ledger",
+          "title": "From ledgers to blockchain",
+          "text": "Motivation From ledgers to blockchain In one sentence from the slides: a blockchain is a peer-to-peer, distributed ledger that is cryptographically secure, append-only, immutable and updateable only via consensus among peers. To see why each word is there, sta"
+        },
+        {
+          "id": "crypto",
+          "title": "Cryptography you need",
+          "text": "Building blocks Cryptography you need Vocabulary: the secret is the data we protect; a key is data used to encrypt or decrypt; the function is the process; the cipher is its output. Blockchains use two kinds of cryptography. Hash functions A hash is a one-way "
+        },
+        {
+          "id": "chain",
+          "title": "Chaining blocks and Merkle trees",
+          "text": "The data structure Chaining blocks and Merkle trees A block holds several transactions plus a timestamp, a nonce and the hash of the previous block . The hash of this block is then embedded in the next one, back to the first block, called the genesis block . B"
+        },
+        {
+          "id": "elements",
+          "title": "Elements and transaction flow",
+          "text": "The moving parts Elements and transaction flow Address A unique identifier for a user; users may own several. Often derived from the public key. Transaction A transfer of an asset between two addresses, signed by the sender. Nonce A number used once: in a bloc"
+        },
+        {
+          "id": "types",
+          "title": "Public, consortium and private blockchains",
+          "text": "Who may join Public, consortium and private blockchains Public Anyone can join: download the software and start. No central party, no trust assumed. Bitcoin, Ethereum. Needs consensus that survives anonymous, possibly malicious participants. Consortium A group"
+        },
+        {
+          "id": "contracts",
+          "title": "Smart contracts, Dapps and DAOs",
+          "text": "Programs on the ledger Smart contracts, Dapps and DAOs A smart contract (also chaincode ) is a program stored on the blockchain that automates transactions so that all of them follow the same rules. Anyone can write one in the chain’s scripting language and up"
+        },
+        {
+          "id": "currency",
+          "title": "Coins, tokens and ICOs",
+          "text": "Money on a chain Coins, tokens and ICOs What makes something money? Salt, peppercorns and gold have been used: they were uncommon and scarce , and people collectively agreed they had value. Paper currency is scarce, hard to reproduce, and backed by agreement a"
+        },
+        {
+          "id": "consensus",
+          "title": "Consensus: two families",
+          "text": "Agreeing Consensus: two families Consensus is agreement between distrusting nodes on the final state of the data. Which algorithm fits depends on the type of blockchain. The slides sort them into two broad families, both revisiting chapters 8 and 9: Leader-ele"
+        },
+        {
+          "id": "pow",
+          "title": "Proof-of-Work",
+          "text": "Nakamoto consensus Proof-of-Work Used by Bitcoin and (until its 2022 switch) Ethereum. Miners race to solve a hard cryptographic puzzle ; the winner broadcasts the block to be included in the chain. It relies on the scarcity of computing resources and consumes"
+        },
+        {
+          "id": "pos",
+          "title": "Proof-of-Stake",
+          "text": "Staking instead of burning power Proof-of-Stake PoS asks participants to demonstrate a stake in the network, for example how many coins of this chain they own. Like PoW difficulty, the required amount can change. Its security rests on the scarcity of the crypt"
+        },
+        {
+          "id": "others",
+          "title": "Other proofs",
+          "text": "A zoo of proofs Other proofs Many variants make leadership scarce in a different currency. Each answers: what does a would-be leader have to prove, or give up? Proof-of-Activity Miners race with PoW as usual, the block carries the miner’s address, then a group"
+        },
+        {
+          "id": "bft",
+          "title": "BFT-style: PBFT, Ripple and Stellar",
+          "text": "Voting among known nodes BFT-style: PBFT, Ripple and Stellar PBFT (chapter 9) gives a strong guarantee: either all honest nodes adopt a block or none does, so there is immediate finality and no forks. But its all-to-all message pattern does not scale , so it s"
+        },
+        {
+          "id": "bonus",
+          "title": "Refreshers: ideas worth revisiting",
+          "text": "Bonus Refreshers: ideas worth revisiting Short background notes on things this chapter takes for granted. Open the ones you have forgotten. UTXO vs account model Ledger design Two ways to represent “who owns what”: Account model (Ethereum, banks): the ledger h"
+        },
+        {
+          "id": "exam-cards",
+          "title": "Concept cards: the 7-part format",
+          "text": "Exam prep Concept cards: the 7-part format Every concept in this chapter, in the same seven-part shape: Problem → Analogy → Diagram → Tradeoff → Interview questions → Used by → Mistake . Read a card top to bottom to learn it; cover everything but the question "
+        },
+        {
+          "id": "quiz",
+          "title": "Check yourself",
+          "text": "Practice Check yourself Question 1 of 10 0 correct · 0 answered 1 2 3 4 5 6 7 8 9 10 What makes a blockchain tamper-evident? A Encryption of the whole ledger B A secret key held by miners C Each block embeds the hash of its predecessor, so changing one block i"
+        }
+      ],
+      "topics": [
+        {
+          "sectionId": "ledger",
+          "page": 2,
+          "provenance": "Verified PDF text on physical page 2: series of data blocks chained together"
+        },
+        {
+          "sectionId": "crypto",
+          "page": 19,
+          "provenance": "Verified PDF text on physical page 19: Cryptography Basics"
+        },
+        {
+          "sectionId": "chain",
+          "page": 27,
+          "provenance": "Verified PDF text on physical page 27: Merkle Tree"
+        },
+        {
+          "sectionId": "elements",
+          "page": 35,
+          "provenance": "Verified PDF text on physical page 35: Transaction Flow"
+        },
+        {
+          "sectionId": "types",
+          "page": 42,
+          "provenance": "Verified PDF text on physical page 42: Consortium"
+        },
+        {
+          "sectionId": "contracts",
+          "page": 51,
+          "provenance": "Verified PDF text on physical page 51: Smart Contracts"
+        },
+        {
+          "sectionId": "currency",
+          "page": 66,
+          "provenance": "Verified PDF text on physical page 66: Token"
+        },
+        {
+          "sectionId": "consensus",
+          "page": 10,
+          "provenance": "Verified PDF text on physical page 10: Consensus"
+        },
+        {
+          "sectionId": "pow",
+          "page": 79,
+          "provenance": "Verified PDF text on physical page 79: Proof-of-Work (PoW) consensus"
+        },
+        {
+          "sectionId": "pos",
+          "page": 89,
+          "provenance": "Verified PDF text on physical page 89: Proof-of-Stake (PoS)"
+        },
+        {
+          "sectionId": "others",
+          "page": 97,
+          "provenance": "Verified PDF text on physical page 97: Proof-of-Burn"
+        },
+        {
+          "sectionId": "bft",
+          "page": 103,
+          "provenance": "Verified PDF text on physical page 103: PBFT (Practical Byzantine Fault-Tolerance)"
+        }
+      ]
+    }
+  ],
+  "publicationPermission": "pending"
+}

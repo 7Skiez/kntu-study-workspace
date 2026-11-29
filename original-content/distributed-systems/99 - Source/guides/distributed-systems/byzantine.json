@@ -1,0 +1,237 @@
+{
+  "schemaVersion": 1,
+  "chapterId": "byzantine",
+  "number": 9,
+  "title": "Fault Tolerance II",
+  "examSprint": {
+    "ideas": [
+      {
+        "id": "bft-node-count",
+        "title": "3k+1 replicas for Byzantine faults",
+        "text": "With k faulty (arbitrary-behaving) nodes, the honest majority cannot detect which node lies: k faulty nodes cannot be detected by 3k+1 minus k honest processes drawing a conclusion, so BFT needs 2k+1 non-faulty processes — 3k+1 in total. This is the 2k+1 from Fault Tolerance I, restated as a counting argument for lying nodes.",
+        "distinction": "Crash faults: k+1 components. Byzantine faults: 3k+1 total (2k+1 non-faulty).",
+        "examCue": "Any 'how many replicas with f Byzantine failures' question: answer 3f+1, and be ready to justify 2f+1 honest.",
+        "evidence": [
+          { "page": 4, "phrase": "It needs 2k+1 non-faulty processes; or, totally 3K+1 processes" },
+          { "page": 2, "phrase": "It works but may send faulty replies" }
+        ]
+      },
+      {
+        "id": "generals-two-versions",
+        "title": "The two Byzantine Generals versions",
+        "text": "V1 has a flat group of generals voting among themselves (replicated-write protocol); V2 has one commanding general sending orders to lieutenants (primary-backup protocol). The slides study V2 from then on, but note that solutions to both versions convert into each other — a flat decision can be simulated by a commander and vice versa.",
+        "distinction": "V1 = flat group = replicated-write; V2 = hierarchical group = primary-backup. Interchangeable via conversion.",
+        "examCue": "If the problem statement names a commander and lieutenants, it is V2 (primary-backup); equals voting is V1 (replicated-write).",
+        "evidence": [
+          { "page": 7, "phrase": "Solutions of both versions are convertible for each other" },
+          { "page": 6, "phrase": "All lieutenants must agree to attack or retreat" }
+        ]
+      },
+      {
+        "id": "om-vs-sm",
+        "title": "Oral messages vs signed messages",
+        "text": "The OM algorithm assumes delivered messages know their sender and cannot be lost, but the original message may be forged — so it tolerates fewer traitors and needs majority voting over relayed values. The SM algorithm assumes a loyal general's signature cannot be forged and anyone can verify it — a traitor can only relay or suppress signed orders, never alter them, so SM tolerates more traitors with fewer rounds.",
+        "distinction": "OM: forgeable originals, majority over relayed values. SM: unforgeable signatures, choice function over a set of orders.",
+        "examCue": "The giveaway sentence is 'Original message may be forged' — OM; 'signature cannot be forged' — SM.",
+        "evidence": [
+          { "page": 11, "phrase": "Original message may be forged" },
+          { "page": 20, "phrase": "Anyone can verify the authenticity of a general" }
+        ]
+      },
+      {
+        "id": "pbft-three-phases",
+        "title": "PBFT's three phases and certificates",
+        "text": "PBFT runs pre-prepare (primary picks the order), prepare (replicas agree on the order within a view) and commit (agreement across views). A backup that gathers 2k matching prepares has a prepare certificate — consensus among nonfaulty replicas; 2k matching commits form the commit certificate and trigger execution; a client marks the answer final at k+1 similar replies.",
+        "distinction": "PRE-PREPARE picks order, PREPARE ensures order within views, COMMIT ensures order across views.",
+        "examCue": "The certificate counts are the exam favorite: 2k prepares, 2k commits, k+1 client replies — with 3k+1 replicas.",
+        "evidence": [
+          { "page": 39, "phrase": "PRE-PREPARE picks order of requests" },
+          { "page": 32, "phrase": "there is consensus among nonfaulty replicas" }
+        ]
+      },
+      {
+        "id": "cap-vs-flp",
+        "title": "CAP vs FLP",
+        "text": "CAP says any networked shared-data system can provide only two of consistency, availability, and partition tolerance. FLP says an asynchronous system with messages delayed but not lost has no consensus algorithm guaranteed to terminate in every execution if even one node may fail-stop. CAP has stronger conditions than FLP: in CAP a partitioned node must still serve requests, while in FLP a partitioned node counts as failed and owes nothing.",
+        "distinction": "FLP = consensus termination vs one fail-stop; CAP = atomic register responsiveness under message loss, and it forces a choice.",
+        "examCue": "When asked 'which is stronger', answer CAP — and give the partitioned-node argument, not a slogan.",
+        "evidence": [
+          { "page": 47, "phrase": "CAP has stronger conditions than FLP" },
+          { "page": 45, "phrase": "Any networked system providing shared data can provide only two of the following three properties" }
+        ]
+      }
+    ]
+  },
+  "studySheet": {
+    "topics": [
+      {
+        "id": "byzantine",
+        "title": "Byzantine faults and why they are hard",
+        "text": "A Byzantine (arbitrary) fault means the system works but may send faulty replies: it reports a wrong value, or sends different values to different processes. Real examples: buggy servers computing incorrectly instead of stopping, servers deviating from the protocol due to hardware failure, and servers modified by an attacker. Nothing observable distinguishes a liar from an honest report — hence pure counting: k faulty nodes cannot be detected by the remaining processes, requiring 3k+1 total.",
+        "prompt": "Why is BFT purely a counting problem?",
+        "answer": "Because arbitrary replies carry no detectable signature of lying — a faulty process's message looks like an honest one — so the honest majority must simply outnumber and outvote the faulty.",
+        "evidence": [
+          { "page": 2, "phrase": "Sends different values to different processes" },
+          { "page": 3, "phrase": "Servers that have been modified by an attacker" }
+        ]
+      },
+      {
+        "id": "generals",
+        "title": "The Byzantine Generals problem, both versions",
+        "text": "First proposed by Lamport in 1982: encircled generals must agree to attack or retreat or be slaughtered; traitors say different opinions to break the union. V2 formalizes it — a commander sends an order to lieutenants, loyal lieutenants obey, all must agree, and messages travel by messengers. Formally: a primary P, backups B₁..Bₙ₋₁, a client value v ∈ {attack, retreat}, messages may be lost but detectably so, and cannot be corrupted undetectably.",
+        "prompt": "State the two assumptions the formal definition makes about messages.",
+        "answer": "Messages may be lost, but this can be detected; messages cannot be corrupted without being detected.",
+        "evidence": [
+          { "page": 5, "phrase": "First proposed by Lamport in 1982" },
+          { "page": 8, "phrase": "Messages may be lost, but this can be detected" }
+        ]
+      },
+      {
+        "id": "ba-conditions",
+        "title": "BA1 and BA2: the two agreement conditions",
+        "text": "Byzantine Agreement needs two conditions. BA1: every nonfaulty backup stores the same value — possibly one the client never sent (if the commander is a traitor, any agreed value is the best achievable). BA2: if the primary is nonfaulty, every nonfaulty backup stores exactly what the primary received from the client. BA2 implies BA1 when the commander is loyal; satisfying both is the goal of the synchronous solutions — oral and signed message algorithms.",
+        "prompt": "How do BA1 and BA2 relate when the commander is loyal?",
+        "answer": "BA2 implies BA1: if all backups store exactly the client's value, they in particular all store the same value.",
+        "evidence": [
+          { "page": 9, "phrase": "BA1: Every nonfaulty backup process stores the same value" },
+          { "page": 9, "phrase": "BA2: If the primary is nonfaulty" }
+        ]
+      },
+      {
+        "id": "om",
+        "title": "The oral message algorithm OM(n, m)",
+        "text": "OM assumes messages are delivered correctly and never lost, the receiver knows the sender, absence is detectable — and the original message may be forged; all members form a complete graph. In phase 0 the commander sends his order; in phase 1 each lieutenant relays its value to the n−2 others (correct processes send the same value to all, faulty ones may send anything or nothing); each lieutenant builds a vector of received values, filling silence with the default action; in phase 3 each lieutenant takes the majority of its vector. Consensus vs interactive consistency: agree on one value versus agree on the whole set of per-process values.",
+        "prompt": "What does a lieutenant do when it receives nothing from another lieutenant in OM?",
+        "answer": "It puts the default action in that room of its vector — silence is filled with the default before the majority vote.",
+        "evidence": [
+          { "page": 12, "phrase": "Correct processes send the same (correct) value to all" },
+          { "page": 15, "phrase": "Phase 2: Each lieutenant builds a vector" }
+        ]
+      },
+      {
+        "id": "sm",
+        "title": "The signed message algorithm SM(n, m)",
+        "text": "SM drops forgeability: a loyal general's signature cannot be forged, any alteration is detectable, and anyone can verify it. The commander signs and sends his order (v: 0); each lieutenant signs what it received and relays the signed chain, adding its own signature while k < m. Lieutenants then decide via a choice function on their set of orders: a single order → take it; empty → default; both attack and retreat → the commander is a traitor, take the default. A traitor lieutenant cannot change the message — only send it, or send nothing.",
+        "prompt": "What verdict does the choice function return when the set contains both attack and retreat?",
+        "answer": "The commander is traitorous; lieutenants fall back to the default action.",
+        "evidence": [
+          { "page": 23, "phrase": "The commanding general signs and sends his order to all lieutenants" },
+          { "page": 25, "phrase": "The traitor lieutenant can not change the message" }
+        ]
+      },
+      {
+        "id": "pbft",
+        "title": "PBFT: practical Byzantine fault tolerance",
+        "text": "Castro and Liskov (SOSP 1999) made BFT practical — thousands of requests per second with sub-millisecond latency — in a partially synchronous system. PBFT uses a primary-backup model with 3k+1 replicas; the primary can still lie (same operation, different sequence numbers), so backups only accept a pre-prepare if they are in view v and have not seen that timestamp before, then prepare to all. Phases produce certificates as the slides' sequence walks through pre-prepare, prepare, commit, response, and the client's k+1 rule.",
+        "prompt": "What does PBFT assume about a faulty replica's behaviour and about messages?",
+        "answer": "A faulty replica may exhibit arbitrary behaviour; messages may be lost, delayed, and arrive out of order, but senders are identifiable or messages are signed.",
+        "evidence": [
+          { "page": 26, "phrase": "Practical Byzantine Fault Tolerance" },
+          { "page": 30, "phrase": "Primary sends (t,v,o) to backups" }
+        ]
+      },
+      {
+        "id": "pbft-view-change",
+        "title": "PBFT view changes and the three ordering roles",
+        "text": "If the primary fails (detected by timeout), a backup stops accepting normal messages, broadcasts view-change(v+1) carrying its prepare certificates; the new primary (deterministically replica (v+1) mod n) waits for 2k+1 view-change messages and broadcasts new-view with the certificate and pre-prepares covering the timestamp range — effectively restarting non-committed operations. The summary line to memorize: pre-prepare picks the order of requests, prepare ensures order within views, commit ensures order across views.",
+        "prompt": "Which PBFT phase guarantees ordering across view changes?",
+        "answer": "The commit phase — 'COMMIT ensures order across views' after PRE-PREPARE (order) and PREPARE (order within views).",
+        "evidence": [
+          { "page": 35, "phrase": "PBFT deterministically selects another node as primary" },
+          { "page": 39, "phrase": "PRE-PREPARE picks order of requests" }
+        ]
+      },
+      {
+        "id": "consensus",
+        "title": "Consensus under different system assumptions",
+        "text": "Agreement is inevitable in several scenarios — electing a coordinator, deciding whether to commit a transaction, dividing tasks, synchronization. The goal: all non-faulty processes reach consensus on some operation within a finite number of steps. What makes it hard is the underlying system: synchronous vs asynchronous, bounded vs unbounded delays, ordered vs unordered delivery (having a global time), unicasting vs multicasting — hence different solutions per column of the assumptions table, executed in rounds for Byzantine agreement.",
+        "prompt": "Name the four system dimensions that force different consensus solutions.",
+        "answer": "Synchronous vs asynchronous; bounded vs unbounded communication delays; ordered vs unordered message delivery; unicasting vs multicasting transmission.",
+        "evidence": [
+          { "page": 41, "phrase": "Reaching an agreement is inevitable in some scenarios" },
+          { "page": 42, "phrase": "Different assumptions about underlying system necessitate different solutions" }
+        ]
+      },
+      {
+        "id": "cap",
+        "title": "The CAP theorem and its engineering reading",
+        "text": "CAP: any networked system providing shared data can give only two of the three — consistency (a shared replicated item appears as one up-to-date copy), availability (every request eventually gets a response), and partition tolerance (tolerating a split process group). In a network subject to communication failures, an atomic read/write shared memory that answers every request is impossible. The slides close with the engineering decision: duplicate keys in a database are easily fixed (tolerate inconsistency), duplicate large-money transfers are not (prefer consistency over availability).",
+        "prompt": "What practical rule do the slides give for choosing between consistency and availability?",
+        "answer": "It is application dependent: tolerate inconsistency for fixable data like duplicate keys, but sacrifice availability for consistency when mistakes like duplicate money transfers cannot be undone.",
+        "evidence": [
+          { "page": 45, "phrase": "Tolerant to the partitioning of process group" },
+          { "page": 49, "phrase": "Having duplicate keys in a database can easily be fixed" }
+        ]
+      },
+      {
+        "id": "flp-vs-cap",
+        "title": "FLP versus CAP, precisely",
+        "text": "The FLP statement: in an asynchronous network where messages may be delayed but not lost, no consensus algorithm is guaranteed to terminate in every execution for all starting conditions if at least one node may fail-stop. The CAP statement: in an asynchronous network where messages may be lost, no sequentially consistent atomic read/write register can respond eventually to every request under every loss pattern. CAP's conditions are stronger because a partitioned node must keep serving, while an FLP-partitioned node counts as failed and need not achieve consensus at all.",
+        "prompt": "Why is CAP stronger than FLP?",
+        "answer": "A partitioned node in CAP must still correctly serve requests even without any messages, whereas the same node in FLP is considered failed and owes no consensus — a strictly harder requirement.",
+        "evidence": [
+          { "page": 47, "phrase": "any live node be able to correctly serve requests" },
+          { "page": 48, "phrase": "The FLP states that in an asynchronous network where messages may be delayed but not lost" }
+        ]
+      }
+    ]
+  },
+  "lectureMap": {
+    "groups": [
+      {
+        "id": "bft-introduction",
+        "title": "Arbitrary faults and the counting problem",
+        "text": "The opening pages define non-crash faults that still reply but wrongly, ground them in buggy, deviating, or attacker-modified servers, and establish the 2k+1 honest / 3k+1 total counting result.",
+        "evidence": [
+          { "page": 2, "phrase": "System face with non-crash faults" },
+          { "page": 3, "phrase": "Buggy servers, that compute incorrectly rather than stopping" }
+        ]
+      },
+      {
+        "id": "generals-problem",
+        "title": "The generals problem, formal definition, and synchronous solutions",
+        "text": "Both problem versions with the flat/hierarchical correspondence, the formal model (client value, detectable loss, no undetectable corruption), the BA1/BA2 conditions, and the choice between oral and signed message algorithms as synchronous solutions.",
+        "evidence": [
+          { "page": 6, "phrase": "A commanding general encircled a city" },
+          { "page": 10, "phrase": "Synchronous Solutions" }
+        ]
+      },
+      {
+        "id": "om-walkthrough",
+        "title": "The oral-message algorithm in phases",
+        "text": "OM assumptions including forgeable originals and the complete-graph requirement, the phase 0–3 relay and vector construction with default filling, majority decisions, and the consensus versus interactive-consistency variants.",
+        "evidence": [
+          { "page": 11, "phrase": "All loyal lieutenants agree on the same order" },
+          { "page": 19, "phrase": "Interactive Consistency problem" }
+        ]
+      },
+      {
+        "id": "sm-walkthrough",
+        "title": "The signed-message algorithm",
+        "text": "Signature assumptions, the signed-order notation (v: i: j chains), the choice function over sets of orders, and the phase structure where traitors can only relay or withhold signed messages.",
+        "evidence": [
+          { "page": 22, "phrase": "Lieutenants decide based on choice function" },
+          { "page": 24, "phrase": "Phase 1: Lieutenant i receives general order" }
+        ]
+      },
+      {
+        "id": "pbft-protocol",
+        "title": "PBFT: phases, certificates, and view changes",
+        "text": "The practical BFT result and its partial-synchrony model, PBFT's 3k+1 primary-backup assumptions, the pre-prepare/prepare/commit/response walkthrough with prepare and commit certificates, then failure detection, view-change broadcasts, the new-view message, and the three ordering roles.",
+        "evidence": [
+          { "page": 27, "phrase": "The primary can still lie." },
+          { "page": 36, "phrase": "Stops accepting messages (except view messages)." }
+        ]
+      },
+      {
+        "id": "consensus-and-cap",
+        "title": "Consensus assumptions, CAP, and FLP",
+        "text": "The closing discussion: where agreement is unavoidable, the four system dimensions that change the solution, Byzantine agreement in rounds, the CAP theorem with its three properties and system partition, the FLP comparison, and the application-dependent engineering choice.",
+        "evidence": [
+          { "page": 40, "phrase": "Discussion on Consensus Protocols" },
+          { "page": 44, "phrase": "Algorithm executes in rounds" }
+        ]
+      }
+    ]
+  }
+}

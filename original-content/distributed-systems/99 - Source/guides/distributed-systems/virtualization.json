@@ -1,0 +1,237 @@
+{
+  "schemaVersion": 1,
+  "chapterId": "virtualization",
+  "number": 3,
+  "title": "Virtualization & Code Migration",
+  "examSprint": {
+    "ideas": [
+      {
+        "id": "virtualization-goal",
+        "title": "What virtualization actually does",
+        "text": "Virtualization extends or replaces an existing interface so it mimics the behavior of another system. Resource virtualization simply pretends there is more of a limited resource than physically exists.",
+        "distinction": "Resource virtualization multiplies a scarce resource; interface virtualization swaps one behavior for another — related tricks, different exam answers.",
+        "examCue": "If a question says 'pretend to have more of a limited resource', it is asking about resource virtualization, not about emulating a machine.",
+        "evidence": [
+          { "page": 3, "phrase": "Extending or replacing an existing interface to mimic the behavior of another system" },
+          { "page": 3, "phrase": "Pretend to have more of a limited resource" }
+        ]
+      },
+      {
+        "id": "processvm-vs-vmm",
+        "title": "Process VM vs VMM",
+        "text": "A process virtual machine virtualizes only a single process and isolates just that application; its main purpose is portability — write once, run anywhere — through a runtime that provides an abstract instruction set. A VMM (hypervisor) shields the original hardware while offering the complete instruction set, with system consolidation and isolation as its main purpose.",
+        "distinction": "ProcessVM = one process, portability; VMM = whole machines, consolidation and isolation.",
+        "examCue": "'Write once, run anywhere' is the ProcessVM giveaway; 'multiple OS instances on one physical machine' is the VMM giveaway.",
+        "evidence": [
+          { "page": 6, "phrase": "Virtualization is only for a single process" },
+          { "page": 8, "phrase": "A layer shielding the original hardware," }
+        ]
+      },
+      {
+        "id": "full-vs-para",
+        "title": "Full vs paravirtualization",
+        "text": "Full virtualization runs an unmodified guest OS: the hypervisor traps sensitive instructions and rewrites them into safe equivalents, and non-privileged instructions run natively. Paravirtualization modifies the guest OS to be aware of the hypervisor, which exposes hypercalls for privileged operations, trading compatibility for lower overhead.",
+        "distinction": "Full = unmodified guest, trap and emulate; para = modified guest, hypercalls, faster but not all OSes qualify.",
+        "examCue": "The trade-off question: paravirtualization is faster and leaner but requires OS modification and is less flexible; full virtualization needs no guest changes.",
+        "evidence": [
+          { "page": 15, "phrase": "The guest OS is unmodified" },
+          { "page": 20, "phrase": "Guest OS is modified to be aware of the hypervisor" }
+        ]
+      },
+      {
+        "id": "containers-vs-vms",
+        "title": "Containers vs virtual machines",
+        "text": "Containers are lightweight: one host kernel is shared by every container while each application stays isolated from the others — and unlike VMs there is no hardware emulation and no full guest operating system inside. Each container runs in its own environment via namespaces and cgroups, is much smaller than a VM, starts in seconds, and runs consistently across laptops, servers, and cloud platforms.",
+        "distinction": "VMs virtualize hardware and run full guest OSes; containers virtualize the OS interface and share one kernel.",
+        "examCue": "Questions probe what is shared: a container shares the host kernel, a VM does not — that single fact explains the size and speed gap.",
+        "evidence": [
+          { "page": 23, "phrase": "Containers do not emulate hardware or run a full guest OS" },
+          { "page": 26, "phrase": "Containers are much smaller than VMs" }
+        ]
+      },
+      {
+        "id": "mobility-strength",
+        "title": "Migration paradigms and mobility strength",
+        "text": "Sender-initiated migration starts where the code currently resides (so the server must know its clients); receiver-initiated migration is requested by the target machine and is simpler. Mobility itself comes in strengths: weak mobility moves only code and data and reboots execution, while strong mobility moves the component including its execution state.",
+        "distinction": "Who starts the migration (sender vs receiver) is a different axis from how much moves (weak vs strong mobility).",
+        "examCue": "Classify carefully: remote evaluation is sender-initiated, code-on-demand is receiver-initiated; only strong mobility carries the program counter.",
+        "evidence": [
+          { "page": 33, "phrase": "Migration is initiated at the machine where the code currently resides" },
+          { "page": 39, "phrase": "Move component, including execution state" }
+        ]
+      }
+    ]
+  },
+  "studySheet": {
+    "topics": [
+      {
+        "id": "virtualization",
+        "title": "Interfaces of virtualization",
+        "text": "Virtualization works at four kinds of interfaces on three levels: the instruction set architecture (machine instructions, where privileged instructions may run only in the OS), system calls offered by the operating system, and library calls (APIs). Choosing the level decides what must be emulated, trapped, or rewritten.",
+        "prompt": "What is the lowest interface level the slides virtualize, and what restriction appears there?",
+        "answer": "The instruction set architecture, where privileged instructions are allowed to be executed only by the operating system.",
+        "evidence": [
+          { "page": 4, "phrase": "Instruction set architecture: set of machine instructions" },
+          { "page": 5, "phrase": "System calls as offered by an operating system." }
+        ]
+      },
+      {
+        "id": "process-vm",
+        "title": "Process virtual machines",
+        "text": "A process VM virtualizes a single process and isolates only that application, aiming at portability (write once, run anywhere). Its virtual layer translates application instructions into host OS calls — interpreted, as in the Java VM and .NET CLR, or emulated, as when running Windows applications on Linux. Several apps can share the same runtime at lightweight cost.",
+        "prompt": "How does a process VM execute application instructions?",
+        "answer": "By translating them into host OS calls — interpreted (JVM, .NET CLR) or emulated (Windows apps on Linux) — with overhead depending on the runtime's translation speed.",
+        "evidence": [
+          { "page": 6, "phrase": "(Write Once Run Anywhere)" },
+          { "page": 7, "phrase": "The virtual layer translates application instructions into host OS calls" }
+        ]
+      },
+      {
+        "id": "vmm",
+        "title": "VMMs and hypervisor types",
+        "text": "A VMM shields the original hardware yet offers its complete instruction set; the hypervisor layer emulates hardware for system consolidation and isolation, so each VM behaves like a separate computer. Type 1 (native) hypervisors run on bare metal and manage hardware themselves (ESXi, Hyper-V, Xen); type 2 (hosted) hypervisors run as applications on a host OS (VirtualBox, Workstation, KVM) with more overhead but easier setup.",
+        "prompt": "What is the performance difference between type 1 and type 2 hypervisors?",
+        "answer": "Type 2 adds overhead because every instruction passes through the host OS before reaching hardware; type 1 runs directly on bare metal with minimal overhead.",
+        "evidence": [
+          { "page": 8, "phrase": "Main Purpose: system consolidation and isolation" },
+          { "page": 13, "phrase": "every instruction passes through the host OS" }
+        ]
+      },
+      {
+        "id": "full-paravirtualization",
+        "title": "Full and paravirtualization",
+        "text": "Full virtualization keeps the guest OS unmodified and handles sensitive instructions by trapping and rewriting them; a VMM exists for a conventional computer only if its sensitive instructions are a subset of its privileged ones — the deck notes Intel x86 had 17 that were not. Paravirtualization instead modifies the guest to call the hypervisor directly via hypercalls, gaining lower overhead at the price of OS support.",
+        "prompt": "State the condition under which a VMM can be built for a conventional computer.",
+        "answer": "The set of sensitive instructions for that computer must be a subset of the set of privileged instructions — otherwise some instructions would not trap.",
+        "evidence": [
+          { "page": 17, "phrase": "a VMM may be constructed if the set of sensitive instructions" },
+          { "page": 21, "phrase": "Requires OS modification" }
+        ]
+      },
+      {
+        "id": "containers",
+        "title": "Containers and LXC mechanisms",
+        "text": "Containers package an application with its libraries, dependencies, and configuration into one portable unit — thought of as an advanced chroot — sharing the host kernel. Linux containers use namespaces for view isolation, a union file system for layered read/write file systems, and control groups to impose resource restrictions on a collection of processes; Docker and Kubernetes handle building, deployment, and scaling.",
+        "prompt": "What do cgroups do in Linux containers?",
+        "answer": "They impose resource restrictions on a collection of processes, while namespaces isolate what each container can see.",
+        "evidence": [
+          { "page": 25, "phrase": "resource restrictions can be imposed upon a collection of processes" },
+          { "page": 26, "phrase": "Tools like Docker and orchestration systems like Kubernetes" }
+        ]
+      },
+      {
+        "id": "other-virtualizations",
+        "title": "Storage, network, and desktop virtualization",
+        "text": "Beyond machines: storage virtualization abstracts physical storage into logical pools (SAN, RAID, cloud virtual disks) with scalability and simplified management as its focus; network virtualization abstracts networking into logical networks (SDN, VLANs, NFV) for flexible, programmable networking; desktop virtualization delivers virtual desktops (VDI) with centralized management.",
+        "prompt": "Which virtualization targets SDN, VLANs, and NFV?",
+        "answer": "Network virtualization — it abstracts physical networking into logical networks with a focus on flexible, programmable networking.",
+        "evidence": [
+          { "page": 28, "phrase": "Abstracts physical storage into logical pools." },
+          { "page": 28, "phrase": "Abstracts physical networking into logical networks." }
+        ]
+      },
+      {
+        "id": "migration-motivation",
+        "title": "Why migrate code",
+        "text": "Three motives: performance — move processes from heavily loaded to lightly loaded machines and power down extras; flexibility — moving code lets distributed systems be configured dynamically instead of fixed multi-tier designs (e.g. clients downloading interfaces, Active Networking); privacy and security — when data cannot move for legal reasons, move the code to the data, as in federated learning.",
+        "prompt": "How does federated learning illustrate code migration?",
+        "answer": "The model architecture and training instructions move to each device, training runs locally on private data, and only the updated model returns — the code moves instead of the data.",
+        "evidence": [
+          { "page": 30, "phrase": "Performance by load distribution" },
+          { "page": 32, "phrase": "Move the code to the data" }
+        ]
+      },
+      {
+        "id": "migration-paradigms",
+        "title": "Migration paradigms and process segments",
+        "text": "A process has three segments — code (instructions), resource (references to files, printers, devices, other processes), and execution (private data, stack, program counter). Client-server migration keeps all three at the server; remote evaluation ships just the code (sender-initiated); code-on-demand lets the client fetch code that modifies its own execution state (receiver-initiated); mobile agents move code and execution state together.",
+        "prompt": "Which segment stores the stack and program counter?",
+        "answer": "The execution segment — it holds the current execution state, including private data, the stack, and the program counter.",
+        "evidence": [
+          { "page": 34, "phrase": "Process consists of three segments:" },
+          { "page": 37, "phrase": "Client obtains code from the server," }
+        ]
+      },
+      {
+        "id": "code-mobility",
+        "title": "Weak and strong mobility",
+        "text": "Weak mobility moves only the code and data segment and reboots execution — relatively simple, especially with portable code — and the deck distinguishes code shipping (push) from code fetching (pull). Strong mobility moves the component including its execution state: migration moves the entire object to the other machine, while cloning starts a copy in the same execution state.",
+        "prompt": "What is the difference between weak and strong mobility?",
+        "answer": "Weak mobility moves only code and data and restarts execution; strong mobility also carries the execution state, so execution can continue where it stopped.",
+        "evidence": [
+          { "page": 39, "phrase": "Move only code and data segment" },
+          { "page": 39, "phrase": "Distinguish code shipping" }
+        ]
+      },
+      {
+        "id": "heterogeneous-migration",
+        "title": "Migration between heterogeneous machines",
+        "text": "The target machine may be unable to run the migrated code because process context depends on local hardware, OS, and runtime. Two answers: compile to intermediate machine-independent code for an abstract VM (interpreted directly like Python, or compiled like Java), or migrate the whole environment with a VMM — which faces moving the memory image and local-resource bindings, solved by push, stop-and-copy, or on-demand pull strategies, and can leave services unavailable for seconds.",
+        "prompt": "Name the two strategies for migrating to a machine that cannot run the code natively.",
+        "answer": "Generate intermediate machine-independent code for an abstract VM, or use a VMM to migrate the entire environment including memory.",
+        "evidence": [
+          { "page": 40, "phrase": "highly dependent on local hardware," },
+          { "page": 43, "phrase": "Migrating the entire memory image" }
+        ]
+      }
+    ]
+  },
+  "lectureMap": {
+    "groups": [
+      {
+        "id": "virtualization-overview",
+        "title": "What virtualization is and which interfaces it touches",
+        "text": "Pages 2–5 define virtualization and resource virtualization, then locate it at four interface types across three levels from the instruction set architecture up to system and library calls.",
+        "evidence": [
+          { "page": 3, "phrase": "Resource Virtualization" },
+          { "page": 4, "phrase": "Privileged instructions allowed to be executed only by the OS" }
+        ]
+      },
+      {
+        "id": "process-vms-and-vmm",
+        "title": "Process VMs, VMMs, and hypervisor types",
+        "text": "Pages 6–13 compare the process virtual machine (portability, translated instructions) with the VMM (hardware shielding, consolidation), then split hypervisors into type 1 bare-metal and type 2 hosted designs with their performance trade-offs.",
+        "evidence": [
+          { "page": 7, "phrase": "Multiple apps can share the same runtime" },
+          { "page": 12, "phrase": "Runs on top of a host operating system." }
+        ]
+      },
+      {
+        "id": "full-and-para-virtualization",
+        "title": "Full and paravirtualization techniques",
+        "text": "Pages 14–22 cover full virtualization — unmodified guests, sensitive/privileged/control-/behavior-sensitive instruction classes, binary translation, and hardware-assisted virtualization — then paravirtualization with hypercalls and its advantages and disadvantages, closing with virtualization's role in maintaining legacy software.",
+        "evidence": [
+          { "page": 18, "phrase": "Early VMWare relied heavily on Binary Translation" },
+          { "page": 19, "phrase": "introduced hardware-assisted virtualization" }
+        ]
+      },
+      {
+        "id": "containers-and-storage",
+        "title": "Containers and other virtualizations",
+        "text": "Pages 23–28 present containers (lightweight, shared kernel, portable unit), the LXC mechanisms of namespaces, union file systems, and cgroups, their isolation/efficiency/portability/management properties, then storage, network, and desktop virtualization.",
+        "evidence": [
+          { "page": 26, "phrase": "Tools like Docker and orchestration systems like Kubernetes" },
+          { "page": 28, "phrase": "Focus: scalability and simplified management." }
+        ]
+      },
+      {
+        "id": "code-migration",
+        "title": "Code migration: motives, paradigms, mobility",
+        "text": "Pages 29–39 open code migration with performance, flexibility, and privacy motives, then the sender/receiver-initiated paradigms, the three process segments, client-server, remote evaluation, code-on-demand and mobile agents, and weak vs strong mobility with push/pull code shipping.",
+        "evidence": [
+          { "page": 35, "phrase": "Code, execution state, and resource segment are all located at the server" },
+          { "page": 36, "phrase": "Client migrates code to the server where that code is executed" }
+        ]
+      },
+      {
+        "id": "heterogeneous-targets",
+        "title": "Migrating between heterogeneous systems",
+        "text": "Pages 40–44 explain why a target machine may not run the migrated code, the abstract-VM intermediate-code route, migrating the whole environment with a VMM (memory image and resource bindings, push/stop/pull solutions), and the downtime cost of a complete migration.",
+        "evidence": [
+          { "page": 41, "phrase": "Generate intermediate machine-independent code for an abstract VM" },
+          { "page": 44, "phrase": "A complete migration may actually take tens of seconds." }
+        ]
+      }
+    ]
+  }
+}

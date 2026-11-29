@@ -1,0 +1,256 @@
+{
+  "schemaVersion": 1,
+  "chapterId": "architecture",
+  "number": 2,
+  "title": "Architectures",
+  "examSprint": {
+    "ideas": [
+      {
+        "id": "style-vs-pattern",
+        "title": "Architecture style vs architectural pattern",
+        "text": "A style is a high-level structural framework defining how components are organized and interact — it fixes the types of components, the rules for their interaction, and their communication. A pattern is a proven solution to a recurring design problem inside such a context; MVC, broker, and service registry are patterns, client-server and layered are styles.",
+        "distinction": "A style constrains the whole structure; a pattern solves one recurring problem within that structure.",
+        "examCue": "Classification questions list examples (MVC, publish-subscribe, REST) and ask style or pattern — sort by whether it organizes the system or fixes one problem.",
+        "evidence": [
+          { "page": 2, "phrase": "A high-level structural framework that defines how components are organized and interact." },
+          { "page": 3, "phrase": "A proven solution to a recurring design problem" }
+        ]
+      },
+      {
+        "id": "layered-vs-tiered",
+        "title": "Multi-layer vs multi-tier",
+        "text": "Multi-layer is a logical separation of concerns inside one application, where a component at one layer makes a downcall to a lower layer and expects a response; all layers may run on one machine. Multi-tier is a physical separation: tiers are deployed on separate machines or containers.",
+        "distinction": "Layers organize code; tiers place components. The same layering can be one tier or several.",
+        "examCue": "The words give it away: 'logical separation, code organization' is multi-layer; 'separate machines, scalability and fault tolerance' is multi-tier.",
+        "evidence": [
+          { "page": 6, "phrase": "can make a downcall to a component" },
+          { "page": 10, "phrase": "Physical separation of components across systems" }
+        ]
+      },
+      {
+        "id": "soa-dependency",
+        "title": "Why service orientation exists",
+        "text": "Layered architecture creates strong dependency between layers. Service-oriented architecture breaks that by building the system as a composition of existing components, running each service separately — as its own process, thread, VM, or container — so parts can be developed, deployed, and scaled independently.",
+        "distinction": "A layer depends on the layer below it; a service is an independently runnable unit composed at runtime.",
+        "examCue": "When a question asks what problem SOA solves, answer 'strong inter-layer dependency' before listing WSDL or registries.",
+        "evidence": [
+          { "page": 14, "phrase": "Layered architecture introduces strong dependency between different layers" },
+          { "page": 14, "phrase": "Run each service separately" }
+        ]
+      },
+      {
+        "id": "pubsub-dependencies",
+        "title": "Temporal and referential coupling",
+        "text": "Publish-subscribe loosens dependencies between processes that may join or leave at any time. Dependencies have two aspects: temporal (must both be running?) and referential (must the exact name or ID be known?). Direct calls are temporally and referentially coupled; mailboxes decouple time; events and shared data spaces also decouple reference.",
+        "distinction": "Temporal coupling is about when both sides must run; referential coupling is about knowing the other endpoint's identity.",
+        "examCue": "Coupling matrices are classic exam material: place direct, mailbox, event-based, and shared data space in the temporal/referential grid.",
+        "evidence": [
+          { "page": 27, "phrase": "Dependency aspects: Temporal and Referential" },
+          { "page": 27, "phrase": "Can call the object operation if it knows the exact name/ID" }
+        ]
+      },
+      {
+        "id": "wrappers-vs-interceptors",
+        "title": "Wrappers vs interceptors",
+        "text": "Middleware offers two design patterns for adapting services. A wrapper or adapter surrounds the target operation entirely and transforms the interface a legacy component offers into one a client application accepts. An interceptor executes before or after a target operation and modifies execution flow or data — logging, response transformation, error handling.",
+        "distinction": "Wrappers encapsulate and extend (surround the whole operation); interceptors hook specific points before/after it.",
+        "examCue": "The question 'retry logic, caching, decorators — wrapper or interceptor?' tests the surround-vs-hook distinction.",
+        "evidence": [
+          { "page": 35, "phrase": "Intercept and modify execution flow or data" },
+          { "page": 32, "phrase": "Two important design patterns in Middleware" }
+        ]
+      }
+    ]
+  },
+  "studySheet": {
+    "topics": [
+      {
+        "id": "styles",
+        "title": "Architecture styles and components",
+        "text": "A style defines component types, interaction rules, and communication; examples include client-server, microservices, layered, publish-subscribe, event-driven, and peer-to-peer. Components are modular units with required and provided interfaces, replaceable within their environment; connectors mediate communication (RPC, message passing, streaming). Real systems combine many styles in subsystems.",
+        "prompt": "What does an architecture style fix that a component does not?",
+        "answer": "The style fixes the types of components, the rules for their interaction, and their communication; a component is one modular unit with defined interfaces inside that structure.",
+        "evidence": [
+          { "page": 2, "phrase": "Most real-world distributed systems combine many styles in subsystems" },
+          { "page": 5, "phrase": "A connector is a mechanism that mediates communication," }
+        ]
+      },
+      {
+        "id": "layered",
+        "title": "Layered architecture and application layering",
+        "text": "Components are organized in layers; a component at one layer makes a downcall to a lower layer and generally expects a response, with upcalls going the other way. Distributed applications commonly use three layers — application, interface, and middleware-style services — illustrated with a simplified internet search engine.",
+        "prompt": "What is the rule for calling between layers?",
+        "answer": "A component at a higher layer makes a downcall to a lower layer and expects a response; cross-layer upcalls go upward.",
+        "evidence": [
+          { "page": 8, "phrase": "Three common layers in distributed applications" },
+          { "page": 9, "phrase": "Simplified Internet Search Engine" }
+        ]
+      },
+      {
+        "id": "multi-tier",
+        "title": "Multi-tiered architecture",
+        "text": "Multi-layer separates concerns in code (frontend, backend logic, database access) and may run everything on one machine; multi-tier deploys those parts physically — frontend on a CDN, backend on a cloud server, database on a managed service — with the focus on scalability, fault tolerance, and distribution.",
+        "prompt": "Deploying the frontend on a CDN and the backend on a cloud server is which architecture?",
+        "answer": "Multi-tiered: the components are physically separated across systems, unlike multi-layer, which only separates concerns in the codebase.",
+        "evidence": [
+          { "page": 10, "phrase": "Logical separation of concerns within an application" },
+          { "page": 11, "phrase": "You deploy the frontend on a CDN," }
+        ]
+      },
+      {
+        "id": "service-oriented",
+        "title": "Service-oriented architecture",
+        "text": "Layered designs couple layers tightly, so SOA builds systems by composing existing components and running each service separately — as a separate process, thread, VM, or container — letting each unit be replaced or scaled on its own.",
+        "prompt": "Give the four ways the slides say a service can be run separately.",
+        "answer": "Separate process, separate thread, separate VM, or separate container.",
+        "evidence": [
+          { "page": 14, "phrase": "Run each service separately" }
+        ]
+      },
+      {
+        "id": "object-based",
+        "title": "Object-based style",
+        "text": "Objects encapsulate data and expose methods without revealing their internal implementation; the interface conceals implementation details, so if the interface is clearly defined the object can be replaced by one with the same interface. Components are objects connected by procedure calls and may sit on different machines.",
+        "prompt": "When can an object in this style be replaced?",
+        "answer": "When its interface is clearly defined — the implementation is replaceable with another that offers the same interface.",
+        "evidence": [
+          { "page": 15, "phrase": "Objects encapsulate data and offer methods on that data" },
+          { "page": 16, "phrase": "object and implementation is replaceable" }
+        ]
+      },
+      {
+        "id": "microservice",
+        "title": "Microservice style",
+        "text": "Each service may be composed of several interacting objects and is encapsulated and run separately to decouple it from other services. Service composition raises orchestration questions — deploying distributed applications across layers and deciding where each piece runs; services range from fine-grained to coarse-grained.",
+        "prompt": "What makes a service 'micro' in this deck's terms?",
+        "answer": "Granularity — the slides contrast fine-grained and coarse-grained services; each is encapsulated and run separately to stay decoupled.",
+        "evidence": [
+          { "page": 17, "phrase": "Encapsulate a service and run it separately to decouple from other services" },
+          { "page": 17, "phrase": "Orchestration deploying distributed applications across different layers;" }
+        ]
+      },
+      {
+        "id": "resource-rest",
+        "title": "Resource-based (REST) style",
+        "text": "REST identifies resources through a single naming scheme and gives every service the same interface; messages are fully self-described, and after an operation the component forgets everything about the caller (stateless execution). The deck also flags REST's parameter-space issue: Amazon S3 alone exposes many operations.",
+        "prompt": "What does stateless execution mean for a REST service?",
+        "answer": "After executing an operation, the component keeps no knowledge of the caller — every message must carry what the next request needs.",
+        "evidence": [
+          { "page": 19, "phrase": "Resources are identified through a single naming scheme" },
+          { "page": 19, "phrase": "that component forgets everything about the caller" }
+        ]
+      },
+      {
+        "id": "publish-subscribe",
+        "title": "Publish-subscribe and event coordination",
+        "text": "Systems whose processes join or leave need dependencies as loose as possible, separating processing from coordination: a system becomes a collection of autonomously operating processes glued by communication and cooperation. Dependencies are classified temporally and referentially; topics and content select subscribers, and event-based coordination notifies matching subscribers when data arrives.",
+        "prompt": "How do topic-based and content-based publish-subscribe differ?",
+        "answer": "Topic-based selects on (attribute, value) pairs; content-based selects on (attribute, range) matches.",
+        "evidence": [
+          { "page": 28, "phrase": "Event is fired and the appropriate processes are notified" },
+          { "page": 30, "phrase": "topic-based publish-subscribe systems" }
+        ]
+      },
+      {
+        "id": "middleware",
+        "title": "Middleware organization: wrappers and brokers",
+        "text": "Middleware contains solutions good for most applications but needs adaptation for specific ones. Wrapping every service for every communication service costs O(N²) wrappers; a broker needs only O(N) and can offer each application a single interface, contacting the right applications and combining responses. Wrappers adapt interfaces; interceptors adapt behavior.",
+        "prompt": "Why does a broker beat one-wrapper-per-pair wiring?",
+        "answer": "A broker needs 2N = O(N) wrappers instead of N(N−1) = O(N²), and offers each application a single interface.",
+        "evidence": [
+          { "page": 33, "phrase": "broker may offer a single interface to each application" },
+          { "page": 34, "phrase": "Middleware contains solutions that are good for most applications" }
+        ]
+      },
+      {
+        "id": "peer-to-peer",
+        "title": "Symmetric and hierarchical P2P",
+        "text": "Vertical distribution splits client-server; horizontal distribution gives peer-to-peer symmetry, where each node keeps an ad hoc neighbor list that may change continuously and lookups cannot follow a predetermined route (flooding or random walk). Hierarchical P2P breaks the symmetry with index servers and super-peers to speed searches and place data efficiently.",
+        "prompt": "Why does unstructured P2P need flooding or random walk?",
+        "answer": "Each node keeps only an ad hoc, changing neighbor list, so lookup has no predetermined route to follow.",
+        "evidence": [
+          { "page": 38, "phrase": "Each node maintains an ad hoc list of neighbors" },
+          { "page": 39, "phrase": "having index servers improves performance" }
+        ]
+      },
+      {
+        "id": "hybrid",
+        "title": "Hybrid architectures: edge, fog, cloud",
+        "text": "Hybrid architectures place services at the edge of the network, near the data source: edge computing reduces latency and supports real-time decisions but can transmit everything to the cloud inefficiently. Fog computing sits as a middle layer between edge devices and the cloud, filtering data so bandwidth and cloud storage are used only where they matter.",
+        "prompt": "What problem does fog computing add on top of edge computing?",
+        "answer": "It filters and processes edge data, sending only critical information onward — reducing bandwidth use and optimizing cloud storage.",
+        "evidence": [
+          { "page": 42, "phrase": "Reduces latency and enables real-time decision-making" },
+          { "page": 44, "phrase": "Acts as a middle layer between edge devices and the cloud" }
+        ]
+      }
+    ]
+  },
+  "lectureMap": {
+    "groups": [
+      {
+        "id": "styles-basics",
+        "title": "Styles, patterns, and components",
+        "text": "Pages 2–5 define architecture styles with examples, contrast them with architectural patterns such as MVC and broker, state what a style fixes (component types, interaction rules, communication), and define components and connectors.",
+        "evidence": [
+          { "page": 3, "phrase": "Model-View-Controller" },
+          { "page": 4, "phrase": "types of components in a system" }
+        ]
+      },
+      {
+        "id": "layered-and-tiered",
+        "title": "Layered and multi-tiered architectures",
+        "text": "Pages 6–13 build from layered downcalls and application layering through the multi-layer vs multi-tier distinction to two- and three-tier configurations.",
+        "evidence": [
+          { "page": 6, "phrase": "can make a downcall to a component" },
+          { "page": 13, "phrase": "Two-tiered Configuration" }
+        ]
+      },
+      {
+        "id": "services-and-objects",
+        "title": "Services, objects, microservices, and REST",
+        "text": "Pages 14–23 cover service-oriented architecture's motivation, object-based style, the microservice style with orchestration, and the resource-based REST style with Amazon S3 as the worked example.",
+        "evidence": [
+          { "page": 15, "phrase": "Objects may be placed on different machines" },
+          { "page": 23, "phrase": "REST issue is in parameter space" }
+        ]
+      },
+      {
+        "id": "event-styles",
+        "title": "Publish-subscribe and event-based coordination",
+        "text": "Pages 24–30 motivate loose coupling for joining and leaving processes, define coordination as the glue between processes, classify dependencies as temporal and referential across direct, mailbox, event-based, and shared data space options, and finish with topic- and content-based selection.",
+        "evidence": [
+          { "page": 27, "phrase": "Can call the object operation if it knows the exact name/ID" },
+          { "page": 29, "phrase": "Shared data spaces are often combined with event-based coordination" }
+        ]
+      },
+      {
+        "id": "middleware-organization",
+        "title": "Middleware organization: wrappers and interceptors",
+        "text": "Pages 31–35 present the two middleware design patterns: wrappers that adapt legacy interfaces (with the N² vs O(N) broker argument) and interceptors that modify execution flow before or after an operation.",
+        "evidence": [
+          { "page": 33, "phrase": "Should each service have a wrapper for each communication service?" },
+          { "page": 35, "phrase": "Surrounds the target operation entirely" }
+        ]
+      },
+      {
+        "id": "p2p-and-hybrid",
+        "title": "Symmetric P2P and hybrid edge/fog/cloud",
+        "text": "Pages 36–44 split distribution into vertical (client-server) and horizontal (peer-to-peer), detail unstructured and hierarchical P2P lookups, then introduce hybrid edge-cloud placement and the edge-fog-cloud layering.",
+        "evidence": [
+          { "page": 36, "phrase": "Vertical Distribution : Client-Server" },
+          { "page": 41, "phrase": "Deals with the placement of services" }
+        ]
+      },
+      {
+        "id": "blockchain-variants",
+        "title": "Blockchain as a hybrid architecture case",
+        "text": "Pages 45–49 close the deck with blockchain: an unforgeable append-only chain whose blocks are immutable through replication, and three ways to decide who appends — centralized, permissioned (a small selected group), and permissionless (leader election by all participants).",
+        "evidence": [
+          { "page": 46, "phrase": "unforgeable append-only chain" },
+          { "page": 49, "phrase": "Participants collectively engage in a leader election." }
+        ]
+      }
+    ]
+  }
+}

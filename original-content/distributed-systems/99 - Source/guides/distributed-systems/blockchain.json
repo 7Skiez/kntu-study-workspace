@@ -1,0 +1,268 @@
+{
+  "schemaVersion": 1,
+  "chapterId": "blockchain",
+  "number": 12,
+  "title": "Blockchain",
+  "examSprint": {
+    "ideas": [
+      {
+        "id": "append-only-immutability",
+        "title": "Why chained blocks are immutable",
+        "text": "A blockchain is a series of blocks each embedding information from its previous block, chained into a ledger. It is immutable — append only — so altering one recorded transaction forces the attacker to change every later block of transactions, and in a distributed ledger to change all previous transactions in more than 50% of ledgers scattered worldwide. That is why cheating becomes much more difficult rather than impossible.",
+        "distinction": "Immutable per node, not mathematically unchangeable — safety comes from the majority of ledgers, not from the chain alone.",
+        "examCue": "Asked 'why can't someone edit an old transaction?', answer in two steps: re-mine all following blocks, then redo >50% of ledgers.",
+        "evidence": [
+          { "page": 2, "phrase": "Blockchain is immutable or append only" },
+          { "page": 15, "phrase": "all the previous transactions in more than 50% of ledgers scattered throughout the world" }
+        ]
+      },
+      {
+        "id": "triple-entry-ledger",
+        "title": "From ledgers to triple entry",
+        "text": "Single-entry ledgers (around 3000 B.C.) carry one column; double-entry ledgers (1340 A.D.) pair debit and credit, and when two ledgers contradict, a trusted third party — a bank, a registry — arbitrates. Nakamoto's triple entry adds a third column: an immutable link to all past debits and credits. With signatures from all parties and copies held by all contributors, correctness rests on majority verification: no one can cheat without convincing over 50% of the ledger-keepers.",
+        "distinction": "Double entry needs a third-party arbiter; triple entry links history cryptographically and moves trust to the majority.",
+        "examCue": "The exam progression is single → double → triple entry; name what each adds (one column → paired columns → immutable chain).",
+        "evidence": [
+          { "page": 13, "phrase": "Triple entry ledger introduced by Nakamoto (BitCoin creator)" },
+          { "page": 10, "phrase": "If majority of people verify a transaction, then we could ensure correctness of that transaction" }
+        ]
+      },
+      {
+        "id": "signing-vs-encryption",
+        "title": "Signing versus encrypting with public keys",
+        "text": "Public-key cryptography has two opposite use cases. Confidentiality: encrypt content with the receiver's public key so only their private key can open it — used to send a secret message. Integrity and signing: encrypt (sign) content with your own private key so anyone holding your public key can verify it — receivers reliably determine the sender's identity, giving non-repudiation.",
+        "distinction": "Encrypt with recipient's public key → confidentiality. Encrypt with your private key → authenticity of sender.",
+        "examCue": "If the question is 'how does the receiver know it came from Alice', it is the signing direction, not encryption.",
+        "evidence": [
+          { "page": 21, "phrase": "it can only be opened with the corresponding private key" },
+          { "page": 22, "phrase": "Receivers of the message can reliably determine the identity of the sender" }
+        ]
+      },
+      {
+        "id": "pow-vs-pos",
+        "title": "Proof-of-Work versus Proof-of-Stake",
+        "text": "PoW (Nakamoto consensus, Bitcoin/Ethereum classic era) accounts for scarcity of computational resources: miners race to solve a hard cryptographic hash puzzle, consuming large power, and the solution proves spent effort. PoS instead requires demonstrating possession of a stake in the network's coin: validators are chosen pseudo-randomly in proportion to stake, and attacking means devaluing your own held coins — attacks become economically infeasible.",
+        "distinction": "PoW spends external resources (electricity) to prove work; PoS risks internal resources (staked coins) to prove commitment.",
+        "examCue": "Comparison question? PoW = puzzle + electricity +51% compute attack; PoS = stake + self-harm attack + no puzzle.",
+        "evidence": [
+          { "page": 79, "phrase": "Miners must race to solve a hard cryptographic problem" },
+          { "page": 89, "phrase": "users are required to demonstrate possession of a certain amount of stake in network" }
+        ]
+      },
+      {
+        "id": "coin-vs-token",
+        "title": "Coin versus token versus ICO",
+        "text": "A coin is a unit of cryptocurrency associated with a given blockchain network — value intrinsic to the currency itself (Ether on Ethereum). A token is tradable proof of ownership of something that has value — value extrinsic, like a company share; you buy tokens with that chain's coins (Ether tokens with Ether). An ICO is the crypto version of an IPO: funding a project by selling a new currency rather than ownership shares.",
+        "distinction": "Coin = native asset of a chain, intrinsic value; token = asset built on a chain, extrinsic value; ICO sells the former, IPO sells shares.",
+        "examCue": "'Value is extrinsic to it' is the token definition — the one-word discriminator exam questions hinge on.",
+        "evidence": [
+          { "page": 65, "phrase": "A coin is a unit of cryptocurrency associated with a given blockchain network" },
+          { "page": 66, "phrase": "Value of the token is extrinsic to it" }
+        ]
+      }
+    ]
+  },
+  "studySheet": {
+    "topics": [
+      {
+        "id": "ledger",
+        "title": "From ledgers to blockchain",
+        "text": "Ledgers predate computers: single-entry from around 3000 B.C., double-entry from 1340 A.D. where one row's debit is another's credit. Contradictions between ledgers are settled by a trusted third party (banks, registries). The DLT alternative: everyone keeps a copy of all transactions, all parties sign, every transaction is announced and publicly readable — and if a majority verifies a transaction, cheating requires convincing over 50% of ledger-keepers. The triple entry ledger's third column is an immutable link to all past debits and credits.",
+        "prompt": "How does a distributed ledger remove the third-party arbitrator?",
+        "answer": "By having all contributors hold signed copies of every transaction and requiring majority verification — a cheater must convince more than 50% of ledger-keepers, which the slides call impossible.",
+        "evidence": [
+          { "page": 4, "phrase": "Single entry ledger first appeared around 3,000 B.C has a debit or credit column" },
+          { "page": 15, "phrase": "all the previous transactions in more than 50% of ledgers scattered throughout the world" }
+        ]
+      },
+      {
+        "id": "crypto",
+        "title": "Cryptography the blockchain uses",
+        "text": "Basics: the secret is the protected data, the key encrypts/decrypts it, the cipher is the function's output. Public-key cryptography uses a pair where reaching one key from the other is extremely difficult: the public key is distributed, the private must be secret — enabling both confidentiality (encrypt to someone) and signing (encrypt with your private key so anyone verifies you). Hash functions are one-way pseudo-random functions producing a fixed-size output — a compressed signature: hashing is easy, inverting is practically impossible, flipping one input bit changes about half the output bits, and equal hashes make two unknown values comparable.",
+        "prompt": "What property makes a hash 'one-way', and what does changing one input bit do?",
+        "answer": "Computing the hash is simple but determining the input is practically impossible; changing a single bit in the input produces an output that differs by half of its bits on average.",
+        "evidence": [
+          { "page": 24, "phrase": "One-way pseudo-random mathematical functions" },
+          { "page": 25, "phrase": "Changing a single bit in input, produces an output that differs by half of bits on average" }
+        ]
+      },
+      {
+        "id": "chain",
+        "title": "Chaining blocks and Merkle trees",
+        "text": "Blocks chain by hashing: a block's hash is computed and embedded in the next block, the first being the Genesis block. Within a block, transactions form a Merkle tree: leaf nodes are hashes of data, non-leaves hash their children's hashes. Each block's header stores its Merkle root, so two nodes compare blocks simply by comparing Merkle roots — no need for the entire block data.",
+        "prompt": "Why is the Merkle root enough to compare blocks between nodes?",
+        "answer": "Because the root commits to every leaf: for each block a Merkle tree is computed and saved in the block header, so differing roots prove differing contents without exchanging block data.",
+        "evidence": [
+          { "page": 26, "phrase": "First block is called Genesis block" },
+          { "page": 28, "phrase": "For each block a Merkle tree is computed and saved in block header" }
+        ]
+      },
+      {
+        "id": "elements",
+        "title": "Elements of a blockchain and the transaction flow",
+        "text": "An address uniquely identifies a user (often their public key; users may have several). A transaction transfers an asset between two addresses. A nonce is a number generated and used only once, giving replay protection. A block holds several transactions plus timestamp, nonce, and the previous block hash. A node validates transactions, mines to facilitate consensus, or runs lightweight SPV validation. Flow: create and sign with the private key → flood by gossiping → miners validate → append into a block and propagate (confirmation) → finality after several blocks are created on top.",
+        "prompt": "Walk a transaction from creation to finality in five steps.",
+        "answer": "Create and sign it with the sender's private key; flood it through the network by gossiping; miners validate it; append it to a block and propagate the block (confirmation); finalize it once several blocks are created after that block.",
+        "evidence": [
+          { "page": 31, "phrase": "A number generated and used only once" },
+          { "page": 35, "phrase": "Transaction is flooded into the Blockchain network with a Gossiping protocol" }
+        ]
+      },
+      {
+        "id": "types",
+        "title": "Public, consortium, and private blockchains",
+        "text": "Public: anyone joins without limitation, just download the software (Bitcoin, Ethereum) — trustless. Consortium: institutions grouping for a mutual goal, sharing resources under shared rules, only certified identities participate — called shared permissioned blockchains, where consensus protocols are much simpler as there is no traitor (Stellar, Ripple, Hyperledger, Corda). Private: permissioned, inside an organization among fully trusted entities — chosen over a central database for immutability, undeniable record identity, and cryptographic auditability.",
+        "prompt": "Why can consensus be much simpler in a consortium blockchain?",
+        "answer": "Because only certified identities participate — there is no traitor, so Byzantine-grade voting is unnecessary.",
+        "evidence": [
+          { "page": 41, "phrase": "Everyone can join the network without limitation" },
+          { "page": 44, "phrase": "Inside an organization among fully trusted entities" }
+        ]
+      },
+      {
+        "id": "contracts",
+        "title": "Smart contracts, Dapps, and DAOs",
+        "text": "A smart contract (also Chaincode) automates transactions under shared rules: anyone writes one in the chain's scripting language and uploads it; anyone can read and call it; once created it executes without intermediary intervention (a Solidity example registers names for a 10-wei fee). A Dapp is frontend plus smart contracts — expensive to run because everything runs on every node, so contracts must stay simple and only a small subset of applications fits. A DAO is an organization running on a program stack: rules proposed by the community, accepted by majority, then operational — only parts of it are truly autonomous.",
+        "prompt": "Why must smart contracts be simple?",
+        "answer": "Anything run on the network has to be run on every node, so contracts and logic must be simple, streamlined and efficient — restricting Dapps to a small subset of applications.",
+        "evidence": [
+          { "page": 52, "phrase": "Also known as Chaincode" },
+          { "page": 57, "phrase": "A DAO is an organization that runs on a stack of computer programs" }
+        ]
+      },
+      {
+        "id": "currency",
+        "title": "Coins, tokens, and ICOs",
+        "text": "Money works because things were uncommon and scarce and people collectively agree on value — paper money adds scarcity (hard to reproduce) and the power of an economy. Digital currencies mirror this: scarcity via mining difficulty, reliability via network consensus, tradability via digital signing — a medium of exchange secured by strong cryptography with decentralized control on a DLT chain. A coin belongs to its blockchain; a token represents value in the digital realm (buyable with the chain's coin) — for crowdfunding, service access, voting rights; Ethereum's ERC-20/ERC-223 standardize token functions. An ICO sells a new currency like an IPO sells shares.",
+        "prompt": "Name the three properties digital currencies borrow from money, with their mechanisms.",
+        "answer": "Scarcity (mining difficulty), reliability (network consensus), tradability (digital signing).",
+        "evidence": [
+          { "page": 64, "phrase": "uses strong cryptography to secure financial transactions" },
+          { "page": 71, "phrase": "An ICO is like a crypto version of an IPO (Initial Public Offering)" }
+        ]
+      },
+      {
+        "id": "consensus",
+        "title": "Consensus: the two families",
+        "text": "Consensus is a process of agreement between distrusting nodes on the final state of data; the choice of algorithm is governed by the blockchain type — not all mechanisms suit all chains. Two families: leader-election-based (proof-based, lottery-based) where nodes compete to be leader and the elected leader proposes the final value (as in Paxos) — mostly for public permissionless chains; and BFT-based working on voting rounds with signed messages where enough similar messages means agreement — works well with a limited number of nodes, mostly in consortium chains.",
+        "prompt": "Which consensus family fits which chain type, and why?",
+        "answer": "Leader-election/lottery-based fits public permissionless chains (open membership, Sybil resistance via work/stake); BFT voting fits consortium chains — limited nodes and certified identities make voting practical.",
+        "evidence": [
+          { "page": 76, "phrase": "Consensus is a process of agreement between distrusting nodes on the final state of data" },
+          { "page": 77, "phrase": "Nodes compete to be leader and then the elected leader proposes the final value" }
+        ]
+      },
+      {
+        "id": "pow",
+        "title": "Proof-of-Work in detail",
+        "text": "PoW (Nakamoto consensus) races miners on a cryptographic puzzle H(N ‖ P_hash ‖ Tx…) < Target where N is a nonce and P_hash the previous block's hash — only brute force finds a qualifying nonce, then the block is broadcast. Target updates every two weeks to keep 10-minute blocks; roughly one block per ten minutes, ~144 blocks/day; the reward halves every 210,000 blocks (~4 years) from 50 → 25 → 12.5 → ~6 coins, with ~21 million total by 2140, after which fees sustain miners. Rewards combine new coins and transaction fees; over 51% of resources lets a miner find blocks before everyone else, gaining complete control.",
+        "prompt": "Why does the target value change every two weeks?",
+        "answer": "To adjust difficulty and ensure the 10-minute block generation time is maintained despite changing total mining power.",
+        "evidence": [
+          { "page": 84, "phrase": "The only way to find this nonce is the brute force method" },
+          { "page": 86, "phrase": "Target value is updated every two weeks to adjust difficulty to ensure 10-minute block generation time is maintained" }
+        ]
+      },
+      {
+        "id": "pos",
+        "title": "Proof-of-Stake variants",
+        "text": "PoS demonstrates possession of a stake in the network's coin; the required amount adjusts like PoW difficulty. Holding a majority of the currency would let one forge most blocks — but buying enough is expensive, making attacks economically infeasible, and staking incentives good behaviour (a cheating forger loses the blocked stake and the right to forge). Selection: randomized block selection picks the forger pseudo-randomly with probability roughly proportional to stake (nodes run the same synchronized algorithm), or age-based Proof-of-Coinage using coins × days held (coins blocked 30–90 days, resetting age each mined block, preventing domination by very old holdings). PeerCoin combines coinage with PoW, relieving mining difficulty as coinage is consumed.",
+        "prompt": "How does PoS make a 51%-style attack uneconomic?",
+        "answer": "An attacker would need to hold most of the cryptocurrency — since it is limited, buying enough is expensive — and a forger who cheats loses the blocked stake and forging rights.",
+        "evidence": [
+          { "page": 91, "phrase": "Randomized Block Selection" },
+          { "page": 93, "phrase": "Loses the blocked stake" }
+        ]
+      },
+      {
+        "id": "others",
+        "title": "Other proofs: activity, burn, capacity, space, retrieval, time",
+        "text": "Proof-of-Activity: PoW-mined blocks, then PoS-selected validators sign them. Proof-of-Burn: send coins to an uncontrolled address as an everlasting lottery ticket, then a PoW-style puzzle whose difficulty inversely follows the burned amount. Proof-of-Capacity (BurstCoin, HDD): plot pre-computed hashes to disk, then scan plots for a deadline — bigger capacity finds smaller deadlines. Proof-of-Space proves spent storage; Proof-of-Retrievability (Permacoin) proves a server still stores data, with proofs leaking pieces for reconstruction — repurposing Bitcoin's mining into distributed archival storage. Proof-of-Electronic-Time… Proof-of-Elapsed-Time: each node's SGX-verified timer elects the shortest waiter (Hyperledger Sawtooth) — energy efficient but needs special hardware.",
+        "prompt": "What does Proof-of-Retrievability prove, and what is its side effect?",
+        "answer": "That a server is still storing the data — and the proofs themselves leak pieces of the data, letting a verifier issue challenges and even reconstruct it from the proofs.",
+        "evidence": [
+          { "page": 97, "phrase": "Burning a coin means sending it to a randomly selected address" },
+          { "page": 104, "phrase": "the next leader is elected randomly" }
+        ]
+      },
+      {
+        "id": "bft",
+        "title": "BFT-style consensus: PBFT, Ripple, Stellar",
+        "text": "PBFT in blockchain gives strong guarantees — either all honest nodes adopt a block or none — but does not scale well, so it suits small networks. Ripple's RPCA (a PBFT variant) targets consortium chains as a SWIFT rival with its XRP currency: servers keep a UNL of trusted nodes, exchange candidate transaction sets every few seconds, and apply transactions accepted by 80% of the UNL. Stellar, started by a Ripple cofounder, uses Federated Byzantine Agreement where participants choose their own quorum slices; quorums must share at least one honest node.",
+        "prompt": "How do Ripple's UNL and Stellar's quorum slices differ?",
+        "answer": "Ripple servers share one admin-set Unique Node List with an 80% acceptance threshold; Stellar lets each participant choose its own trusted list (quorum slice), with quorums formed from slices and mandated to share an honest node.",
+        "evidence": [
+          { "page": 103, "phrase": "PBFT does not scale well, useful for small networks" },
+          { "page": 109, "phrase": "Servers maintain a UNL (Unique Node List) which is a list of trusted nodes" }
+        ]
+      }
+    ]
+  },
+  "lectureMap": {
+    "groups": [
+      {
+        "id": "ledgers-to-blockchain",
+        "title": "From ledgers to distributed ledgers",
+        "text": "Chained blocks as an append-only ledger, single/double-entry history, third-party arbitration, its removal via signed copies and majority verification, the triple entry column, and the quoted definition of a blockchain as a cryptographically-secure peer-to-peer ledger.",
+        "evidence": [
+          { "page": 3, "phrase": "Each block consists of two pieces of information" },
+          { "page": 17, "phrase": "append-only, immutable and updateable only via consensus among peers" }
+        ]
+      },
+      {
+        "id": "cryptography-basics",
+        "title": "Cryptography basics and public keys",
+        "text": "Secret, key, function, cipher; the public/private key pair and its confidentiality use case, integrity and digital-signing use cases, then hash functions — one-way, fixed-size, half-bit avalanche, collision hardness.",
+        "evidence": [
+          { "page": 19, "phrase": "Secret: The data we are trying to protect" },
+          { "page": 23, "phrase": "Secure digital signing use case" }
+        ]
+      },
+      {
+        "id": "chain-and-elements",
+        "title": "Chaining blocks, elements, and mining",
+        "text": "How blocks chain (hash into next block, Genesis), Merkle trees and roots, then the generic elements — address, transaction, nonce, block, node — mining as decentralized security via hash puzzles, and the gossip-based transaction flow to finality.",
+        "evidence": [
+          { "page": 33, "phrase": "Miners validate new transactions and record them on the global ledger" },
+          { "page": 34, "phrase": "This proof proves that a miner did spend a lot of time and resources to solve the problem and is rewarded" }
+        ]
+      },
+      {
+        "id": "types-and-trust",
+        "title": "Blockchain types and when to use one",
+        "text": "Bitcoin as the flagship use case, the public/consortium/private spectrum with its participants and consensus implications, the trust axis, private-chain versus central database (immutability, identity, auditability), and the when-to-use guidance.",
+        "evidence": [
+          { "page": 39, "phrase": "Bitcoin and cryptocurrencies are great use cases for blockchain" },
+          { "page": 46, "phrase": "Trust in Blockchains" }
+        ]
+      },
+      {
+        "id": "smart-contracts",
+        "title": "Smart contracts, Dapps, and DAOs",
+        "text": "Chaincode automation, read/call and intermediary-free execution, the Solidity NameRegistry example, Dapps as frontend plus contracts with their every-node execution cost, and DAOs as community-proposed, majority-accepted program stacks.",
+        "evidence": [
+          { "page": 53, "phrase": "Once created they are executed without intervention of intermediaries" },
+          { "page": 56, "phrase": "Anything run on the network has to be run on every node" }
+        ]
+      },
+      {
+        "id": "cryptocurrency",
+        "title": "Money, digital currency, and tokens",
+        "text": "What money is and why it holds value (scarcity, collective agreement), digital currencies' three properties, the digital-currency definition with decentralized control, coins versus tokens with their use cases (crowdfunding, services), ERC standards, ICOs, and the Golem/Meridio/Brave examples.",
+        "evidence": [
+          { "page": 60, "phrase": "They were Uncommon and scarce" },
+          { "page": 62, "phrase": "Scarcity: Mining Difficulty" }
+        ]
+      },
+      {
+        "id": "consensus-mechanisms",
+        "title": "Consensus mechanisms across the spectrum",
+        "text": "Consensus definition and the two families, PoW with its puzzle, schedule, rewards, and 51% risk, PoS and its selection rules, the other proofs (activity, burn, capacity, space, retrievability, elapsed time), and BFT-style PBFT, Ripple's RPCA, and Stellar's federated agreement.",
+        "evidence": [
+          { "page": 81, "phrase": "Miners are rewarded with new coins if and when they discover new blocks by solving PoW" },
+          { "page": 90, "phrase": "buying up enough of it is expensive, making attacks economically infeasible" }
+        ]
+      }
+    ]
+  }
+}

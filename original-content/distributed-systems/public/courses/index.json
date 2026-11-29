@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "courses": [
+    {
+      "id": "distributed-systems",
+      "title": "Distributed Systems",
+      "shortTitle": "DS",
+      "professor": "Hamed Khanmirza",
+      "language": "en",
+      "direction": "ltr",
+      "unitCount": 12,
+      "deckCount": 12,
+      "libraryCount": 0,
+      "examCount": 0
+    }
+  ]
+}

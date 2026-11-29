@@ -1,0 +1,237 @@
+{
+  "schemaVersion": 1,
+  "chapterId": "nosql",
+  "number": 11,
+  "title": "NoSQL & Amazon Dynamo",
+  "examSprint": {
+    "ideas": [
+      {
+        "id": "acid-vs-base",
+        "title": "ACID versus BASE",
+        "text": "RDBMS promises ACID: atomic (all statements or nothing), consistent (invariants hold before and after), isolated (no uncommitted changes visible), durable (committed to disk before commit returns). Large-scale internet stores answer with BASE: basic availability (faults possible, not system-wide), soft-state (copies may be inconsistent), eventually consistent (copies converge later). The slides frame it as forfeiting consistency and isolation for availability and performance.",
+        "distinction": "ACID = all-or-nothing now with isolation; BASE = available now, consistent later.",
+        "examCue": "When a question pairs 'soft-state' with 'eventual convergence', it wants BASE — and the CAP justification for abandoning ACID.",
+        "evidence": [
+          { "page": 4, "phrase": "NoSQL: BASE principles instead of ACID" },
+          { "page": 33, "phrase": "Copies becomes consistent at some later time" }
+        ]
+      },
+      {
+        "id": "replication-vs-sharding",
+        "title": "Replication vs sharding for RDBMS scale-out",
+        "text": "Two classic answers to internet-scale requirements: replication with a master-slave architecture scales read operations but is expensive (hardware, licences, maintenance); sharding divides the database across several machines and scales reads and writes, but the RDBMS cannot execute transactions across shards — the CAP theorem is invoked as the reason.",
+        "distinction": "Replication → read scaling, write cost unchanged; sharding → read+write scaling, cross-shard transactions lost.",
+        "examCue": "If the question says 'transactions across partitions fail', it is sharding — and the named reason on the slide is CAP.",
+        "evidence": [
+          { "page": 11, "phrase": "Master-slave architecture" },
+          { "page": 12, "phrase": "RDBMS Cannot execute transactions across shards" }
+        ]
+      },
+      {
+        "id": "row-vs-column",
+        "title": "Row-based versus column-oriented storage",
+        "text": "A row-based model optimizes reading whole records — fetching a contact, a product — but range queries like 'prices between 1000$ and 10000$' must scan all rows or add complex indexes. The column-oriented model stores and processes data by column instead of row, is optimized for operating on a set of data, and suits OLAP analytical workloads; OLTP transactional work favors indexed lookups and short transactions instead.",
+        "distinction": "Rows → OLTP point reads; columns → OLAP range/aggregate scans. Facebook's rewrite of a 50 GB MySQL workload onto Cassandra cut average writes from ~300 ms to 0.12 ms.",
+        "examCue": "The price-range query example is the classic cue: if the question asks which model avoids reading all rows, answer column-oriented.",
+        "evidence": [
+          { "page": 23, "phrase": "Store and process data by column instead of row" },
+          { "page": 28, "phrase": "It is mostly suited for OLAP applications" }
+        ]
+      },
+      {
+        "id": "versioning-vector-clocks",
+        "title": "Dynamo versioning with vector clocks",
+        "text": "Dynamo propagates updates asynchronously: every modification creates a new immutable version, so multiple versions of an object may exist until replicas converge. Vector clocks of (node, counter) pairs capture causality: if one version's clock dominates, the older can be forgotten; if clocks are concurrent, a conflict exists and requires reconciliation — by the client or application, since Dynamo defers conflict resolution upward.",
+        "distinction": "Causal (comparable clocks) → discard old version; concurrent (incomparable) → conflict, reconcile.",
+        "examCue": "The read context in the worked example — [(Sx,2),(Sy,1),(Sz,1)] — is the tell: two concurrent writes D3/D4 need user reconciliation.",
+        "evidence": [
+          { "page": 48, "phrase": "Use vector clocks for capturing causality, in the form of (node, counter)" },
+          { "page": 54, "phrase": "Divergent versions are then reconciled" }
+        ]
+      },
+      {
+        "id": "hinted-handoff-vs-anti-entropy",
+        "title": "Hinted handoff vs anti-entropy",
+        "text": "For temporary failures Dynamo uses hinted handoff with a sloppy quorum: writes go to the next healthy node in the preference list, which stores them in a separate database with a hint and periodically scans to hand the object back when the owner is alive. For permanent failures it uses anti-entropy: replicas exchange Merkle-tree roots per key range so branches are compared independently without downloading whole trees, transferring only the minimum data needed.",
+        "distinction": "Hinted handoff = temporary downtime, stored-with-a-hint, returned later; anti-entropy = permanent divergence, Merkle-tree diffing.",
+        "examCue": "Match the scenario: node temporarily down → hinted handoff; replicas silently diverged → Merkle trees and root exchange.",
+        "evidence": [
+          { "page": 57, "phrase": "Hinted replicas store objects in separate database" },
+          { "page": 60, "phrase": "Exchange root of Merkle tree to check if the key ranges are up- to-date" }
+        ]
+      }
+    ]
+  },
+  "studySheet": {
+    "topics": [
+      {
+        "id": "rdbms",
+        "title": "Relational databases and ACID",
+        "text": "The dominant technology for storing structured data in web and business applications, with SQL as a rich, easy, well-tooled language from many vendors. Its promise is ACID: atomicity (statements execute wholly or the transaction is aborted without affecting the database), consistency (a consistent state before and after, defined by the consistency model), isolation (transactions cannot see uncommitted changes), durability (changes are written to disk before commit so a power failure cannot lose them).",
+        "prompt": "What does the durability guarantee require before a commit returns?",
+        "answer": "That changes are written to a disk before the database commits the transaction, so committed data cannot be lost through a power failure.",
+        "evidence": [
+          { "page": 6, "phrase": "All included statements in a transaction are either executed or the whole transaction is aborted without affecting the database" },
+          { "page": 7, "phrase": "Changes are written to a disk before a database commits a transaction" }
+        ]
+      },
+      {
+        "id": "scale",
+        "title": "Scaling a relational database",
+        "text": "The internet brought new requirements the RDBMS was not designed for: internet-scale data sizes, high read and write rates, frequent schema changes, and expensive joins. The two offered solutions are replication (master-slave: scales reads, expensive in hardware, product cost, maintenance) and sharding (divide the database across several machines: scales reads and writes, but no transactions across shards).",
+        "prompt": "Which scale-out technique scales writes, and what does it break?",
+        "answer": "Sharding — it scales read and write operations, but the RDBMS cannot execute transactions across shards (CAP theorem).",
+        "evidence": [
+          { "page": 8, "phrase": "Internet has new requirements" },
+          { "page": 11, "phrase": "Scales read operations" }
+        ]
+      },
+      {
+        "id": "nosql",
+        "title": "NoSQL: goals, history, and principles",
+        "text": "NoSQL systems chase throughput and horizontal scale on commodity hardware, dropping complexity they deem unnecessary and accepting weaker reliability as the price of speed. Emphasis goes to easy frequent schema change, fast development, and large data volumes, with schema-less, no-explicit-types storage handled mostly in the application layer. The name was coined by Carlo Strozzi in 1998 (a SQL-less relational database) and revived in 2009 for an event on open-source distributed databases — labelling non-relational, distributed stores that often skip ACID, though in practice they use SQL-like languages.",
+        "prompt": "Give the four design trade-offs NoSQL explicitly accepts.",
+        "answer": "Avoidance of unneeded complexity, high throughput, horizontal scalability and running on commodity hardware, and compromising reliability for better performance.",
+        "evidence": [
+          { "page": 16, "phrase": "Avoidance of unneeded complexity" },
+          { "page": 18, "phrase": "This word was first used in 1998 by Carlo Strozzi" }
+        ]
+      },
+      {
+        "id": "models",
+        "title": "The four NoSQL data models",
+        "text": "Key-value: collections of pairs, ordered key-value doing key-range processing like a big distributed hash table (Redis, Dynamo, Riak). Column-oriented: values carry multiple attributes, stored and processed by column (BigTable, HBase, Cassandra). Document: complex documents in XML/YAML/JSON/BSON with flexible schema (CouchDB, MongoDB) — ideal for blogs and video platforms where only affected documents change. Graph: nodes, edges and properties (Neo4j), some with ACID.",
+        "prompt": "Which model fits range queries over attributes like price spans, and why?",
+        "answer": "Column-oriented — it operates on a set of data by column, where a row-based model would have to read all rows (or maintain complex indexes).",
+        "evidence": [
+          { "page": 22, "phrase": "Like a big distributed hash table" },
+          { "page": 29, "phrase": "Flexible schema using XML, YAML, JSON, and BSON" }
+        ]
+      },
+      {
+        "id": "dynamo",
+        "title": "Amazon Dynamo: design and architecture",
+        "text": "A distributed, scalable, highly available key/value storage system for services needing only primary-key access — best-seller lists, shopping carts, preferences, sessions, catalogues — where a relational database would limit scale and availability. It offers a simple primary-key interface with true scalability (a cart service processed tens of millions of requests a day). It is always writable (sacrificing strong consistency), trusts its nodes, has no hierarchical namespace, answers in a few hundred ms for 99.9% of operations via a zero-hop DHT, and its design considerations cover conflict resolution (left to the application), incremental scalability, symmetry, decentralization, and heterogeneity.",
+        "prompt": "Why is Dynamo 'always writable' and who resolves conflicts?",
+        "answer": "It sacrifices strong consistency for availability; conflict resolution — when and how — is mostly given over to the application, which has the knowledge to resolve them.",
+        "evidence": [
+          { "page": 36, "phrase": "A Distributed, scalable, highly available key/value storage system" },
+          { "page": 39, "phrase": "Design considerations" }
+        ]
+      },
+      {
+        "id": "partition",
+        "title": "Partitioning and replication in Dynamo",
+        "text": "When data exceeds one machine, sharding applies, and consistent hashing is one form of automatic sharding — but node and data identifiers may not be balanced and popular keys create hot spots, so each physical node picks multiple random identifiers (log N virtual servers for homogeneous, c·logN for heterogeneous nodes). The coordinator stores data on itself plus the N−1 clockwise successor physical nodes, skipping duplicates; that list is the preference list, built to spread each key's storage across multiple data centers.",
+        "prompt": "How do virtual nodes fix the hot-spot and imbalance problems?",
+        "answer": "Each physical node claims many random identifiers, so keys spread evenly around the ring — homogeneous nodes run log N virtual servers, heterogeneous c·logN scaled by capacity.",
+        "evidence": [
+          { "page": 41, "phrase": "Consistent hashing is one form of automatic sharding" },
+          { "page": 45, "phrase": "Each physical node picks multiple random identifiers" }
+        ]
+      },
+      {
+        "id": "versioning",
+        "title": "Data versioning and reconciliation",
+        "text": "Updates propagate asynchronously and each modification produces a new immutable version; several versions may coexist while replicas converge. Branching arises from node/data-center failures, network partitions, or many concurrent writes — measured in production at 99.94% one version, rarer for two, three, four. The get/put API returns conflicting versions with a context that encodes the version metadata; the worked example shows D3/D4 concurrent under vector clocks [(Sx,2),(Sy,1),(Sz,1)] requiring reconciliation by the user in Sx.",
+        "prompt": "What does the read context carry, and what happens when versions are causally unrelated?",
+        "answer": "It encodes system meta-data such as the version number; all causally unrelated versions are returned to the client, divergent versions are reconciled, and the reconciled version is written back.",
+        "evidence": [
+          { "page": 47, "phrase": "Each update/modification of an item results in a new and immutable version of the data" },
+          { "page": 51, "phrase": "Context encodes system meta-data, e.g. version number" }
+        ]
+      },
+      {
+        "id": "quorum",
+        "title": "Quorums: N, R, and W",
+        "text": "Dynamo uses a quorum-like mechanism. put: the coordinator generates a new vector clock, writes locally, sends to the N highest-ranked preference-list nodes, and waits for W responses — W=1 means high write availability but low durability. get: the coordinator asks the top N and waits for R responses — R=1 gives a high-performance read engine. The standing rule from quorum systems is R + W > N, so reads and writes overlap. The general inequalities: read + write quorums must intersect (Nᵣ + Nᵥ > N) to prevent read-write conflicts, and Nᵥ > N/2 prevents write-write conflicts.",
+        "prompt": "State Dynamo's quorum rule and what W=1 / R=1 trade away.",
+        "answer": "R + W > N; W=1 buys high write availability at low durability, R=1 buys read performance — both shrink the safety margin of the overlap.",
+        "evidence": [
+          { "page": 53, "phrase": "Wait for response from W nodes" },
+          { "page": 54, "phrase": "in quorum systems R + W > N" }
+        ]
+      },
+      {
+        "id": "failures",
+        "title": "Handling failures: handoff and anti-entropy",
+        "text": "Data-center failures (outage, cooling, network, disaster) are countered by constructing each key's preference list across multiple data centers. For temporary outages, hinted handoff replicates the object to the next node with a hint, in a separate database, scanned periodically for hand-back. Sloppy quorums run all reads and writes on the first N healthy preference-list nodes — not necessarily the first N on the ring. For permanent divergence, an anti-entropy protocol exchanges Merkle trees: leaves hash individual keys, parents hash their children, so branches are checked independently without downloading the whole tree.",
+        "prompt": "Why can each Merkle branch be checked independently?",
+        "answer": "Because leaf nodes hash individual key values and each parent node higher in the tree is the hash of its children — a mismatched branch alone locates the divergence.",
+        "evidence": [
+          { "page": 55, "phrase": "What if data center failures happen?" },
+          { "page": 56, "phrase": "All read and write operations are performed on the first N healthy nodes from the preference list" }
+        ]
+      },
+      {
+        "id": "membership",
+        "title": "Membership management and the big picture",
+        "text": "Membership can be administered explicitly — an administrator adds and removes nodes, and respective keys transfer from/to the previous coordinators — or spread by gossiping (a push-based model) giving an eventually consistent view of who is in the ring. The closing note frames Dynamo's lesson: peer-to-peer techniques were the key enabler, decentralized techniques combined into a single highly-available system.",
+        "prompt": "What are the two membership mechanisms, and what view does gossiping give?",
+        "answer": "Explicit administrator adds/removes with key transfer, and gossiping via a push-based model — gossip yields an eventually consistent view of membership.",
+        "evidence": [
+          { "page": 61, "phrase": "Gossiping to propagate membership changes" },
+          { "page": 62, "phrase": "Peer-to-peer techniques have been the key enablers for building Dynamo" }
+        ]
+      }
+    ]
+  },
+  "lectureMap": {
+    "groups": [
+      {
+        "id": "database-history-acid",
+        "title": "Databases, history, and ACID",
+        "text": "The definition of a database and DBMS, the navigational → relational → object → NoSQL/NewSQL timeline, RDBMS dominance with SQL, and the four ACID properties with their exact statements.",
+        "evidence": [
+          { "page": 2, "phrase": "An organized collection of data" },
+          { "page": 7, "phrase": "Changes are written to a disk before a database commits a transaction" }
+        ]
+      },
+      {
+        "id": "scaling-requirements",
+        "title": "Internet requirements and the scale-out answers",
+        "text": "What the internet demands that the RDBMS was not built for — size, rates, schema churn, expensive joins — and the two fixes on the table: replication for reads, sharding for both directions with its cross-shard transaction limit.",
+        "evidence": [
+          { "page": 8, "phrase": "Internet has new requirements" },
+          { "page": 12, "phrase": "Divide data base across several machines" }
+        ]
+      },
+      {
+        "id": "nosql-models-base",
+        "title": "NoSQL goals, models, and BASE",
+        "text": "NoSQL's accepted trade-offs and schema-less stance, its naming history, the four data models with their flagship products and the row/column workload comparison, then large-scale reliability via BASE and its CAP justification.",
+        "evidence": [
+          { "page": 17, "phrase": "Schema-less" },
+          { "page": 32, "phrase": "Right data vs. Fast Data" }
+        ]
+      },
+      {
+        "id": "dynamo-architecture",
+        "title": "Dynamo: motivation, suitability, design",
+        "text": "Amazon's key-value store for primary-key-only services with its scale numbers, why those workloads suit it (always writable, trusted nodes, fast responses), and the five design considerations ending in heterogeneity.",
+        "evidence": [
+          { "page": 35, "phrase": "Highly Available Key-value Store" },
+          { "page": 40, "phrase": "Dynamo API" }
+        ]
+      },
+      {
+        "id": "dynamo-internals",
+        "title": "Partitioning, replication, versioning, operations",
+        "text": "Consistent hashing with imbalance and hot spots, virtual nodes, coordinator-based replication with preference lists, immutable versioning with vector-clock branching, and the get/put quorum operations.",
+        "evidence": [
+          { "page": 42, "phrase": "Node identifiers may not be balanced" },
+          { "page": 46, "phrase": "List of nodes having a piece of data called preference list" }
+        ]
+      },
+      {
+        "id": "dynamo-failures-membership",
+        "title": "Failures, Merkle trees, and membership",
+        "text": "Data-center-aware preference lists, sloppy quorums and hinted handoff for temporary failures, anti-entropy with Merkle trees for permanent ones, administrator-plus-gossip membership, and the closing peer-to-peer takeaway.",
+        "evidence": [
+          { "page": 59, "phrase": "Parent nodes higher in the tree are hashes of their children" },
+          { "page": 61, "phrase": "Eventually consistent view" }
+        ]
+      }
+    ]
+  }
+}

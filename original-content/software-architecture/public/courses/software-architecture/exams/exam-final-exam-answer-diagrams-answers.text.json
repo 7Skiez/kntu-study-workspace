@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "assetKey": "exam-final-exam-answer-diagrams-answers",
+  "pages": [
+    {
+      "page": 1,
+      "text": "DB VideoDAO Priority Arbiter State Synchronizer Streaming Server Registry Arbiter Communicator Streaming Server Communicator Streaming Server Client Communicator Model Controller View Communication Framework Presentation Layer Business Layer Persistence Layer"
+    },
+    {
+      "page": 2,
+      "text": "DB Streaming Server A Streaming Server Registry Client 1 Priority Arbiter Client 2 State Synchronizer Client 3 Streaming Server B Streaming Server C"
+    },
+    {
+      "page": 3,
+      "text": "Evaluation Engine Query Executor Interface Query Executor Query Query DAO Interface Query DAO Remote Executor Interface Remote Executor Evaluation Result Analyzer Interface Analyzer Analyzer DAO Interface Analyzed Result Analyzed Result DAO DB Parsed Result Result Parser Interface Result Parser Result Presenter Interface Result Presenter Remote Presenter Interface Remote Presenter Communication Framework"
+    }
+  ]
+}

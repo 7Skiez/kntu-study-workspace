@@ -1,0 +1,246 @@
+{
+  "schemaVersion": 1,
+  "chapterId": "fault-tolerance",
+  "number": 8,
+  "title": "Fault Tolerance I",
+  "examSprint": {
+    "ideas": [
+      {
+        "id": "reliability-vs-availability",
+        "title": "Reliability vs availability",
+        "text": "Reliability is defined over a time interval: a system that drops for 1 ms every hour is available 99.999% of the time yet is not reliable, while a system shut down two weeks a year is reliable during its uptime but only 96% available. Availability instead is an instant-in-time property — most likely working at a given moment.",
+        "distinction": "Reliability = interval without interruption; availability = probability of working at an instant.",
+        "examCue": "Give the 1 ms/hour example: the question will ask which metric fails — answer reliability, not availability.",
+        "evidence": [
+          { "page": 2, "phrase": "A highly-reliable system is one that will most likely continue to work without interruption during a relatively long period of time" },
+          { "page": 3, "phrase": "Reliability is defined in terms of a time interval instead of an instant in time" }
+        ]
+      },
+      {
+        "id": "failure-error-fault",
+        "title": "Fault, error, failure — in that causal order",
+        "text": "A fault is the cause (an uninitialized pointer, a sloppy programmer), an error is a part of a component's state that can lead to failure (a programming bug, an erroneous packet), and a failure is when the component no longer lives up to its specifications (crashed program). Fault tolerance works at the cause end: control the fault so the error never becomes an externally visible failure.",
+        "distinction": "Fault causes error; error can cause failure. The examples slide maps them: sloppy programmer → programming bug → crashed program.",
+        "examCue": "Table questions ask for the triple in order — cause, state part, deviation from specification — and which one redundancy masks.",
+        "evidence": [
+          { "page": 4, "phrase": "A system is said to fail when it cannot meet its promises" },
+          { "page": 5, "phrase": "A component is not living up to its specifications" }
+        ]
+      },
+      {
+        "id": "k-fault-tolerance",
+        "title": "k+1 versus 2k+1 replicas",
+        "text": "A system is k-fault-tolerant if it survives faults in k components and still meets its specifications. Masking crash or omission faults needs only k+1 components — a spare simply takes over. Masking arbitrary (Byzantine) faults needs 2k+1 components, because k faulty nodes must be outvoted by the remaining honest majority.",
+        "distinction": "Crash/omission: k+1 components. Arbitrary: 2k+1 components.",
+        "examCue": "The classic exam line is '2k+1 components is needed (Why?)' — the why is outvoting liars, not redundancy per se.",
+        "evidence": [
+          { "page": 23, "phrase": "If faults are crash or omission, then k+1 components is enough" },
+          { "page": 23, "phrase": "If faults are arbitrary, 2k+1 components is needed" }
+        ]
+      },
+      {
+        "id": "commit-safety-liveness",
+        "title": "2PC blocks, 3PC trades safety for liveness",
+        "text": "Two-phase commit is safe but not live: once a participant is READY and waiting for the coordinator's decision it cannot decide alone, so any failure blocks the group — the protocol must log state to disk and wait for recovery. Three-phase commit avoids that blocking under fail-stop crashes by adding a pre-commit phase, but under a network partition it lets replicas commit inconsistently — it trades safety for liveness.",
+        "distinction": "2PC = safe but blocking (not live); 3PC = live but unsafe under partition.",
+        "examCue": "If a question says 'no blocking, but inconsistent state after partition', it is 3PC; 'safe but waits forever', it is 2PC.",
+        "evidence": [
+          { "page": 40, "phrase": "2PC is blocking commit protocol" },
+          { "page": 48, "phrase": "3PC trades safety for liveness" }
+        ]
+      },
+      {
+        "id": "flp-vs-practice",
+        "title": "FLP in theory, progress in practice",
+        "text": "FLP states you cannot guarantee both safety and progress in an asynchronous system when even one process faults at an inconvenient moment — and says nothing about how close practice gets. Practical algorithms regain progress by narrowing assumptions: flooding consensus works with detectable fail-stop failures, Paxos takes majorities and numbered proposals (its liveness race is broken with randomness), and Raft is deliberately understandable with a single leader per term.",
+        "distinction": "FLP is an impossibility bound under full asynchrony; every practical consensus algorithm buys liveness with extra assumptions.",
+        "examCue": "FLP questions ask what it does NOT say: it does not forbid practical consensus, only guaranteed termination in every execution.",
+        "evidence": [
+          { "page": 50, "phrase": "Impossibility of distributed consensus with one faulty process" },
+          { "page": 87, "phrase": "they might step on each other toes all the time" }
+        ]
+      }
+    ]
+  },
+  "studySheet": {
+    "topics": [
+      {
+        "id": "dependability",
+        "title": "Dependability and its attributes",
+        "text": "Being fault tolerant is strongly related to being dependable. The slides break dependability into availability, reliability, maintainability (how easily a failed system can be repaired) and safety. A dependable system is one that temporarily failing to operate correctly causes nothing catastrophic, and a highly reliable one keeps working without interruption over a long period.",
+        "prompt": "How do the slides define a highly reliable system?",
+        "answer": "One that will most likely continue to work without interruption during a relatively long period of time.",
+        "evidence": [
+          { "page": 2, "phrase": "How easy a failed system can be repaired" },
+          { "page": 2, "phrase": "If a system temporarily fails to operate correctly, nothing catastrophic happens" }
+        ]
+      },
+      {
+        "id": "failures",
+        "title": "Faults, errors, failures, and fault types",
+        "text": "A system fails when it cannot meet its promises; an error is a part of a component's state that may lead to failure; the cause of an error is a fault. Fault types: transient (lose a packet, resend works), intermittent (randomly repeating, hard to diagnose), permanent (burnt-out chips, software bugs). Partial failures — one component failing while the rest runs — are specific to distributed systems and drive the goal of automatic recovery.",
+        "prompt": "Which fault type disappears when the operation is simply repeated?",
+        "answer": "A transient fault — for example a lost packet that arrives fine on resending.",
+        "evidence": [
+          { "page": 4, "phrase": "The cause of an error is called a fault" },
+          { "page": 9, "phrase": "A partial failure may happen when a component in a distributed system fails" }
+        ]
+      },
+      {
+        "id": "failure-models",
+        "title": "Failure models from crash to Byzantine",
+        "text": "Crash: the server halts prematurely after working correctly (first solution: reboot). Omission: fails to respond — receive- or send-omission. Timing: the response lies outside the specified real-time interval (overload → performance failure). Response: wrong reply, split into value and state-transition failures. Arbitrary (Byzantine): arbitrary responses at arbitrary times — the most serious. Whether P can conclude Q halted depends on synchrony: fail-stop is reliably detectable, fail-noisy eventually detectable, fail-silent conflates crash with omission, fail-safe failures are harmless, fail-arbitrary can do anything.",
+        "prompt": "What distinguishes a timing failure from a response failure?",
+        "answer": "Timing = the response falls outside the specified real-time interval; response = the reply itself is incorrect (wrong value or unexpected state transition).",
+        "evidence": [
+          { "page": 10, "phrase": "Server prematurely halts, but was working correctly until it stopped" },
+          { "page": 14, "phrase": "Crash failures that can be reliably detected" }
+        ]
+      },
+      {
+        "id": "redundancy",
+        "title": "Redundancy: the key masking technique",
+        "text": "The key technique for masking faults is redundancy. Information redundancy adds extra bits to recover garbled data (checksums, codes); hardware redundancy adds equipment (the Triple Modular Redundancy example triplicates each device with a voter that takes the majority of three inputs); time redundancy repeats an action if needed; software redundancy adds extra processes. How much is enough depends on the fault model: k+1 for crash/omission, 2k+1 for arbitrary faults.",
+        "prompt": "In the TMR sample, when is the final output wrong?",
+        "answer": "Only when all three voter inputs disagree pattern-wise — if 2 or 3 inputs are the same the output equals that input, so one faulty device is tolerated.",
+        "evidence": [
+          { "page": 16, "phrase": "The key technique for masking faults is to use redundancy" },
+          { "page": 17, "phrase": "Triple Modular Redundancy Sample" }
+        ]
+      },
+      {
+        "id": "process-groups",
+        "title": "Process groups and membership",
+        "text": "Process fault tolerance organizes several identical processes into a group that all receive the same messages, so a few failing does not halt the system; processes can join, leave, and belong to several groups at once. Flat groups are symmetrical with no single point of failure but need votes (delay and overhead); hierarchical groups decide simply through a coordinator that is a single point of failure. Membership can be managed by a central server (easy, single point of failure) or distributed over a multicast group where departures are announced and failures must be detected.",
+        "prompt": "What is the trade-off between flat and hierarchical process groups?",
+        "answer": "Flat: symmetrical, no single point of failure, but decisions need voting with delay and overhead; hierarchical: simple decisions via a coordinator, but asymmetric and a single point of failure.",
+        "evidence": [
+          { "page": 18, "phrase": "Organize several identical processes into a group" },
+          { "page": 19, "phrase": "An important distinction between groups is their internal structure" }
+        ]
+      },
+      {
+        "id": "consensus",
+        "title": "The consensus problem",
+        "text": "The consensus problem: every non-faulty member of a fault-tolerant group must end up running an identical command sequence — the members first agree on one command order, then run it. Flooding consensus (assuming fail-stop failures) runs in rounds: processes broadcast their merged, sorted lists and then broadcast their decision; even a single surviving process can drive the next round. Algorithm properties used throughout: liveness (always reaches a steady state) and safety (never violates initial assumptions).",
+        "prompt": "What do the flooding rounds guarantee about the decision?",
+        "answer": "All processes merge all received lists, run the same sorting, and broadcast the decision — so every process selects the same command.",
+        "evidence": [
+          { "page": 25, "phrase": "In a fault-tolerant process group, all non-faulty processes execute the same commands, in the same order" },
+          { "page": 26, "phrase": "Assumes Fail-Stop failures" }
+        ]
+      },
+      {
+        "id": "commit",
+        "title": "Distributed commit: 1PC, 2PC, 3PC",
+        "text": "Distributed commit requires that a set of operations is performed by all group members or none at all, in the same order. One-phase commit has no way to report execution failures back. Two-phase commit adds a prepare (voting) phase where participants reply VOTE-COMMIT or VOTE-ABORT, then a commit phase: the coordinator sends GLOBAL-COMMIT only if all agreed, otherwise GLOBAL-ABORT. Blocking states use timeouts, and coordinator and participants log state to disk for recovery. Three-phase commit inserts a pre-commit phase to avoid blocking under fail-stop.",
+        "prompt": "When does the 2PC coordinator send GLOBAL-ABORT?",
+        "answer": "When even one participant has not agreed — the decision phase aborts globally if any vote is not VOTE-COMMIT.",
+        "evidence": [
+          { "page": 31, "phrase": "A set of operations should be performed by all group members or none at all" },
+          { "page": 35, "phrase": "Sends GLOBAL-COMMIT: if all participants agree" }
+        ]
+      },
+      {
+        "id": "flp",
+        "title": "FLP impossibility and the algorithm properties",
+        "text": "The Fischer-Lynch-Paterson result (JACM 1985) is the impossibility of distributed consensus with one faulty process: you cannot guarantee both safety and progress when there is even a single fault at an inopportune moment. Liveness — in all conditions the algorithm reaches a steady state — is exactly what FLP denies under full asynchrony; safety — with any input the algorithm never violates its initial assumptions — remains achievable. FLP does not say how close to the ideal practice can get.",
+        "prompt": "State what FLP says and what it does not say.",
+        "answer": "It says you cannot guarantee both safety and progress with even one fault at an inopportune moment; it does not say how close practical algorithms can get to the ideal.",
+        "evidence": [
+          { "page": 50, "phrase": "Impossibility of distributed consensus with one faulty process" },
+          { "page": 30, "phrase": "In all conditions algorithms reaches a steady state" }
+        ]
+      },
+      {
+        "id": "paxos",
+        "title": "Paxos: majority votes and numbered proposals",
+        "text": "Paxos answers 2PC's problems — do not rely on all participants, use majority votes; do not rely on one coordinator, add more coordinators. Each server has a proposer (handles client requests), acceptor (accepts or rejects proposals) and learner (learns the chosen operation). Proposals carry unique (proposerID, N) numbers — Lamport logical clocks — and the highest-numbered proposal wins the majority. Phases: prepare, promise, accept, accepted; a value chosen by a majority must be proposed again by any later proposer until completed.",
+        "prompt": "When is a Paxos proposal said to be chosen?",
+        "answer": "When a majority of acceptors accept the same proposal.",
+        "evidence": [
+          { "page": 58, "phrase": "If majority of acceptors accept the same proposal, it is said to be chosen" },
+          { "page": 62, "phrase": "A proposer, P selects a proposal number" }
+        ]
+      },
+      {
+        "id": "raft",
+        "title": "Raft: leader, terms, and the replicated log",
+        "text": "Raft was designed for understandability. A replicated state machine works because all replicas agree on the order of events in a shared log. Each server is a leader, follower, or candidate; time is divided into terms, each with at most one leader. The leader appends client commands, issues AppendEntry RPCs in parallel, and commits an entry once a majority acknowledge it — committing an entry commits all previous ones. Log entries are {index, term, command}, stored on stable storage, and committed strictly sequentially with no gaps; a new leader overwrites conflicting follower entries via nextIndex.",
+        "prompt": "What makes a Raft entry durable and executed?",
+        "answer": "It is stored on stable storage on a majority of servers — then it is durable and stable and will eventually be executed by the state machines.",
+        "evidence": [
+          { "page": 96, "phrase": "Time is divided into Terms" },
+          { "page": 99, "phrase": "Leader commits (updates the state machine) if majority acknowledged" }
+        ]
+      }
+    ]
+  },
+  "lectureMap": {
+    "groups": [
+      {
+        "id": "dependability-concepts",
+        "title": "Dependability, failures, and fault types",
+        "text": "The opening pages link fault tolerance to dependability, contrast reliability intervals with availability instants, define the fault → error → failure chain with its table, and classify transient, intermittent, and permanent faults plus distributed partial failures.",
+        "evidence": [
+          { "page": 2, "phrase": "Being fault tolerant is strongly related to what is called a dependable system" },
+          { "page": 7, "phrase": "A system can provide its services even in the presence of faults" }
+        ]
+      },
+      {
+        "id": "failure-models-halting",
+        "title": "Failure models and halting failures",
+        "text": "Crash, omission, timing, response, and arbitrary (Byzantine) failure models with their value/state-transition variants, then the halting failures — fail-stop, fail-noisy, fail-silent, fail-safe, fail-arbitrary — and how the answer depends on synchrony of the system.",
+        "evidence": [
+          { "page": 11, "phrase": "When the response lies outside a specified real-time interval" },
+          { "page": 15, "phrase": "Q may fail in any possible way" }
+        ]
+      },
+      {
+        "id": "process-redundancy",
+        "title": "Redundancy, process groups, and replication protocols",
+        "text": "Redundancy in four kinds with the TMR voter sample, process fault tolerance via identical process groups, flat versus hierarchical group structure and membership management, then the replication protocols (primary-based and replicated-write) and the k+1 / 2k+1 sufficiency rules.",
+        "evidence": [
+          { "page": 19, "phrase": "An important distinction between groups is their internal structure" },
+          { "page": 21, "phrase": "Primary-based protocols" }
+        ]
+      },
+      {
+        "id": "consensus-problem",
+        "title": "The consensus problem and flooding consensus",
+        "text": "Consensus (agreement) as the group-ordering problem, flooding consensus in rounds under fail-stop assumptions, and the walkthrough where one surviving process's broadcast decides the next round.",
+        "evidence": [
+          { "page": 24, "phrase": "Consensus Problems" },
+          { "page": 28, "phrase": "This model works for fail-stop failures even with only one working process" }
+        ]
+      },
+      {
+        "id": "distributed-commit",
+        "title": "Distributed commit: 1PC → 2PC → 3PC",
+        "text": "The commit problem with its asynchronous-system assumptions, one- and two-phase commit with the coordinator/participant state machines and three blocking scenarios, then three-phase commit's pre-commit phase, its blocking cases, and the partition counterexample.",
+        "evidence": [
+          { "page": 41, "phrase": "Avoids blocking processes in the presence of fail-stop crashes" },
+          { "page": 42, "phrase": "operation VOTE-REQUEST" }
+        ]
+      },
+      {
+        "id": "paxos-walkthrough",
+        "title": "FLP and the Paxos algorithm",
+        "text": "FLP impossibility, Paxos's motivation (majority votes, more coordinators), history and deployments, assumptions, proposer/acceptor/learner roles, the prepare/promise/accept/accepted phases with worked faulty scenarios, its safety and liveness properties, and why it is hard to implement.",
+        "evidence": [
+          { "page": 52, "phrase": "Solving 2PC Problems" },
+          { "page": 56, "phrase": "Paxos works correctly when less than N/2 nodes fail" }
+        ]
+      },
+      {
+        "id": "raft-walkthrough",
+        "title": "Raft: understanding replicated state machines",
+        "text": "Why Raft was designed for understandability, the replicated state machine over a shared log, leader election with terms and heartbeats, log replication with majority commit, and handling leader crashes with nextIndex repair of follower logs.",
+        "evidence": [
+          { "page": 90, "phrase": "Designing for Understandability: The Raft Consensus Algorithm" },
+          { "page": 95, "phrase": "Leader transmits heartbeats" }
+        ]
+      }
+    ]
+  }
+}

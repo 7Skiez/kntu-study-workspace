@@ -1,0 +1,274 @@
+{
+  "schemaVersion": 1,
+  "id": "distributed-systems",
+  "title": "Distributed Systems",
+  "shortTitle": "DS",
+  "description": "Twelve lecture decks with a page-verified study guide for each unit.",
+  "professor": "Hamed Khanmirza",
+  "language": "en",
+  "direction": "ltr",
+  "attribution": "Study guide derived from Professor Khanmirza's lecture slides.",
+  "publicationPermission": "pending",
+  "professorPage": "https://wp.kntu.ac.ir/h.khanmirza/",
+  "handbookOrigin": "https://distributed-systems-1.vercel.app/",
+  "textbooks": [
+    "Tanenbaum & van Steen, Distributed Systems, 4th edition",
+    "Coulouris, Dollimore, Kindberg & Blair, Distributed Systems: Concepts and Design, 5th edition"
+  ],
+  "units": [
+    {
+      "id": "intro",
+      "number": 1,
+      "title": "intro",
+      "summary": "",
+      "language": "en",
+      "direction": "ltr",
+      "deck": {
+        "id": "intro",
+        "kind": "deck",
+        "title": "intro",
+        "file": "slides/intro.pdf",
+        "sourceName": "intro.pdf",
+        "sourcePath": "public/slides/intro.pdf",
+        "sourceSha256": "4ec58b3d4e54bb9583e0c3e0b3dc2105f142d8f24f0c5445c82289c2c2658256",
+        "sha256": "4ec58b3d4e54bb9583e0c3e0b3dc2105f142d8f24f0c5445c82289c2c2658256",
+        "bytes": 1396158,
+        "pages": 72,
+        "searchIndex": null
+      }
+    },
+    {
+      "id": "architecture",
+      "number": 2,
+      "title": "architecture",
+      "summary": "",
+      "language": "en",
+      "direction": "ltr",
+      "deck": {
+        "id": "architecture",
+        "kind": "deck",
+        "title": "architecture",
+        "file": "slides/architecture.pdf",
+        "sourceName": "architecture.pdf",
+        "sourcePath": "public/slides/architecture.pdf",
+        "sourceSha256": "7bfb6fb00c94aab4755899bacbb86b7ab5dd8ebc84736127b8ce9626627756f7",
+        "sha256": "7bfb6fb00c94aab4755899bacbb86b7ab5dd8ebc84736127b8ce9626627756f7",
+        "bytes": 942384,
+        "pages": 49,
+        "searchIndex": null
+      }
+    },
+    {
+      "id": "virtualization",
+      "number": 3,
+      "title": "virtualization",
+      "summary": "",
+      "language": "en",
+      "direction": "ltr",
+      "deck": {
+        "id": "virtualization",
+        "kind": "deck",
+        "title": "virtualization",
+        "file": "slides/virtualization.pdf",
+        "sourceName": "virtualization.pdf",
+        "sourcePath": "public/slides/virtualization.pdf",
+        "sourceSha256": "13141a824f5436fc2b08ba8529dc2f4b51ddb8fc547a596c3d036ee4b36263e8",
+        "sha256": "13141a824f5436fc2b08ba8529dc2f4b51ddb8fc547a596c3d036ee4b36263e8",
+        "bytes": 747140,
+        "pages": 44,
+        "searchIndex": null
+      }
+    },
+    {
+      "id": "communication",
+      "number": 4,
+      "title": "communication",
+      "summary": "",
+      "language": "en",
+      "direction": "ltr",
+      "deck": {
+        "id": "communication",
+        "kind": "deck",
+        "title": "communication",
+        "file": "slides/communication.pdf",
+        "sourceName": "communication.pdf",
+        "sourcePath": "public/slides/communication.pdf",
+        "sourceSha256": "4d3e17e50085b0a1a9ed2afe69dc0fd0b1f2d37bf4f60b49a9e86066be27ad21",
+        "sha256": "4d3e17e50085b0a1a9ed2afe69dc0fd0b1f2d37bf4f60b49a9e86066be27ad21",
+        "bytes": 1232366,
+        "pages": 97,
+        "searchIndex": null
+      }
+    },
+    {
+      "id": "coordination",
+      "number": 5,
+      "title": "coordination",
+      "summary": "",
+      "language": "en",
+      "direction": "ltr",
+      "deck": {
+        "id": "coordination",
+        "kind": "deck",
+        "title": "coordination",
+        "file": "slides/coordination.pdf",
+        "sourceName": "coordination.pdf",
+        "sourcePath": "public/slides/coordination.pdf",
+        "sourceSha256": "07f2887a90298c8998970ef4a74b118d359944c618915ee99e24a148b436f84a",
+        "sha256": "07f2887a90298c8998970ef4a74b118d359944c618915ee99e24a148b436f84a",
+        "bytes": 1463155,
+        "pages": 133,
+        "searchIndex": null
+      }
+    },
+    {
+      "id": "naming",
+      "number": 6,
+      "title": "naming",
+      "summary": "",
+      "language": "en",
+      "direction": "ltr",
+      "deck": {
+        "id": "naming",
+        "kind": "deck",
+        "title": "naming",
+        "file": "slides/naming.pdf",
+        "sourceName": "naming.pdf",
+        "sourcePath": "public/slides/naming.pdf",
+        "sourceSha256": "3b8c8518f8e34b667b36f346291afbe12d824b9f52a37cc5d2552c5b466c05c8",
+        "sha256": "3b8c8518f8e34b667b36f346291afbe12d824b9f52a37cc5d2552c5b466c05c8",
+        "bytes": 1354117,
+        "pages": 98,
+        "searchIndex": null
+      }
+    },
+    {
+      "id": "consistency",
+      "number": 7,
+      "title": "consistency",
+      "summary": "",
+      "language": "en",
+      "direction": "ltr",
+      "deck": {
+        "id": "consistency",
+        "kind": "deck",
+        "title": "consistency",
+        "file": "slides/consistency.pdf",
+        "sourceName": "consistency.pdf",
+        "sourcePath": "public/slides/consistency.pdf",
+        "sourceSha256": "5379b91f381835f8c6c60bfb9752855048a5cbf653cff1ed7e6e15576f11001b",
+        "sha256": "5379b91f381835f8c6c60bfb9752855048a5cbf653cff1ed7e6e15576f11001b",
+        "bytes": 667581,
+        "pages": 80,
+        "searchIndex": null
+      }
+    },
+    {
+      "id": "fault-tolerance",
+      "number": 8,
+      "title": "fault-tolerance",
+      "summary": "",
+      "language": "en",
+      "direction": "ltr",
+      "deck": {
+        "id": "fault-tolerance",
+        "kind": "deck",
+        "title": "fault-tolerance",
+        "file": "slides/fault-tolerance.pdf",
+        "sourceName": "fault-tolerance.pdf",
+        "sourcePath": "public/slides/fault-tolerance.pdf",
+        "sourceSha256": "d33df4bc953e81c42896aa5c3dddd108c77583548b59ed101f63148ad67ae8ae",
+        "sha256": "d33df4bc953e81c42896aa5c3dddd108c77583548b59ed101f63148ad67ae8ae",
+        "bytes": 1155491,
+        "pages": 107,
+        "searchIndex": null
+      }
+    },
+    {
+      "id": "byzantine",
+      "number": 9,
+      "title": "byzantine",
+      "summary": "",
+      "language": "en",
+      "direction": "ltr",
+      "deck": {
+        "id": "byzantine",
+        "kind": "deck",
+        "title": "byzantine",
+        "file": "slides/byzantine.pdf",
+        "sourceName": "byzantine.pdf",
+        "sourcePath": "public/slides/byzantine.pdf",
+        "sourceSha256": "1fd6136b1b0fc1383ff1ca71551b7318dfbc0ec4f28318d545901c3dfa8e0de6",
+        "sha256": "1fd6136b1b0fc1383ff1ca71551b7318dfbc0ec4f28318d545901c3dfa8e0de6",
+        "bytes": 710457,
+        "pages": 50,
+        "searchIndex": null
+      }
+    },
+    {
+      "id": "dfs",
+      "number": 10,
+      "title": "dfs",
+      "summary": "",
+      "language": "en",
+      "direction": "ltr",
+      "deck": {
+        "id": "dfs",
+        "kind": "deck",
+        "title": "dfs",
+        "file": "slides/dfs.pdf",
+        "sourceName": "dfs.pdf",
+        "sourcePath": "public/slides/dfs.pdf",
+        "sourceSha256": "6f30a533137089ecb28a6df12846d3ae564799b4cd8b0ead151383b0307276e5",
+        "sha256": "6f30a533137089ecb28a6df12846d3ae564799b4cd8b0ead151383b0307276e5",
+        "bytes": 670959,
+        "pages": 94,
+        "searchIndex": null
+      }
+    },
+    {
+      "id": "nosql",
+      "number": 11,
+      "title": "nosql",
+      "summary": "",
+      "language": "en",
+      "direction": "ltr",
+      "deck": {
+        "id": "nosql",
+        "kind": "deck",
+        "title": "nosql",
+        "file": "slides/nosql.pdf",
+        "sourceName": "nosql.pdf",
+        "sourcePath": "public/slides/nosql.pdf",
+        "sourceSha256": "fb53634259fd99cf7ad9ced8a8c80234f51f19fadd11735e2508963b21bee041",
+        "sha256": "fb53634259fd99cf7ad9ced8a8c80234f51f19fadd11735e2508963b21bee041",
+        "bytes": 715909,
+        "pages": 64,
+        "searchIndex": null
+      }
+    },
+    {
+      "id": "blockchain",
+      "number": 12,
+      "title": "blockchain",
+      "summary": "",
+      "language": "en",
+      "direction": "ltr",
+      "deck": {
+        "id": "blockchain",
+        "kind": "deck",
+        "title": "blockchain",
+        "file": "slides/blockchain.pdf",
+        "sourceName": "blockchain.pdf",
+        "sourcePath": "public/slides/blockchain.pdf",
+        "sourceSha256": "d705758ee65cb2e4751e720c8b339860089cd6a06aed8834fa36145ceb9e6ba7",
+        "sha256": "d705758ee65cb2e4751e720c8b339860089cd6a06aed8834fa36145ceb9e6ba7",
+        "bytes": 1602933,
+        "pages": 113,
+        "searchIndex": null
+      }
+    }
+  ],
+  "library": [],
+  "exams": []
+}

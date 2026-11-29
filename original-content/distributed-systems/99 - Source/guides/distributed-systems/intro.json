@@ -1,0 +1,234 @@
+{
+  "schemaVersion": 1,
+  "chapterId": "intro",
+  "number": 1,
+  "title": "Introduction",
+  "examSprint": {
+    "ideas": [
+      {
+        "id": "definition-core",
+        "title": "What counts as a distributed system",
+        "text": "The classic definition calls it a collection of autonomous computing elements that appears to its users as a single coherent system. Autonomy means nodes run independently with no assumption about node types or how they interconnect; coherence means the whole still behaves the way users expect.",
+        "distinction": "Independent nodes alone are not enough: a pile of uncoordinated machines that does not appear as one system fails the definition's second half.",
+        "examCue": "Definitions questions reward both halves — quoting autonomy without coherence (or the reverse) only earns half the mark.",
+        "evidence": [
+          { "page": 8, "phrase": "collection of autonomous computing elements" },
+          { "page": 9, "phrase": "behaves according to the expectations of its users" }
+        ]
+      },
+      {
+        "id": "styles-vs-distribution",
+        "title": "Architecture style vs structural property",
+        "text": "Centralization and decentralization describe where authority sits and are an architectural style; distribution is a structural property about computation and state being spread over many machines. The slides stress that these are different questions, so a distributed system may still be controlled by a central authority.",
+        "distinction": "Decentralized removes the central authority; distributed means many machines working together — neither term implies the other.",
+        "examCue": "A question that equates 'decentralized' with 'distributed' is testing exactly this pair of slides.",
+        "evidence": [
+          { "page": 10, "phrase": "Centralization and Decentralization is an Architectural Style" },
+          { "page": 10, "phrase": "Distribution is a Structural Property" }
+        ]
+      },
+      {
+        "id": "middleware-role",
+        "title": "Middleware as the abstraction layer",
+        "text": "Middleware does for a distributed system what the operating system does for hardware: an abstraction layer over the local operating systems that gives applications common services — inter-application communication, security, accounting, and masking of and recovery from failures — with RPC, transactions, and service composition as typical examples.",
+        "distinction": "Middleware sits above each local OS and links to the application; a distributed operating system is installed on every node and composes those services itself.",
+        "examCue": "When asked 'middleware or distributed OS?', look at where the layer sits: on top of local OSes, or installed on all nodes.",
+        "evidence": [
+          { "page": 18, "phrase": "An abstraction layer to provide common services for a distributed system" },
+          { "page": 20, "phrase": "Distributed Operating System is an OS that is installed on all nodes" }
+        ]
+      },
+      {
+        "id": "transparency-goal",
+        "title": "Distribution transparency and its price",
+        "text": "Transparency hides the fact that processes and resources are physically spread across multiple computers, possibly far apart, making the system friendlier to use; it is achieved with middleware and comes in several forms — access, location, migration, relocation, concurrency, failure, and replication.",
+        "distinction": "Migration covers user-initiated mobility of processes and resources; relocation hides that a resource may be moved while it is in use.",
+        "examCue": "Transparency is a trade-off: questions ask what you give up — performance, and eventually the user's understanding of system behaviour.",
+        "evidence": [
+          { "page": 23, "phrase": "physically distributed across multiple computers" },
+          { "page": 25, "phrase": "Too much emphasis on transparency may prevent the user from understanding system behavior" }
+        ]
+      },
+      {
+        "id": "scalability-dimensions",
+        "title": "Three scalability dimensions and the techniques",
+        "text": "A system is scalable if it still performs as well as before along any of three dimensions: size (more users and resources), geographical (long distances, delays and losses), and administrative (independent organizations with conflicting policies). The techniques are hiding communication latencies, partitioning and distribution, replication, and caching.",
+        "distinction": "Replication makes copies for availability and latency, usually decided by the resource's owner; caching is the special form where the client decides.",
+        "examCue": "Name all three dimensions — size, geographic, administrative — before you start comparing scaling techniques.",
+        "evidence": [
+          { "page": 38, "phrase": "A scalable system still performs as well as before" },
+          { "page": 39, "phrase": "Hiding Communication Latencies" }
+        ]
+      }
+    ]
+  },
+  "studySheet": {
+    "topics": [
+      {
+        "id": "definition",
+        "title": "The definition and what it emphasizes",
+        "text": "The old definition in the slides has two emphases: a collection of computing nodes that behave independently while being viewed as a single system, and no assumptions about node types (sensor, computer, server, software process) or about the type of interconnection between them.",
+        "prompt": "Why does the definition refuse to constrain node types and interconnection?",
+        "answer": "So it stays technology-neutral: any node and any link qualifies, as long as users experience one coherent system.",
+        "evidence": [
+          { "page": 8, "phrase": "No special assumption on type of Interconnection" }
+        ]
+      },
+      {
+        "id": "middleware",
+        "title": "Middleware services and middleware vs distributed OS",
+        "text": "Middleware provides facilities for inter-application communication, security services, accounting services, and masking of and recovery from failures, illustrated with RPC, all-or-nothing transaction execution, and service composition. A distributed operating system, by contrast, is an OS installed on all nodes that composes middleware-like services itself.",
+        "prompt": "Name three services the slides list under middleware.",
+        "answer": "Inter-application communication, security services, and accounting services — plus masking of and recovery from failures.",
+        "evidence": [
+          { "page": 18, "phrase": "Facilities for inter-application communication" },
+          { "page": 20, "phrase": "Middleware vs. Distributed Operating System" }
+        ]
+      },
+      {
+        "id": "resource-sharing",
+        "title": "Goal 1: resource sharing",
+        "text": "The oldest goal is supporting user access to remote resources — printers, data files, web pages, CPU cycles — with a fair share for everyone. Sharing is motivated by economics (expensive resources serve many), by collaboration (connected users exchange information more easily), and by performance (multiple processors, e.g. grids); it also introduces security problems.",
+        "prompt": "Besides economics, what second motive for sharing do the slides give?",
+        "answer": "Collaboration: connecting users and resources makes it easier to collaborate and exchange information, with performance gains such as grid processors as a third benefit.",
+        "evidence": [
+          { "page": 22, "phrase": "Support user access to remote resources" },
+          { "page": 22, "phrase": "Resource sharing introduces security problems" }
+        ]
+      },
+      {
+        "id": "transparency",
+        "title": "Forms and degrees of transparency",
+        "text": "The types table lists access (hide data representation and access differences), location, migration, relocation, concurrency, failure, and replication transparency. The degrees slide then trades transparency against reduced performance, convenience, and location- or time-based services, noting the right degree depends on the application context.",
+        "prompt": "How do migration and relocation transparency differ?",
+        "answer": "Migration supports mobility of processes and resources initiated by users; relocation hides that a resource may be moved while it is in use.",
+        "evidence": [
+          { "page": 24, "phrase": "Hide differences in data representation" },
+          { "page": 25, "phrase": "Trade-off of transparency versus other factors" }
+        ]
+      },
+      {
+        "id": "openness",
+        "title": "Openness, policy/mechanism, and IDLs",
+        "text": "Openness means third-party parts are easy to adopt: an open system can absorb components built elsewhere, and its own components can be reused in other systems. Getting there needs interfaces that are clearly specified and freely available, and a separation of policy from mechanism so behaviour can change without rewriting the components. In the slides this is carried by platform-independent IDLs (WSDL, JSON, protocol buffers) that bridge different platforms, and it pays off as three properties: interoperability, composability, and extensibility.",
+        "prompt": "What three properties does openness imply in the slides?",
+        "answer": "Interoperability, composability, and extensibility.",
+        "evidence": [
+          { "page": 26, "phrase": "offers components that can easily be used by, or integrated into other systems." },
+          { "page": 27, "phrase": "Openness implies Interoperability," }
+        ]
+      },
+      {
+        "id": "scalability",
+        "title": "Scaling techniques",
+        "text": "Besides adding capacity along the size, geographic, and administrative dimensions, the slides give concrete techniques: hiding communication latencies (asynchronous communication, moving computation closer to the user), partitioning and distribution of the work, replication for availability and latency, and caching.",
+        "prompt": "How do replication and caching differ?",
+        "answer": "Replication makes multiple copies of a resource for availability and latency; caching is the special form where the client, not the resource's owner, decides to keep a copy.",
+        "evidence": [
+          { "page": 40, "phrase": "Make multiple copies from a resource" }
+        ]
+      },
+      {
+        "id": "types",
+        "title": "Taxonomy of distributed systems",
+        "text": "The taxonomy slide groups systems into three families: high-performance computing (cluster, grid, cloud), distributed information systems (distributed transaction processing, enterprise application integration), and pervasive systems (ubiquitous computing, mobile computing, sensor networks / IoT).",
+        "prompt": "Which family do sensor networks belong to?",
+        "answer": "Pervasive systems — alongside ubiquitous computing and mobile computing systems.",
+        "evidence": [
+          { "page": 47, "phrase": "High Performance Computing Cluster Grid Cloud" }
+        ]
+      },
+      {
+        "id": "cloud",
+        "title": "Cloud computing and service models",
+        "text": "Cloud computing is an easily usable and accessible pool of virtualized resources that can be configured dynamically — the basis for scalability, since more work simply means acquiring more resources. It is billed pay-per-use with guarantees through service-level agreements, organized in four layers, and offered as SaaS, PaaS, and IaaS.",
+        "prompt": "How does the cloud support scalability, and how is usage billed?",
+        "answer": "Resources are configured dynamically so a customer can simply acquire more when work grows; billing follows a pay-per-use model with guarantees via SLAs.",
+        "evidence": [
+          { "page": 51, "phrase": "easily usable and accessible pool of virtualized resources." },
+          { "page": 54, "phrase": "Covering the hardware and infrastructure layer" }
+        ]
+      },
+      {
+        "id": "information",
+        "title": "Distributed information systems and ACID",
+        "text": "As applications grow they separate into independent components that need interoperability and integration. The slides give two approaches — distributed transactions with all-or-none semantics and enterprise application integration — and review ACID: atomic (indivisible to the user), consistent (no violated system invariants), isolated (concurrent transactions do not interfere), durable (commit makes changes permanent).",
+        "prompt": "What does the 'C' in ACID require?",
+        "answer": "Consistency: transactions must not violate system invariants.",
+        "evidence": [
+          { "page": 58, "phrase": "All or none semantics" },
+          { "page": 58, "phrase": "does not violate system invariants" }
+        ]
+      },
+      {
+        "id": "pervasive",
+        "title": "Pervasive systems and their relaxed assumptions",
+        "text": "Pervasive systems are the next generation: nodes are small and/or mobile, embedded in a larger system, and naturally blend into the user's environment. Unlike earlier designs they make no special assumptions — battery-powered or plugged in, wireless or wired, short- or long-range, and any placement. The family covers ubiquitous computing, mobile computing (MANETs, mobile cloud, edge computing), and sensor networks.",
+        "prompt": "What node assumptions do pervasive systems drop?",
+        "answer": "All of them: power source, wiring, range, and location are unconstrained, so the system can blend into the user's environment.",
+        "evidence": [
+          { "page": 62, "phrase": "Nodes are small and/or mobile" },
+          { "page": 62, "phrase": "Battery-powered or plugged in" }
+        ]
+      }
+    ]
+  },
+  "lectureMap": {
+    "groups": [
+      {
+        "id": "course-overview",
+        "title": "Course syllabus and expectations",
+        "text": "The opening pages map the term — communication, coordination, naming, fault tolerance, and distributed file systems with their subtopics — then list the textbooks and the exam-weighted grading scheme.",
+        "evidence": [
+          { "page": 2, "phrase": "Logical Time, Vector Clock" },
+          { "page": 6, "phrase": "Text books & Grading" }
+        ]
+      },
+      {
+        "id": "foundations",
+        "title": "Foundations: definition, styles, perspectives, overlays",
+        "text": "What a distributed system is and when it is coherent, the centralized vs decentralized vs distributed comparison, the different perspectives of a distributed system (architectural, process, communication, coordination, naming, consistency, fault tolerance, security), and overlay networks as a logical network over a physical one.",
+        "evidence": [
+          { "page": 7, "phrase": "What is a Distributed System?" },
+          { "page": 16, "phrase": "A logical network over a physical network" }
+        ]
+      },
+      {
+        "id": "middleware-tour",
+        "title": "Middleware in detail",
+        "text": "Middleware as the OS-like abstraction layer: the services it provides, the RPC / transaction / service-composition examples, and the comparison against a distributed operating system installed on every node.",
+        "evidence": [
+          { "page": 18, "phrase": "Masking of and recovery from failures" },
+          { "page": 20, "phrase": "Middleware is linked to application over local OS" }
+        ]
+      },
+      {
+        "id": "design-goals",
+        "title": "The six goals for building a distributed system",
+        "text": "Resource sharing, distribution transparency, openness, scalability, dependability, and security — each with its requirements, characteristics, and trade-offs, including IDL-based openness and the scaling techniques.",
+        "evidence": [
+          { "page": 42, "phrase": "The degree that a computer system can be relied upon to operate as expected." },
+          { "page": 45, "phrase": "A distributed system that is not secure, is not dependable" }
+        ]
+      },
+      {
+        "id": "system-taxonomy",
+        "title": "Types: clusters, grids, and cloud",
+        "text": "The taxonomy page and its high-performance branch: clusters on a LAN, grids spanning geographical and administrative domains with OGSA standardization, and cloud computing with its layers and SaaS/PaaS/IaaS service types.",
+        "evidence": [
+          { "page": 48, "phrase": "Collection of systems with similar hardware and OS connected in a LAN" },
+          { "page": 49, "phrase": "Collection of different computing systems with various OSes over a large geographical" }
+        ]
+      },
+      {
+        "id": "emerging-types",
+        "title": "Information integration and pervasive computing",
+        "text": "Distributed information systems (distributed transactions and enterprise application integration), then pervasive systems: ubiquitous computing, mobile computing with MANETs, mobile cloud and edge computing, and sensor networks viewed as a distributed database.",
+        "evidence": [
+          { "page": 57, "phrase": "Applications became more sophisticated" },
+          { "page": 69, "phrase": "Sensor nodes often collaborate" }
+        ]
+      }
+    ]
+  }
+}

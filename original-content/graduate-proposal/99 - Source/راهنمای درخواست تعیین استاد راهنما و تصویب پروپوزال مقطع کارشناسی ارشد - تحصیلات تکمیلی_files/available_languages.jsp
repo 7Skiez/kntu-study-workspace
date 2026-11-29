@@ -1,0 +1,3 @@
+/*1747029642000*/
+AUI.add("portal-available-languages",function(A){var available={};var direction={};available["fa_IR"]="\u0641\u0627\u0631\u0633\u06cc (\u0627\u06cc\u0631\u0627\u0646)";direction["fa_IR"]="rtl";available["ar_SA"]="\u0639\u0631\u0628\u06cc (\u0639\u0631\u0628\u0633\u062a\u0627\u0646 \u0633\u0639\u0648\u062f\u06cc)";direction["ar_SA"]="rtl";available["en_US"]="\u0627\u0646\u06af\u0644\u06cc\u0633\u06cc (\u0627\u06cc\u0627\u0644\u0627\u062a \u0645\u062a\u062d\u062f\u0647\u0654 \u0627\u0645\u0631\u06cc\u06a9\u0627)";
+direction["en_US"]="ltr";Liferay.Language.available=available;Liferay.Language.direction=direction},"",{requires:[]});
